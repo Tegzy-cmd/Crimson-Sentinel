@@ -1,7 +1,9 @@
-import {genkit} from 'genkit';
-import {vertexAI} from '@genkit-ai/vertexai';
+import { genkit } from 'genkit';
+import { googleAI } from '@genkit-ai/googleai';
 
 export const ai = genkit({
-  plugins: [vertexAI()],
-  model: 'vertexai/gemini-1.5-flash-latest',
+  plugins: [
+    googleAI(), // no projectId/location here
+  ],
+  model: 'googleai/gemini-1.5-flash-latest',
 });
