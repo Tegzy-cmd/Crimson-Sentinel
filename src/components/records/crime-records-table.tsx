@@ -20,7 +20,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { crimeReports as allCrimeReports } from '@/lib/data';
 import { CrimeReport } from '@/lib/types';
-import { Eye, Search, X } from 'lucide-react';
+import { Eye, Search, X, Calendar, MapPin, BadgeInfo, FileDigit, Copy } from 'lucide-react';
 import { Input } from '../ui/input';
 import {
   Select,
@@ -38,6 +38,7 @@ import {
   DialogDescription,
   DialogClose,
 } from '@/components/ui/dialog';
+import { useToast } from '@/hooks/use-toast';
 
 const statusStyles: { [key: string]: 'default' | 'secondary' | 'destructive' | 'outline' } = {
   'Open': 'destructive',
@@ -51,6 +52,7 @@ export function CrimeRecordsTable() {
   const [crimeTypeFilter, setCrimeTypeFilter] = React.useState('all');
   const [currentPage, setCurrentPage] = React.useState(1);
   const [selectedReport, setSelectedReport] = React.useState<CrimeReport | null>(null);
+  const { toast } = useToast();
   const reportsPerPage = 7;
 
   const filteredReports = React.useMemo(() => {
@@ -74,6 +76,15 @@ export function CrimeRecordsTable() {
   
   const crimeTypes = Array.from(new Set(allCrimeReports.map(r => r.crimeType)));
   const statuses = Array.from(new Set(allCrimeReports.map(r => r.status)));
+  
+  const copyToClipboard = (text: string) => {
+    navigator.clipboard.writeText(text);
+    toast({
+      title: "Copied to clipboard!",
+      description: "The evidence hash has been copied.",
+    });
+  };
+
 
   return (
     <>
@@ -186,56 +197,88 @@ export function CrimeRecordsTable() {
 
     {selectedReport && (
         <Dialog open={!!selectedReport} onOpenChange={(open) => !open && setSelectedReport(null)}>
-            <DialogContent className="sm:max-w-2xl">
+            <DialogContent className="sm:max-w-3xl">
                 <DialogHeader>
                     <DialogTitle className="font-headline text-2xl">Case Details: {selectedReport.caseId}</DialogTitle>
                     <DialogDescription>
-                        Full report for {selectedReport.crimeType} at {selectedReport.location}.
+                        Full report for {selectedReport.crimeType}.
                     </DialogDescription>
                 </DialogHeader>
-                <div className="grid gap-4 py-4 text-sm">
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-2">
-                        <div><strong className="font-medium text-muted-foreground">Date:</strong></div>
-                        <div>{formatDate(selectedReport.date)}</div>
-                        <div><strong className="font-medium text-muted-foreground">Status:</strong></div>
-                        <div><Badge variant={statusStyles[selectedReport.status] || 'default'}>{selectedReport.status}</Badge></div>
-                        <div><strong className="font-medium text-muted-foreground">City:</strong></div>
-                        <div>{selectedReport.city}</div>
-                    </div>
-                    <div className="space-y-1">
-                        <div className="font-medium text-muted-foreground">Description</div>
-                        <p className="bg-muted/50 p-3 rounded-md">{selectedReport.description}</p>
-                    </div>
-                     <div className="space-y-2">
-                        <div className="font-medium text-muted-foreground">Involved Parties</div>
-                        <div className="grid grid-cols-2 gap-4">
+                <div className="grid gap-6 py-4 text-sm max-h-[70vh] overflow-y-auto pr-6">
+                    {/* Key Info Section */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                        <div className="flex items-center gap-3">
+                            <Calendar className="h-5 w-5 text-muted-foreground" />
                             <div>
-                                <h4 className="font-semibold">Suspects</h4>
-                                <ul className="list-disc list-inside text-muted-foreground">
-                                    {selectedReport.suspects.map(s => <li key={s}>{s}</li>)}
-                                </ul>
+                                <p className="font-semibold">Date</p>
+                                <p className="text-muted-foreground">{formatDate(selectedReport.date)}</p>
                             </div>
-                             <div>
-                                <h4 className="font-semibold">Victims</h4>
-                                <ul className="list-disc list-inside text-muted-foreground">
-                                    {selectedReport.victims.map(v => <li key={v}>{v}</li>)}
-                                </ul>
+                        </div>
+                        <div className="flex items-center gap-3">
+                            <MapPin className="h-5 w-5 text-muted-foreground" />
+                            <div>
+                                <p className="font-semibold">Location</p>
+                                <p className="text-muted-foreground">{selectedReport.location}, {selectedReport.city}</p>
+                            </div>
+                        </div>
+                        <div className="flex items-center gap-3 col-span-1 md:col-span-2">
+                             <BadgeInfo className="h-5 w-5 text-muted-foreground" />
+                            <div>
+                                <p className="font-semibold">Status</p>
+                                <Badge variant={statusStyles[selectedReport.status] || 'default'}>{selectedReport.status}</Badge>
                             </div>
                         </div>
                     </div>
+                    {/* Description Section */}
                     <div className="space-y-2">
-                        <div className="font-medium text-muted-foreground">Evidence on Record</div>
+                        <h4 className="font-semibold text-base">Incident Description</h4>
+                        <p className="bg-muted/50 p-3 rounded-md text-muted-foreground">{selectedReport.description}</p>
+                    </div>
+                    {/* Parties Involved Section */}
+                    <div className="space-y-3">
+                        <h4 className="font-semibold text-base">Parties Involved</h4>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <h5 className="font-medium mb-2">Suspects</h5>
+                                {selectedReport.suspects.length > 0 && selectedReport.suspects[0] !== 'Unknown' ? (
+                                  <ul className="list-disc list-inside text-muted-foreground bg-muted/50 p-3 rounded-md">
+                                    {selectedReport.suspects.map(s => <li key={s}>{s}</li>)}
+                                  </ul>
+                                ) : <p className="text-muted-foreground italic">No suspects identified.</p>}
+                            </div>
+                             <div>
+                                <h5 className="font-medium mb-2">Victims</h5>
+                                 {selectedReport.victims.length > 0 && selectedReport.victims[0] !== 'N/A' ? (
+                                  <ul className="list-disc list-inside text-muted-foreground bg-muted/50 p-3 rounded-md">
+                                      {selectedReport.victims.map(v => <li key={v}>{v}</li>)}
+                                  </ul>
+                                 ) : <p className="text-muted-foreground italic">No victims recorded.</p>}
+                            </div>
+                        </div>
+                    </div>
+                    {/* Evidence Section */}
+                    <div className="space-y-3">
+                        <h4 className="font-semibold text-base">Evidence on Record (Immutable Ledger)</h4>
                         {selectedReport.evidence.length > 0 ? (
-                            <ul className="space-y-1 font-mono text-xs">
+                            <ul className="space-y-2">
                                 {selectedReport.evidence.map(e => (
-                                    <li key={e.id} className="flex justify-between items-center bg-muted/50 p-2 rounded-md">
-                                        <span>{e.name}</span>
-                                        <span className="text-muted-foreground" title={e.hash}>{e.hash}</span>
+                                    <li key={e.id} className="flex flex-col sm:flex-row justify-between sm:items-center bg-muted/50 p-3 rounded-md gap-2">
+                                        <div className="flex items-center gap-2">
+                                            <FileDigit className="h-5 w-5 text-primary flex-shrink-0" />
+                                            <span className="font-medium">{e.name}</span>
+                                        </div>
+                                        <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground pl-7 sm:pl-0">
+                                            <span className="truncate" title={e.hash}>{e.hash}</span>
+                                            <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => copyToClipboard(e.hash)}>
+                                                <Copy className="h-3 w-3" />
+                                                <span className="sr-only">Copy hash</span>
+                                            </Button>
+                                        </div>
                                     </li>
                                 ))}
                             </ul>
                         ) : (
-                            <p className="text-muted-foreground">No evidence recorded for this case.</p>
+                            <p className="text-muted-foreground italic bg-muted/50 p-3 rounded-md">No evidence recorded for this case.</p>
                         )}
                     </div>
                 </div>
