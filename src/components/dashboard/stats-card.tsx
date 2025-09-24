@@ -1,15 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import type { LucideIcon } from 'lucide-react';
-import { cva } from "class-variance-authority";
-
-type StatsCardProps = {
-  title: string;
-  value: string;
-  icon: LucideIcon;
-  description: string;
-  color?: "primary" | "secondary" | "accent" | "destructive";
-};
+import { cva, type VariantProps } from "class-variance-authority";
 
 const colorVariants = cva("transition-colors", {
   variants: {
@@ -20,7 +12,18 @@ const colorVariants = cva("transition-colors", {
       destructive: "text-destructive",
     },
   },
+  defaultVariants: {
+    color: "primary",
+  }
 });
+
+type StatsCardProps = {
+  title: string;
+  value: string;
+  icon: LucideIcon;
+  description: string;
+  color?: VariantProps<typeof colorVariants>["color"];
+};
 
 
 export function StatsCard({ title, value, icon: Icon, description, color }: StatsCardProps) {

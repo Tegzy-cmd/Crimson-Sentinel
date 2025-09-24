@@ -9,12 +9,18 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { crimeReports } from "@/lib/data"
 import { FileText, ShieldAlert } from "lucide-react";
 import { Badge } from "../ui/badge";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "@/lib/utils";
 
-const statusStyles: { [key: string]: 'default' | 'secondary' | 'destructive' | 'outline' } = {
-  'Open': 'destructive',
-  'Under Investigation': 'default',
-  'Closed': 'secondary',
-};
+const statusVariants = cva("", {
+  variants: {
+    status: {
+      'Open': 'bg-destructive/20 text-destructive border-destructive/30',
+      'Under Investigation': 'bg-accent/20 text-accent border-accent/30',
+      'Closed': 'bg-secondary text-secondary-foreground border-secondary/30',
+    },
+  },
+});
 
 export function RecentActivity() {
   const recentReports = crimeReports.slice(0, 5);
@@ -45,7 +51,9 @@ export function RecentActivity() {
             </div>
              <div className="flex flex-col items-end">
                 <p className="text-sm font-medium">{report.caseId}</p>
-                <Badge variant={statusStyles[report.status] || 'default'} className={`mt-1 ${report.status === 'Under Investigation' ? 'bg-accent text-accent-foreground' : ''}`}>{report.status}</Badge>
+                <Badge variant="outline" className={cn("mt-1", statusVariants({ status: report.status }))}>
+                  {report.status}
+                </Badge>
              </div>
           </div>
         ))}

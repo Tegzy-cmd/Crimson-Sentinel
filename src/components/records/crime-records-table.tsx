@@ -29,7 +29,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '../ui/select';
-import { formatDate } from '@/lib/utils';
+import { formatDate, cn } from '@/lib/utils';
 import {
   Dialog,
   DialogContent,
@@ -39,12 +39,17 @@ import {
   DialogClose,
 } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
+import { cva } from 'class-variance-authority';
 
-const statusStyles: { [key: string]: 'default' | 'secondary' | 'destructive' | 'outline' } = {
-  'Open': 'destructive',
-  'Under Investigation': 'default',
-  'Closed': 'secondary',
-};
+const statusVariants = cva("", {
+  variants: {
+    status: {
+      'Open': 'bg-destructive/20 text-destructive border-destructive/30',
+      'Under Investigation': 'bg-accent/20 text-accent border-accent/30',
+      'Closed': 'bg-secondary text-secondary-foreground border-secondary/30',
+    },
+  },
+});
 
 export function CrimeRecordsTable() {
   const [searchTerm, setSearchTerm] = React.useState('');
@@ -149,7 +154,7 @@ export function CrimeRecordsTable() {
                     <TableCell className="hidden md:table-cell">{report.location}</TableCell>
                     <TableCell className="hidden lg:table-cell">{formatDate(report.date)}</TableCell>
                     <TableCell>
-                      <Badge variant={statusStyles[report.status] || 'default'} className={report.status === 'Under Investigation' ? 'bg-accent text-accent-foreground' : ''}>
+                       <Badge variant="outline" className={cn(statusVariants({ status: report.status }))}>
                         {report.status}
                       </Badge>
                     </TableCell>
@@ -225,7 +230,7 @@ export function CrimeRecordsTable() {
                              <BadgeInfo className="h-5 w-5 text-muted-foreground" />
                             <div>
                                 <p className="font-semibold">Status</p>
-                                <Badge variant={statusStyles[selectedReport.status] || 'default'} className={selectedReport.status === 'Under Investigation' ? 'bg-accent text-accent-foreground' : ''}>{selectedReport.status}</Badge>
+                                <Badge variant="outline" className={cn(statusVariants({ status: selectedReport.status }))}>{selectedReport.status}</Badge>
                             </div>
                         </div>
                     </div>
