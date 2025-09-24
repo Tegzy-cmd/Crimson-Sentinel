@@ -30,12 +30,11 @@ import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
-import { CalendarIcon, FileUp, CheckCircle, Users, BookUser, File, Loader2, ChevronDown } from 'lucide-react';
+import { CalendarIcon, FileUp, CheckCircle, Users, BookUser, File, Loader2 } from 'lucide-react';
 import { Calendar } from '../ui/calendar';
 import { format } from 'date-fns';
 import { useToast } from '@/hooks/use-toast';
 import { useState } from 'react';
-import { Label } from '@/components/ui/label';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../ui/accordion';
 
 const formSchema = z.object({
@@ -124,7 +123,7 @@ export function CrimeReportForm() {
               <AccordionItem value="item-1">
                 <AccordionTrigger className="font-headline text-lg">Incident Details</AccordionTrigger>
                 <AccordionContent className="pt-4 space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6">
+                  <div className="grid md:grid-cols-2 gap-6 items-start">
                     <FormField
                       control={form.control}
                       name="crimeType"
