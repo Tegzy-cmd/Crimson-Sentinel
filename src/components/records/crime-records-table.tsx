@@ -287,12 +287,6 @@ export function CrimeRecordsTable() {
                         )}
                     </div>
                 </div>
-                 <DialogClose asChild>
-                    <Button type="button" variant="secondary" className="absolute top-4 right-4 !m-0 h-8 w-8 p-0">
-                         <X className="h-4 w-4" />
-                        <span className="sr-only">Close</span>
-                    </Button>
-                </DialogClose>
             </DialogContent>
         </Dialog>
     )}
