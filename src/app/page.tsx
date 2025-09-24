@@ -17,9 +17,14 @@ export default function Home() {
             <Icons.logo className="h-8 w-8 text-primary" />
             <span className="font-headline text-xl font-bold">LawChain</span>
           </Link>
-          <Button asChild>
-            <Link href="/login">Officer Login</Link>
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button asChild variant="outline">
+              <Link href="/dashboard/report-crime">Report a Crime</Link>
+            </Button>
+            <Button asChild>
+              <Link href="/login">Officer Login</Link>
+            </Button>
+          </div>
         </div>
       </header>
 
