@@ -1,0 +1,82 @@
+{
+  "entities": {
+    "CrimeReport": {
+      "title": "Crime Report",
+      "description": "A report of a criminal incident.",
+      "type": "object",
+      "properties": {
+        "caseId": { "type": "string", "description": "Unique identifier for the case." },
+        "crimeType": { "type": "string", "enum": ["Theft", "Assault", "Burglary", "Robbery", "Vandalism", "Fraud"] },
+        "location": { "type": "string" },
+        "city": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["Open", "Closed", "Under Investigation"] },
+        "description": { "type": "string" },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "hash": { "type": "string" }
+            },
+            "required": ["id", "name", "hash"]
+          }
+        },
+        "suspects": { "type": "array", "items": { "type": "string" } },
+        "victims": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["caseId", "crimeType", "location", "city", "date", "status", "description"]
+    },
+    "SuspectProfile": {
+      "title": "Suspect Profile",
+      "description": "A profile of a suspected criminal.",
+      "type": "object",
+      "properties": {
+        "profileId": { "type": "string", "description": "Unique identifier for the suspect." },
+        "name": { "type": "string" },
+        "age": { "type": "number" },
+        "gender": { "type": "string", "enum": ["Male", "Female", "Other"] },
+        "profilePictureUrl": { "type": "string", "format": "uri" },
+        "lastKnownAddress": { "type": "string" },
+        "distinguishingFeatures": { "type": "string" },
+        "biometrics": {
+          "type": "object",
+          "properties": {
+            "fingerprintHash": { "type": "string" },
+            "retinalScanHash": { "type": "string" },
+            "dnaSignature": { "type": "string" }
+          }
+        },
+        "previousOffenses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "offense": { "type": "string" },
+              "date": { "type": "string", "format": "date-time" },
+              "caseId": { "type": "string" }
+            },
+            "required": ["offense", "date", "caseId"]
+          }
+        },
+        "knownAssociates": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["profileId", "name", "age", "gender"]
+    }
+  },
+  "auth": {
+    "providers": ["anonymous"]
+  },
+  "firestore": {
+    "/crime-reports/{reportId}": {
+      "schema": { "$ref": "#/entities/CrimeReport" },
+      "description": "Collection of all crime reports."
+    },
+    "/suspect-profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/SuspectProfile" },
+      "description": "Collection of all suspect profiles."
+    }
+  }
+}
