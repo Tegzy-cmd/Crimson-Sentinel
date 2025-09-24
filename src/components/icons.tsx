@@ -4,19 +4,12 @@ export const Icons = {
   logo: (props: SVGProps<SVGSVGElement>) => (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      viewBox="0 0 256 256"
       {...props}
+      fill="currentColor"
     >
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
-      <path d="M14.5 9.5a2.5 2.5 0 0 1-5 0" />
-      <path d="M9.5 14.5a2.5 2.5 0 0 1 5 0" />
-      <path d="m12 12-1-1" />
-      <path d="m13 13 1 1" />
+      <path d="M178.2,193.82,154,169.65V112a26,26,0,0,0-52,0v57.65L77.8,193.82A34,34,0,0,0,102,246h52a34,34,0,0,0,24.2-52.18ZM118,112a10,10,0,0,1,20,0v49.33l-10,10-10-10Z" />
+      <path d="M216,40H179.37a41.83,41.83,0,0,0-23-23.22,8,8,0,0,0-10.74,10.74A25.89,25.89,0,0,1,162.24,40H93.76a25.89,25.89,0,0,1,16.61-12.48,8,8,0,0,0-10.74-10.74,41.83,41.83,0,0,0-23,23.22H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z" />
     </svg>
   ),
 };
