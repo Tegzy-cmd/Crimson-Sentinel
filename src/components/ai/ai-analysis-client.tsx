@@ -1,14 +1,18 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { analyzeCrimeProfiles } from '@/ai/flows/analyze-crime-profiles-with-ai';
 import type { AnalyzeCrimeProfilesOutput } from '@/ai/flows/analyze-crime-profiles-with-ai';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Sparkles } from 'lucide-react';
-import { crimeReports, suspectProfiles } from '@/lib/data';
+import { Loader2, Sparkles, User } from 'lucide-react';
+import { crimeReports, suspectProfiles as allSuspectProfiles } from '@/lib/data';
+import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { SuspectProfile } from '@/lib/types';
+
 
 const initialCrimeReports = JSON.stringify(
   crimeReports.filter(r => r.caseId === 'CR-2024-001' || r.caseId === 'CR-2024-006'),
@@ -16,7 +20,7 @@ const initialCrimeReports = JSON.stringify(
   2
 );
 const initialSuspectProfiles = JSON.stringify(
-  suspectProfiles.filter(s => s.profileId === 'SP-001'),
+  allSuspectProfiles.filter(s => s.profileId === 'SP-001'),
   null,
   2
 );
@@ -49,7 +53,12 @@ export function AiAnalysisClient() {
     }
   };
   
-  const formattedUpdatedProfiles = result?.updatedSuspectProfiles ? JSON.stringify(JSON.parse(result.updatedSuspectProfiles), null, 2) : '';
+  let updatedProfiles: SuspectProfile[] = [];
+  try {
+      updatedProfiles = result?.updatedSuspectProfiles ? JSON.parse(result.updatedSuspectProfiles) : [];
+  } catch (error) {
+      console.error("Failed to parse updated suspect profiles", error);
+  }
 
   return (
     <div className="space-y-6">
@@ -117,10 +126,47 @@ export function AiAnalysisClient() {
                 <CardHeader>
                     <CardTitle>Updated Suspect Profiles</CardTitle>
                 </CardHeader>
-                <CardContent>
-                     <pre className="bg-muted p-4 rounded-md overflow-x-auto">
-                        <code className="text-sm font-mono">{formattedUpdatedProfiles}</code>
-                    </pre>
+                <CardContent className="space-y-4">
+                    {updatedProfiles.map(profile => (
+                       <Card key={profile.profileId} className="p-4">
+                           <div className="flex items-start gap-4">
+                               <Avatar className="w-20 h-20 border">
+                                   {profile.profilePictureUrl && <AvatarImage src={profile.profilePictureUrl} alt={profile.name} />}
+                                   <AvatarFallback>
+                                       <User className="w-8 h-8"/>
+                                   </AvatarFallback>
+                               </Avatar>
+                               <div className="flex-1">
+                                   <CardTitle className="text-xl">{profile.name}</CardTitle>
+                                   <CardDescription>Profile ID: {profile.profileId}</CardDescription>
+                                   <div className="mt-2 text-sm text-muted-foreground">
+                                       <p><strong>Age:</strong> {profile.age}</p>
+                                       <p><strong>Gender:</strong> {profile.gender}</p>
+                                       <p><strong>Last Known Address:</strong> {profile.lastKnownAddress}</p>
+                                       <p><strong>Distinguishing Features:</strong> {profile.distinguishingFeatures}</p>
+                                   </div>
+                               </div>
+                           </div>
+                           <div className="mt-4">
+                                <h4 className="font-semibold mb-2">Previous Offenses</h4>
+                                <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
+                                    {profile.previousOffenses.map((offense, index) => (
+                                        <li key={index}>{offense.offense} on {new Date(offense.date).toLocaleDateString()} (Case: {offense.caseId})</li>
+                                    ))}
+                                </ul>
+                           </div>
+                           <div className="mt-4">
+                                <h4 className="font-semibold mb-2">Known Associates</h4>
+                                {profile.knownAssociates.length > 0 ? (
+                                    <ul className="list-disc list-inside text-sm text-muted-foreground">
+                                        {profile.knownAssociates.map(associate => <li key={associate}>{associate}</li>)}
+                                    </ul>
+                                ): (
+                                    <p className="text-sm text-muted-foreground">None listed.</p>
+                                )}
+                           </div>
+                       </Card>
+                    ))}
                 </CardContent>
             </Card>
         </div>

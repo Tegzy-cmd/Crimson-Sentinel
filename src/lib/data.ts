@@ -84,6 +84,7 @@ export const suspectProfiles: SuspectProfile[] = [
     name: 'Tunde "Shadow" Adebayo',
     age: 34,
     gender: 'Male',
+    profilePictureUrl: 'https://picsum.photos/seed/sp-001/100/100',
     lastKnownAddress: 'Unknown, believed to be in Lagos mainland',
     distinguishingFeatures: 'Faint scar above left eyebrow. Tattoo of a spider on right forearm.',
     previousOffenses: [
@@ -97,6 +98,7 @@ export const suspectProfiles: SuspectProfile[] = [
     name: 'Amina "Cyber" Yusuf',
     age: 28,
     gender: 'Female',
+    profilePictureUrl: 'https://picsum.photos/seed/sp-002/100/100',
     lastKnownAddress: '15 Gwarimpa Estate, Abuja',
     distinguishingFeatures: 'Wears glasses. Often seen with a high-end laptop.',
     previousOffenses: [
@@ -109,6 +111,7 @@ export const suspectProfiles: SuspectProfile[] = [
     name: 'Chinedu "Spark" Okafor',
     age: 29,
     gender: 'Male',
+    profilePictureUrl: 'https://picsum.photos/seed/sp-003/100/100',
     lastKnownAddress: 'Aba, Abia State',
     distinguishingFeatures: 'Lanky build. Walks with a slight limp.',
     previousOffenses: [

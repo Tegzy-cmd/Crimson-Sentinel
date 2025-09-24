@@ -16,6 +16,7 @@ export type SuspectProfile = {
   name: string;
   age: number;
   gender: 'Male' | 'Female' | 'Other';
+  profilePictureUrl?: string;
   lastKnownAddress: string;
   distinguishingFeatures: string;
   previousOffenses: {
