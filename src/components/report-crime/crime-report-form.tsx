@@ -30,12 +30,13 @@ import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
-import { CalendarIcon, FileUp, CheckCircle } from 'lucide-react';
+import { CalendarIcon, FileUp, CheckCircle, Users, BookUser, File, Loader2, ChevronDown } from 'lucide-react';
 import { Calendar } from '../ui/calendar';
 import { format } from 'date-fns';
 import { useToast } from '@/hooks/use-toast';
 import { useState } from 'react';
 import { Label } from '@/components/ui/label';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../ui/accordion';
 
 const formSchema = z.object({
   crimeType: z.string().min(1, 'Crime type is required'),
@@ -50,6 +51,7 @@ const formSchema = z.object({
 type EvidenceFile = {
   file: File;
   hash: string | null;
+  isHashing: boolean;
 }
 
 export function CrimeReportForm() {
@@ -70,17 +72,28 @@ export function CrimeReportForm() {
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files) {
-      const newFiles: EvidenceFile[] = Array.from(event.target.files).map(file => ({ file, hash: null }));
+      const newFiles: EvidenceFile[] = Array.from(event.target.files).map(file => ({ file, hash: null, isHashing: false }));
       setEvidenceFiles(prev => [...prev, ...newFiles]);
     }
   };
 
   const generateHash = (index: number) => {
-    // Simulate hash generation
-    const randomHash = `0x${[...Array(32)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')}`;
-    const newFiles = [...evidenceFiles];
-    newFiles[index].hash = randomHash;
-    setEvidenceFiles(newFiles);
+    setEvidenceFiles(prev => {
+        const newFiles = [...prev];
+        newFiles[index].isHashing = true;
+        return newFiles;
+    });
+
+    // Simulate async hash generation
+    setTimeout(() => {
+        const randomHash = `0x${[...Array(32)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')}`;
+        setEvidenceFiles(prev => {
+            const newFiles = [...prev];
+            newFiles[index].hash = randomHash;
+            newFiles[index].isHashing = false;
+            return newFiles;
+        });
+    }, 1500);
   };
 
 
@@ -90,218 +103,222 @@ export function CrimeReportForm() {
     toast({
       title: 'Report Submitted',
       description: 'The crime report has been successfully filed and stored on the blockchain.',
-      variant: 'default'
     });
     form.reset();
     setEvidenceFiles([]);
   }
 
   return (
-    <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-        <Card>
-          <CardHeader>
-            <CardTitle className="font-headline">File a New Crime Report</CardTitle>
-            <CardDescription>
-              Provide detailed information about the incident. All records are immutably stored on the blockchain.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            <div className="grid md:grid-cols-2 gap-6">
-               <FormField
-                control={form.control}
-                name="crimeType"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Crime Type</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select a crime type" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        <SelectItem value="Theft">Theft</SelectItem>
-                        <SelectItem value="Assault">Assault</SelectItem>
-                        <SelectItem value="Burglary">Burglary</SelectItem>
-                        <SelectItem value="Robbery">Robbery</SelectItem>
-                        <SelectItem value="Vandalism">Vandalism</SelectItem>
-                        <SelectItem value="Fraud">Fraud</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="date"
-                render={({ field }) => (
-                  <FormItem className="flex flex-col">
-                    <FormLabel>Date of Incident</FormLabel>
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <FormControl>
-                          <Button
-                            variant={'outline'}
-                            className={cn(
-                              'w-full pl-3 text-left font-normal',
-                              !field.value && 'text-muted-foreground'
-                            )}
-                          >
-                            {field.value ? (
-                              format(field.value, 'PPP')
-                            ) : (
-                              <span>Pick a date</span>
-                            )}
-                            <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                          </Button>
-                        </FormControl>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-auto p-0" align="start">
-                        <Calendar
-                          mode="single"
-                          selected={field.value}
-                          onSelect={field.onChange}
-                          disabled={(date) =>
-                            date > new Date() || date < new Date('1900-01-01')
-                          }
-                          initialFocus
-                        />
-                      </PopoverContent>
-                    </Popover>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-6">
-              <FormField
-                control={form.control}
-                name="location"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Location / Address</FormLabel>
-                    <FormControl>
-                      <Input placeholder="e.g., 123 Main St" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="city"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>City</FormLabel>
-                    <FormControl>
-                      <Input placeholder="e.g., Lagos" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
-            
-            <FormField
-              control={form.control}
-              name="description"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Detailed Description</FormLabel>
-                  <FormControl>
-                    <Textarea
-                      placeholder="Describe the incident in detail..."
-                      className="resize-y min-h-[120px]"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle className="font-headline">Parties Involved</CardTitle>
-            <CardDescription>Enter known suspect or victim information. Use IDs if available.</CardDescription>
-          </CardHeader>
-          <CardContent className="grid md:grid-cols-2 gap-6">
-            <FormField
-              control={form.control}
-              name="suspects"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Suspects</FormLabel>
-                  <FormControl>
-                    <Input placeholder="e.g., SP-001, John Doe" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="victims"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Victims</FormLabel>
-                  <FormControl>
-                    <Input placeholder="e.g., Jane Smith" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-          </CardContent>
-        </Card>
-        
-        <Card>
-          <CardHeader>
-            <CardTitle className="font-headline">Evidence Management</CardTitle>
-            <CardDescription>Upload digital evidence. A unique, immutable hash will be generated on the blockchain for each file.</CardDescription>
-          </CardHeader>
-          <CardContent>
-             <div className="space-y-4">
-               <div>
-                  <Label htmlFor="evidence-upload" className="flex items-center gap-2 cursor-pointer text-primary">
-                    <FileUp className="h-5 w-5" />
-                    <span>Upload Files</span>
-                  </Label>
-                  <Input id="evidence-upload" type="file" multiple onChange={handleFileChange} className="sr-only" />
-              </div>
+    <Card>
+      <CardHeader>
+        <CardTitle className="font-headline">File a New Crime Report</CardTitle>
+        <CardDescription>
+          Provide detailed information about the incident. All records are immutably stored on the blockchain.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            <Accordion type="multiple" defaultValue={['item-1', 'item-2', 'item-3']} className="w-full">
               
-              <div className="space-y-2">
-                {evidenceFiles.map((evidence, index) => (
-                  <div key={index} className="flex items-center justify-between p-2 border rounded-md bg-muted/50">
-                    <span className="text-sm truncate pr-4">{evidence.file.name}</span>
-                    {evidence.hash ? (
-                       <div className="flex items-center gap-2 text-green-600">
-                          <CheckCircle className="h-4 w-4" />
-                          <span className="text-xs font-mono truncate">{evidence.hash.substring(0, 12)}...</span>
-                       </div>
-                    ) : (
-                      <Button type="button" size="sm" variant="secondary" onClick={() => generateHash(index)}>
-                        Generate Hash
-                      </Button>
-                    )}
+              <AccordionItem value="item-1">
+                <AccordionTrigger className="font-headline text-lg">Incident Details</AccordionTrigger>
+                <AccordionContent className="pt-4 space-y-6">
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <FormField
+                      control={form.control}
+                      name="crimeType"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Crime Type</FormLabel>
+                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                              <SelectTrigger>
+                                <SelectValue placeholder="Select a crime type" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              <SelectItem value="Theft">Theft</SelectItem>
+                              <SelectItem value="Assault">Assault</SelectItem>
+                              <SelectItem value="Burglary">Burglary</SelectItem>
+                              <SelectItem value="Robbery">Robbery</SelectItem>
+                              <SelectItem value="Vandalism">Vandalism</SelectItem>
+                              <SelectItem value="Fraud">Fraud</SelectItem>
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="date"
+                      render={({ field }) => (
+                        <FormItem className="flex flex-col">
+                          <FormLabel>Date of Incident</FormLabel>
+                          <Popover>
+                            <PopoverTrigger asChild>
+                              <FormControl>
+                                <Button
+                                  variant={'outline'}
+                                  className={cn(
+                                    'w-full pl-3 text-left font-normal',
+                                    !field.value && 'text-muted-foreground'
+                                  )}
+                                >
+                                  {field.value ? (
+                                    format(field.value, 'PPP')
+                                  ) : (
+                                    <span>Pick a date</span>
+                                  )}
+                                  <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                                </Button>
+                              </FormControl>
+                            </PopoverTrigger>
+                            <PopoverContent className="w-auto p-0" align="start">
+                              <Calendar
+                                mode="single"
+                                selected={field.value}
+                                onSelect={field.onChange}
+                                disabled={(date) =>
+                                  date > new Date() || date < new Date('1900-01-01')
+                                }
+                                initialFocus
+                              />
+                            </PopoverContent>
+                          </Popover>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
                   </div>
-                ))}
-              </div>
-             </div>
-          </CardContent>
-        </Card>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <FormField
+                      control={form.control}
+                      name="location"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Location / Address</FormLabel>
+                          <FormControl>
+                            <Input placeholder="e.g., 123 Main St" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="city"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>City</FormLabel>
+                          <FormControl>
+                            <Input placeholder="e.g., Lagos" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+                  <FormField
+                    control={form.control}
+                    name="description"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Detailed Description</FormLabel>
+                        <FormControl>
+                          <Textarea
+                            placeholder="Describe the incident in detail..."
+                            className="resize-y min-h-[120px]"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </AccordionContent>
+              </AccordionItem>
 
-        <div className="flex justify-end">
-          <Button type="submit" size="lg" className="bg-primary hover:bg-primary/90">
-            Submit Report
-          </Button>
-        </div>
-      </form>
-    </Form>
+              <AccordionItem value="item-2">
+                <AccordionTrigger className="font-headline text-lg">Parties Involved</AccordionTrigger>
+                <AccordionContent className="pt-4 grid md:grid-cols-2 gap-6">
+                  <FormField
+                    control={form.control}
+                    name="suspects"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="flex items-center gap-2"><Users className="h-4 w-4"/> Suspects</FormLabel>
+                        <FormControl>
+                          <Input placeholder="e.g., SP-001, John Doe" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="victims"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="flex items-center gap-2"><BookUser className="h-4 w-4"/> Victims</FormLabel>
+                        <FormControl>
+                          <Input placeholder="e.g., Jane Smith" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-3">
+                 <AccordionTrigger className="font-headline text-lg">Evidence Management</AccordionTrigger>
+                 <AccordionContent className="pt-4 space-y-4">
+                   <div className="relative border-2 border-dashed border-muted-foreground/50 rounded-lg p-8 text-center hover:border-primary transition-colors">
+                      <FileUp className="mx-auto h-12 w-12 text-muted-foreground" />
+                      <p className="mt-2 text-sm text-muted-foreground">Drag & drop files or click to upload</p>
+                      <Input id="evidence-upload" type="file" multiple onChange={handleFileChange} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+                  </div>
+                  
+                  <div className="space-y-2">
+                    {evidenceFiles.map((evidence, index) => (
+                      <div key={index} className="flex items-center justify-between p-2 border rounded-md bg-muted/50">
+                        <div className="flex items-center gap-3">
+                          <File className="h-5 w-5 text-muted-foreground" />
+                          <span className="text-sm truncate pr-4">{evidence.file.name}</span>
+                        </div>
+                        {evidence.isHashing ? (
+                          <div className="flex items-center gap-2 text-primary">
+                            <Loader2 className="h-4 w-4 animate-spin" />
+                            <span className="text-xs">Generating...</span>
+                          </div>
+                        ) : evidence.hash ? (
+                           <div className="flex items-center gap-2 text-green-600">
+                              <CheckCircle className="h-4 w-4" />
+                              <span className="text-xs font-mono truncate" title={evidence.hash}>{evidence.hash.substring(0, 12)}...</span>
+                           </div>
+                        ) : (
+                          <Button type="button" size="sm" variant="secondary" onClick={() => generateHash(index)}>
+                            Generate Hash
+                          </Button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                 </AccordionContent>
+              </AccordionItem>
+
+            </Accordion>
+            
+            <div className="flex justify-end pt-4">
+              <Button type="submit" size="lg" className="bg-primary hover:bg-primary/90">
+                Submit Report
+              </Button>
+            </div>
+          </form>
+        </Form>
+      </CardContent>
+    </Card>
   );
 }
