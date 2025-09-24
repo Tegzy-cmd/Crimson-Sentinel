@@ -8,7 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { analyzeCrimeProfiles } from '@/ai/flows/analyze-crime-profiles-with-ai';
 import type { AnalyzeCrimeProfilesOutput } from '@/ai/flows/analyze-crime-profiles-with-ai';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Sparkles, User } from 'lucide-react';
+import { Loader2, Sparkles, User, Fingerprint } from 'lucide-react';
 import { crimeReports, suspectProfiles as allSuspectProfiles } from '@/lib/data';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { SuspectProfile } from '@/lib/types';
@@ -146,7 +146,23 @@ export function AiAnalysisClient() {
                                        <p><strong>Distinguishing Features:</strong> {profile.distinguishingFeatures}</p>
                                    </div>
                                </div>
+                               {profile.biometrics && (
+                                <div className="text-center p-2 rounded-lg bg-muted">
+                                    <Fingerprint className="h-10 w-10 text-primary mx-auto"/>
+                                    <p className="text-xs text-muted-foreground mt-1 font-semibold">Biometrics on File</p>
+                                </div>
+                               )}
                            </div>
+                           {profile.biometrics && (
+                            <div className="mt-4 p-3 rounded-md bg-muted/50">
+                                <h4 className="font-semibold mb-2 text-sm">Biometric Data</h4>
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs font-mono text-muted-foreground">
+                                    {profile.biometrics.fingerprintHash && <p><strong>Fingerprint:</strong> {profile.biometrics.fingerprintHash}</p>}
+                                    {profile.biometrics.retinalScanHash && <p><strong>Retina:</strong> {profile.biometrics.retinalScanHash}</p>}
+                                    {profile.biometrics.dnaSignature && <p><strong>DNA:</strong> {profile.biometrics.dnaSignature}</p>}
+                                </div>
+                            </div>
+                           )}
                            <div className="mt-4">
                                 <h4 className="font-semibold mb-2">Previous Offenses</h4>
                                 <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">

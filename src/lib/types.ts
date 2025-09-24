@@ -19,6 +19,11 @@ export type SuspectProfile = {
   profilePictureUrl?: string;
   lastKnownAddress: string;
   distinguishingFeatures: string;
+  biometrics?: {
+    fingerprintHash?: string;
+    retinalScanHash?: string;
+    dnaSignature?: string;
+  };
   previousOffenses: {
     offense: string;
     date: string;

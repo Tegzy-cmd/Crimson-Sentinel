@@ -87,6 +87,11 @@ export const suspectProfiles: SuspectProfile[] = [
     profilePictureUrl: 'https://picsum.photos/seed/sp-001/100/100',
     lastKnownAddress: 'Unknown, believed to be in Lagos mainland',
     distinguishingFeatures: 'Faint scar above left eyebrow. Tattoo of a spider on right forearm.',
+    biometrics: {
+      fingerprintHash: "0xf4b1...a2c3",
+      retinalScanHash: "0x9d8e...f7g6",
+      dnaSignature: "0x3h2j...k1l0"
+    },
     previousOffenses: [
       { offense: 'Petty Theft', date: '2019-05-12', caseId: 'CR-2019-112' },
       { offense: 'Breaking and Entering', date: '2021-11-30', caseId: 'CR-2021-543' },
@@ -101,6 +106,9 @@ export const suspectProfiles: SuspectProfile[] = [
     profilePictureUrl: 'https://picsum.photos/seed/sp-002/100/100',
     lastKnownAddress: '15 Gwarimpa Estate, Abuja',
     distinguishingFeatures: 'Wears glasses. Often seen with a high-end laptop.',
+    biometrics: {
+      fingerprintHash: "0xab12...c3d4",
+    },
     previousOffenses: [
         { offense: 'Identity Theft', date: '2022-01-20', caseId: 'CR-2022-089' },
     ],
@@ -114,6 +122,10 @@ export const suspectProfiles: SuspectProfile[] = [
     profilePictureUrl: 'https://picsum.photos/seed/sp-003/100/100',
     lastKnownAddress: 'Aba, Abia State',
     distinguishingFeatures: 'Lanky build. Walks with a slight limp.',
+    biometrics: {
+        fingerprintHash: "0x5e6f...a7b8",
+        dnaSignature: "0x9c8d...e7f6"
+    },
     previousOffenses: [
       { offense: 'Vandalism', date: '2020-08-01', caseId: 'CR-2020-331' },
     ],
