@@ -75,7 +75,7 @@ export function CrimeRecordsTable() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="flex flex-col md:flex-row gap-4 mb-4">
+        <div className="flex flex-col sm:flex-row gap-2 mb-4">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
@@ -85,24 +85,26 @@ export function CrimeRecordsTable() {
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
-          <Select value={crimeTypeFilter} onValueChange={setCrimeTypeFilter}>
-            <SelectTrigger className="md:w-[180px]">
-              <SelectValue placeholder="Filter by type" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All Crime Types</SelectItem>
-              {crimeTypes.map(type => <SelectItem key={type} value={type}>{type}</SelectItem>)}
-            </SelectContent>
-          </Select>
-          <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="md:w-[180px]">
-              <SelectValue placeholder="Filter by status" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All Statuses</SelectItem>
-               {statuses.map(status => <SelectItem key={status} value={status}>{status}</SelectItem>)}
-            </SelectContent>
-          </Select>
+          <div className="flex gap-2">
+            <Select value={crimeTypeFilter} onValueChange={setCrimeTypeFilter}>
+              <SelectTrigger className="w-full sm:w-[180px]">
+                <SelectValue placeholder="Filter by type" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Crime Types</SelectItem>
+                {crimeTypes.map(type => <SelectItem key={type} value={type}>{type}</SelectItem>)}
+              </SelectContent>
+            </Select>
+            <Select value={statusFilter} onValueChange={setStatusFilter}>
+              <SelectTrigger className="w-full sm:w-[180px]">
+                <SelectValue placeholder="Filter by status" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Statuses</SelectItem>
+                 {statuses.map(status => <SelectItem key={status} value={status}>{status}</SelectItem>)}
+              </SelectContent>
+            </Select>
+          </div>
         </div>
 
         <div className="rounded-md border">
@@ -110,9 +112,9 @@ export function CrimeRecordsTable() {
             <TableHeader>
               <TableRow>
                 <TableHead>Case ID</TableHead>
-                <TableHead>Crime Type</TableHead>
-                <TableHead>Location</TableHead>
-                <TableHead>Date</TableHead>
+                <TableHead className="hidden sm:table-cell">Crime Type</TableHead>
+                <TableHead className="hidden md:table-cell">Location</TableHead>
+                <TableHead className="hidden lg:table-cell">Date</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
               </TableRow>
@@ -122,9 +124,9 @@ export function CrimeRecordsTable() {
                 paginatedReports.map((report: CrimeReport) => (
                   <TableRow key={report.caseId}>
                     <TableCell className="font-medium">{report.caseId}</TableCell>
-                    <TableCell>{report.crimeType}</TableCell>
-                    <TableCell>{report.location}</TableCell>
-                    <TableCell>{formatDate(report.date)}</TableCell>
+                    <TableCell className="hidden sm:table-cell">{report.crimeType}</TableCell>
+                    <TableCell className="hidden md:table-cell">{report.location}</TableCell>
+                    <TableCell className="hidden lg:table-cell">{formatDate(report.date)}</TableCell>
                     <TableCell>
                       <Badge variant={statusStyles[report.status] || 'default'}>
                         {report.status}
@@ -147,7 +149,7 @@ export function CrimeRecordsTable() {
             </TableBody>
           </Table>
         </div>
-        <div className="flex items-center justify-end space-x-2 py-4">
+        <div className="flex items-center justify-between sm:justify-end space-x-2 py-4">
             <Button
               variant="outline"
               size="sm"

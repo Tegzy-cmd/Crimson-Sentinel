@@ -62,7 +62,7 @@ export function AiAnalysisClient() {
 
   return (
     <div className="space-y-6">
-      <div className="grid md:grid-cols-2 gap-6">
+      <div className="grid lg:grid-cols-2 gap-6">
         <Card>
           <CardHeader>
             <CardTitle>Crime Reports (JSON)</CardTitle>
@@ -129,8 +129,8 @@ export function AiAnalysisClient() {
                 <CardContent className="space-y-4">
                     {updatedProfiles.map(profile => (
                        <Card key={profile.profileId} className="p-4">
-                           <div className="flex items-start gap-4">
-                               <Avatar className="w-20 h-20 border">
+                           <div className="flex flex-col sm:flex-row items-start gap-4">
+                               <Avatar className="w-20 h-20 border self-start">
                                    {profile.profilePictureUrl && <AvatarImage src={profile.profilePictureUrl} alt={profile.name} />}
                                    <AvatarFallback>
                                        <User className="w-8 h-8"/>
@@ -139,7 +139,7 @@ export function AiAnalysisClient() {
                                <div className="flex-1">
                                    <CardTitle className="text-xl">{profile.name}</CardTitle>
                                    <CardDescription>Profile ID: {profile.profileId}</CardDescription>
-                                   <div className="mt-2 text-sm text-muted-foreground">
+                                   <div className="mt-2 text-sm text-muted-foreground space-y-1">
                                        <p><strong>Age:</strong> {profile.age}</p>
                                        <p><strong>Gender:</strong> {profile.gender}</p>
                                        <p><strong>Last Known Address:</strong> {profile.lastKnownAddress}</p>
@@ -147,7 +147,7 @@ export function AiAnalysisClient() {
                                    </div>
                                </div>
                                {profile.biometrics && (
-                                <div className="text-center p-2 rounded-lg bg-muted">
+                                <div className="text-center p-2 rounded-lg bg-muted self-start mt-2 sm:mt-0">
                                     <Fingerprint className="h-10 w-10 text-primary mx-auto"/>
                                     <p className="text-xs text-muted-foreground mt-1 font-semibold">Biometrics on File</p>
                                 </div>

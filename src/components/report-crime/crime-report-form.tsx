@@ -36,6 +36,7 @@ import { format } from 'date-fns';
 import { useToast } from '@/hooks/use-toast';
 import { useState } from 'react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../ui/accordion';
+import { Label } from '../ui/label';
 
 const formSchema = z.object({
   crimeType: z.string().min(1, 'Crime type is required'),
@@ -123,7 +124,7 @@ export function CrimeReportForm() {
               <AccordionItem value="item-1">
                 <AccordionTrigger className="font-headline text-lg">Incident Details</AccordionTrigger>
                 <AccordionContent className="pt-4 space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6 items-start">
+                  <div className="grid sm:grid-cols-2 gap-6 items-start">
                     <FormField
                       control={form.control}
                       name="crimeType"
@@ -191,7 +192,7 @@ export function CrimeReportForm() {
                       )}
                     />
                   </div>
-                  <div className="grid md:grid-cols-2 gap-6">
+                  <div className="grid sm:grid-cols-2 gap-6">
                     <FormField
                       control={form.control}
                       name="location"
@@ -241,7 +242,7 @@ export function CrimeReportForm() {
 
               <AccordionItem value="item-2">
                 <AccordionTrigger className="font-headline text-lg">Parties Involved</AccordionTrigger>
-                <AccordionContent className="pt-4 grid md:grid-cols-2 gap-6">
+                <AccordionContent className="pt-4 grid sm:grid-cols-2 gap-6">
                   <FormField
                     control={form.control}
                     name="suspects"
@@ -282,26 +283,28 @@ export function CrimeReportForm() {
                   
                   <div className="space-y-2">
                     {evidenceFiles.map((evidence, index) => (
-                      <div key={index} className="flex items-center justify-between p-2 border rounded-md bg-muted/50">
-                        <div className="flex items-center gap-3">
-                          <File className="h-5 w-5 text-muted-foreground" />
-                          <span className="text-sm truncate pr-4">{evidence.file.name}</span>
+                      <div key={index} className="flex items-center justify-between p-2 border rounded-md bg-muted/50 flex-wrap">
+                        <div className="flex items-center gap-3 flex-1 min-w-0">
+                          <File className="h-5 w-5 text-muted-foreground flex-shrink-0" />
+                          <span className="text-sm truncate" title={evidence.file.name}>{evidence.file.name}</span>
                         </div>
-                        {evidence.isHashing ? (
-                          <div className="flex items-center gap-2 text-primary">
-                            <Loader2 className="h-4 w-4 animate-spin" />
-                            <span className="text-xs">Generating...</span>
-                          </div>
-                        ) : evidence.hash ? (
-                           <div className="flex items-center gap-2 text-green-600">
-                              <CheckCircle className="h-4 w-4" />
-                              <span className="text-xs font-mono truncate" title={evidence.hash}>{evidence.hash.substring(0, 12)}...</span>
-                           </div>
-                        ) : (
-                          <Button type="button" size="sm" variant="secondary" onClick={() => generateHash(index)}>
-                            Generate Hash
-                          </Button>
-                        )}
+                        <div className="mt-2 w-full sm:mt-0 sm:w-auto sm:pl-2">
+                          {evidence.isHashing ? (
+                            <div className="flex items-center gap-2 text-primary justify-end">
+                              <Loader2 className="h-4 w-4 animate-spin" />
+                              <span className="text-xs">Generating...</span>
+                            </div>
+                          ) : evidence.hash ? (
+                             <div className="flex items-center gap-2 text-green-600 justify-end">
+                                <CheckCircle className="h-4 w-4" />
+                                <span className="text-xs font-mono truncate" title={evidence.hash}>{evidence.hash.substring(0, 12)}...</span>
+                             </div>
+                          ) : (
+                            <Button type="button" size="sm" variant="secondary" onClick={() => generateHash(index)} className="w-full sm:w-auto">
+                              Generate Hash
+                            </Button>
+                          )}
+                        </div>
                       </div>
                     ))}
                   </div>
