@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "login-bg",
+      "description": "Abstract background for login screen",
+      "imageUrl": "https://images.unsplash.com/photo-1563441082154-be8c9b37f115?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YWJzdHJhY3QlMjBidWlsZGluZ3xlbnwwfHx8fDE3NTg2ODY0MjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract building"
+    }
+  ]
 }
