@@ -149,7 +149,7 @@ export function CrimeRecordsTable() {
                     <TableCell className="hidden md:table-cell">{report.location}</TableCell>
                     <TableCell className="hidden lg:table-cell">{formatDate(report.date)}</TableCell>
                     <TableCell>
-                      <Badge variant={statusStyles[report.status] || 'default'}>
+                      <Badge variant={statusStyles[report.status] || 'default'} className={report.status === 'Under Investigation' ? 'bg-accent text-accent-foreground' : ''}>
                         {report.status}
                       </Badge>
                     </TableCell>
@@ -225,7 +225,7 @@ export function CrimeRecordsTable() {
                              <BadgeInfo className="h-5 w-5 text-muted-foreground" />
                             <div>
                                 <p className="font-semibold">Status</p>
-                                <Badge variant={statusStyles[selectedReport.status] || 'default'}>{selectedReport.status}</Badge>
+                                <Badge variant={statusStyles[selectedReport.status] || 'default'} className={selectedReport.status === 'Under Investigation' ? 'bg-accent text-accent-foreground' : ''}>{selectedReport.status}</Badge>
                             </div>
                         </div>
                     </div>

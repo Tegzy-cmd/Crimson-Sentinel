@@ -2,12 +2,14 @@ import { StatsCard } from "@/components/dashboard/stats-card";
 import { CrimeTrendsChart } from "@/components/dashboard/crime-trends-chart";
 import { CrimeHotspotsChart } from "@/components/dashboard/crime-hotspots-chart";
 import { RecentActivity } from "@/components/dashboard/recent-activity";
-import { FileText, ShieldCheck, BarChart, Users } from "lucide-react";
+import { FileText, ShieldCheck, BarChart, Users, AlertTriangle } from "lucide-react";
 import { crimeReports } from "@/lib/data";
+import { Badge } from "@/components/ui/badge";
 
 export default function DashboardPage() {
   const totalReports = crimeReports.length;
-  const openCases = crimeReports.filter(r => r.status === 'Open' || r.status === 'Under Investigation').length;
+  const openCases = crimeReports.filter(r => r.status === 'Open').length;
+  const investigatingCases = crimeReports.filter(r => r.status === 'Under Investigation').length;
   const closedCases = crimeReports.filter(r => r.status === 'Closed').length;
 
   return (
@@ -22,23 +24,23 @@ export default function DashboardPage() {
         <StatsCard 
           title="Open Cases" 
           value={openCases.toString()} 
-          icon={ShieldCheck}
-          description="Cases under investigation" 
-          color="text-yellow-500"
+          icon={AlertTriangle}
+          description="New cases requiring attention" 
+          color="destructive"
+        />
+        <StatsCard 
+          title="Under Investigation" 
+          value={investigatingCases.toString()} 
+          icon={ShieldCheck} 
+          description="Cases actively being investigated"
+          color="accent"
         />
         <StatsCard 
           title="Closed Cases" 
           value={closedCases.toString()} 
           icon={BarChart} 
           description="Successfully resolved cases"
-          color="text-green-500"
-        />
-        <StatsCard 
-          title="Repeat Offenders" 
-          value="3" 
-          icon={Users} 
-          description="Suspects with multiple cases"
-          color="text-red-500"
+          color="secondary"
         />
       </div>
 
