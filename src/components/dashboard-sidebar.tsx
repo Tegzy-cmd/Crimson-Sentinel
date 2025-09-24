@@ -59,6 +59,7 @@ export function DashboardSidebar() {
                   asChild
                   isActive={pathname === item.href}
                   tooltip={item.label}
+                  className="data-[active=true]:border-l-2 data-[active=true]:border-sidebar-primary data-[active=true]:pl-[calc(0.5rem-2px)]"
                 >
                   <div>
                     <item.icon />
@@ -87,7 +88,7 @@ export function DashboardSidebar() {
               </div>
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent side="right" align="start">
+          <DropdownMenuContent side="right" align="start" className="w-56">
             <DropdownMenuLabel>My Account</DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem>Profile</DropdownMenuItem>
