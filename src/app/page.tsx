@@ -14,7 +14,7 @@ export default function Home() {
           src={loginBg.imageUrl}
           alt={loginBg.description}
           fill
-          className="object-cover -z-10 brightness-50"
+          className="object-cover -z-10 brightness-[.25]"
           data-ai-hint={loginBg.imageHint}
           priority
         />
@@ -24,7 +24,7 @@ export default function Home() {
         <h1 className="font-headline text-2xl font-bold">LawChain</h1>
       </div>
       
-      <Card className="w-full max-w-sm">
+      <Card className="w-full max-w-sm bg-card/80 backdrop-blur-sm border-border/50">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl font-headline">Welcome Back</CardTitle>
           <CardDescription>Enter your credentials to access your account</CardDescription>
