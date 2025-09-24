@@ -4,7 +4,7 @@
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from "recharts"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { crimeReports } from "@/lib/data"
-import { ChartTooltipContent } from "@/components/ui/chart"
+import { ChartContainer, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
 
 const chartData = crimeReports.reduce((acc, report) => {
   const city = report.city;
@@ -17,6 +17,13 @@ const chartData = crimeReports.reduce((acc, report) => {
   return acc;
 }, [] as { name: string; total: number }[]);
 
+const chartConfig = {
+  total: {
+    label: "Total",
+    color: "hsl(var(--accent))",
+  },
+} satisfies ChartConfig;
+
 
 export function CrimeHotspotsChart() {
   return (
@@ -26,8 +33,8 @@ export function CrimeHotspotsChart() {
         <CardDescription>Crime frequency by city</CardDescription>
       </CardHeader>
       <CardContent>
-        <ResponsiveContainer width="100%" height={300}>
-          <BarChart data={chartData} layout="vertical">
+        <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
+          <BarChart data={chartData} layout="vertical" accessibilityLayer>
             <XAxis type="number" hide />
             <YAxis
               dataKey="name"
@@ -41,7 +48,7 @@ export function CrimeHotspotsChart() {
              <Tooltip cursor={{ fill: 'hsl(var(--muted))' }} content={<ChartTooltipContent />} />
             <Bar dataKey="total" fill="hsl(var(--accent))" radius={[0, 4, 4, 0]} barSize={20} />
           </BarChart>
-        </ResponsiveContainer>
+        </ChartContainer>
       </CardContent>
     </Card>
   )
