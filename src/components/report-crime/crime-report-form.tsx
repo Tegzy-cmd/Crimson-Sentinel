@@ -35,6 +35,7 @@ import { Calendar } from '../ui/calendar';
 import { format } from 'date-fns';
 import { useToast } from '@/hooks/use-toast';
 import { useState } from 'react';
+import { Label } from '@/components/ui/label';
 
 const formSchema = z.object({
   crimeType: z.string().min(1, 'Crime type is required'),
