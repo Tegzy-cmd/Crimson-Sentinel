@@ -20,7 +20,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { crimeReports as allCrimeReports } from '@/lib/data';
 import { CrimeReport } from '@/lib/types';
-import { Eye, Search, X, Calendar, MapPin, BadgeInfo, FileDigit, Copy } from 'lucide-react';
+import { Eye, Search, X, Calendar, MapPin, BadgeInfo, FileDigit, Copy, Pencil } from 'lucide-react';
 import { Input } from '../ui/input';
 import {
   Select,
@@ -40,6 +40,7 @@ import {
 } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
 import { cva } from 'class-variance-authority';
+import { Label } from '../ui/label';
 
 const statusVariants = cva("", {
   variants: {
@@ -51,7 +52,10 @@ const statusVariants = cva("", {
   },
 });
 
+const statuses: CrimeReport['status'][] = ['Open', 'Under Investigation', 'Closed'];
+
 export function CrimeRecordsTable() {
+  const [crimeReports, setCrimeReports] = React.useState<CrimeReport[]>(allCrimeReports);
   const [searchTerm, setSearchTerm] = React.useState('');
   const [statusFilter, setStatusFilter] = React.useState('all');
   const [crimeTypeFilter, setCrimeTypeFilter] = React.useState('all');
@@ -61,7 +65,7 @@ export function CrimeRecordsTable() {
   const reportsPerPage = 7;
 
   const filteredReports = React.useMemo(() => {
-    return allCrimeReports.filter((report) => {
+    return crimeReports.filter((report) => {
       const searchMatch =
         report.caseId.toLowerCase().includes(searchTerm.toLowerCase()) ||
         report.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -70,7 +74,7 @@ export function CrimeRecordsTable() {
       const crimeTypeMatch = crimeTypeFilter === 'all' || report.crimeType === crimeTypeFilter;
       return searchMatch && statusMatch && crimeTypeMatch;
     });
-  }, [searchTerm, statusFilter, crimeTypeFilter]);
+  }, [searchTerm, statusFilter, crimeTypeFilter, crimeReports]);
   
   const paginatedReports = filteredReports.slice(
     (currentPage - 1) * reportsPerPage,
@@ -80,13 +84,29 @@ export function CrimeRecordsTable() {
   const totalPages = Math.ceil(filteredReports.length / reportsPerPage);
   
   const crimeTypes = Array.from(new Set(allCrimeReports.map(r => r.crimeType)));
-  const statuses = Array.from(new Set(allCrimeReports.map(r => r.status)));
   
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);
     toast({
       title: "Copied to clipboard!",
       description: "The evidence hash has been copied.",
+    });
+  };
+
+  const handleStatusChange = (caseId: string, newStatus: CrimeReport['status']) => {
+    // In a real app, this would be an API call.
+    // For now, we simulate the update locally.
+    setCrimeReports(prevReports => 
+      prevReports.map(report => 
+        report.caseId === caseId ? { ...report, status: newStatus } : report
+      )
+    );
+    setSelectedReport(prevReport => 
+        prevReport && prevReport.caseId === caseId ? { ...prevReport, status: newStatus } : prevReport
+    );
+    toast({
+      title: 'Status Updated',
+      description: `Case ${caseId} status changed to ${newStatus}.`,
     });
   };
 
@@ -211,29 +231,48 @@ export function CrimeRecordsTable() {
                 </DialogHeader>
                 <div className="grid gap-6 py-4 text-sm max-h-[70vh] overflow-y-auto pr-6">
                     {/* Key Info Section */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-                        <div className="flex items-center gap-3">
-                            <Calendar className="h-5 w-5 text-muted-foreground" />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 border-b pb-4">
+                        <div className="flex items-start gap-3">
+                            <Calendar className="h-5 w-5 text-muted-foreground mt-1" />
                             <div>
                                 <p className="font-semibold">Date</p>
                                 <p className="text-muted-foreground">{formatDate(selectedReport.date)}</p>
                             </div>
                         </div>
-                        <div className="flex items-center gap-3">
-                            <MapPin className="h-5 w-5 text-muted-foreground" />
+                        <div className="flex items-start gap-3">
+                            <MapPin className="h-5 w-5 text-muted-foreground mt-1" />
                             <div>
                                 <p className="font-semibold">Location</p>
                                 <p className="text-muted-foreground">{selectedReport.location}, {selectedReport.city}</p>
                             </div>
                         </div>
-                        <div className="flex items-center gap-3 col-span-1 md:col-span-2">
-                             <BadgeInfo className="h-5 w-5 text-muted-foreground" />
+                        <div className="flex items-start gap-3">
+                             <BadgeInfo className="h-5 w-5 text-muted-foreground mt-1" />
                             <div>
-                                <p className="font-semibold">Status</p>
+                                <p className="font-semibold">Current Status</p>
                                 <Badge variant="outline" className={cn(statusVariants({ status: selectedReport.status }))}>{selectedReport.status}</Badge>
                             </div>
                         </div>
                     </div>
+
+                    {/* Status Update Section */}
+                    <div className='space-y-2'>
+                        <Label htmlFor="status-update" className='flex items-center gap-2 font-semibold text-base'><Pencil className='h-4 w-4' />Update Case Status</Label>
+                        <Select 
+                            value={selectedReport.status}
+                            onValueChange={(newStatus: CrimeReport['status']) => handleStatusChange(selectedReport.caseId, newStatus)}
+                        >
+                            <SelectTrigger id="status-update" className="w-full sm:w-[240px]">
+                                <SelectValue placeholder="Change status..." />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {statuses.map(status => (
+                                    <SelectItem key={status} value={status}>{status}</SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                    </div>
+
                     {/* Description Section */}
                     <div className="space-y-2">
                         <h4 className="font-semibold text-base">Incident Description</h4>
@@ -293,3 +332,5 @@ export function CrimeRecordsTable() {
     </>
   );
 }
+
+    
