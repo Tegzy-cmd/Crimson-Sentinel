@@ -20,7 +20,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { crimeReports as allCrimeReports } from '@/lib/data';
 import { CrimeReport } from '@/lib/types';
-import { Eye, Search } from 'lucide-react';
+import { Eye, Search, X } from 'lucide-react';
 import { Input } from '../ui/input';
 import {
   Select,
@@ -30,6 +30,14 @@ import {
   SelectValue,
 } from '../ui/select';
 import { formatDate } from '@/lib/utils';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogClose,
+} from '@/components/ui/dialog';
 
 const statusStyles: { [key: string]: 'default' | 'secondary' | 'destructive' | 'outline' } = {
   'Open': 'destructive',
@@ -42,6 +50,7 @@ export function CrimeRecordsTable() {
   const [statusFilter, setStatusFilter] = React.useState('all');
   const [crimeTypeFilter, setCrimeTypeFilter] = React.useState('all');
   const [currentPage, setCurrentPage] = React.useState(1);
+  const [selectedReport, setSelectedReport] = React.useState<CrimeReport | null>(null);
   const reportsPerPage = 7;
 
   const filteredReports = React.useMemo(() => {
@@ -67,6 +76,7 @@ export function CrimeRecordsTable() {
   const statuses = Array.from(new Set(allCrimeReports.map(r => r.status)));
 
   return (
+    <>
     <Card>
       <CardHeader>
         <CardTitle className="font-headline">Crime Records</CardTitle>
@@ -85,7 +95,7 @@ export function CrimeRecordsTable() {
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap sm:flex-nowrap gap-2">
             <Select value={crimeTypeFilter} onValueChange={setCrimeTypeFilter}>
               <SelectTrigger className="w-full sm:w-[180px]">
                 <SelectValue placeholder="Filter by type" />
@@ -133,8 +143,9 @@ export function CrimeRecordsTable() {
                       </Badge>
                     </TableCell>
                     <TableCell className="text-right">
-                      <Button variant="ghost" size="icon">
+                      <Button variant="ghost" size="icon" onClick={() => setSelectedReport(report)}>
                         <Eye className="h-4 w-4" />
+                        <span className="sr-only">View Details</span>
                       </Button>
                     </TableCell>
                   </TableRow>
@@ -172,5 +183,71 @@ export function CrimeRecordsTable() {
         </div>
       </CardContent>
     </Card>
+
+    {selectedReport && (
+        <Dialog open={!!selectedReport} onOpenChange={(open) => !open && setSelectedReport(null)}>
+            <DialogContent className="sm:max-w-2xl">
+                <DialogHeader>
+                    <DialogTitle className="font-headline text-2xl">Case Details: {selectedReport.caseId}</DialogTitle>
+                    <DialogDescription>
+                        Full report for {selectedReport.crimeType} at {selectedReport.location}.
+                    </DialogDescription>
+                </DialogHeader>
+                <div className="grid gap-4 py-4 text-sm">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-2">
+                        <div><strong className="font-medium text-muted-foreground">Date:</strong></div>
+                        <div>{formatDate(selectedReport.date)}</div>
+                        <div><strong className="font-medium text-muted-foreground">Status:</strong></div>
+                        <div><Badge variant={statusStyles[selectedReport.status] || 'default'}>{selectedReport.status}</Badge></div>
+                        <div><strong className="font-medium text-muted-foreground">City:</strong></div>
+                        <div>{selectedReport.city}</div>
+                    </div>
+                    <div className="space-y-1">
+                        <div className="font-medium text-muted-foreground">Description</div>
+                        <p className="bg-muted/50 p-3 rounded-md">{selectedReport.description}</p>
+                    </div>
+                     <div className="space-y-2">
+                        <div className="font-medium text-muted-foreground">Involved Parties</div>
+                        <div className="grid grid-cols-2 gap-4">
+                            <div>
+                                <h4 className="font-semibold">Suspects</h4>
+                                <ul className="list-disc list-inside text-muted-foreground">
+                                    {selectedReport.suspects.map(s => <li key={s}>{s}</li>)}
+                                </ul>
+                            </div>
+                             <div>
+                                <h4 className="font-semibold">Victims</h4>
+                                <ul className="list-disc list-inside text-muted-foreground">
+                                    {selectedReport.victims.map(v => <li key={v}>{v}</li>)}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="space-y-2">
+                        <div className="font-medium text-muted-foreground">Evidence on Record</div>
+                        {selectedReport.evidence.length > 0 ? (
+                            <ul className="space-y-1 font-mono text-xs">
+                                {selectedReport.evidence.map(e => (
+                                    <li key={e.id} className="flex justify-between items-center bg-muted/50 p-2 rounded-md">
+                                        <span>{e.name}</span>
+                                        <span className="text-muted-foreground" title={e.hash}>{e.hash}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        ) : (
+                            <p className="text-muted-foreground">No evidence recorded for this case.</p>
+                        )}
+                    </div>
+                </div>
+                 <DialogClose asChild>
+                    <Button type="button" variant="secondary" className="absolute top-4 right-4 !m-0 h-8 w-8 p-0">
+                         <X className="h-4 w-4" />
+                        <span className="sr-only">Close</span>
+                    </Button>
+                </DialogClose>
+            </DialogContent>
+        </Dialog>
+    )}
+    </>
   );
 }
