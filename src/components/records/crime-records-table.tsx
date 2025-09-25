@@ -124,7 +124,7 @@ export function CrimeRecordsTable() {
     setSelectedReport(report);
     setDialogLoading(true);
     // simulate data fetch delay
-    setTimeout(() => setDialogLoading(false), 2500);
+    setTimeout(() => setDialogLoading(false), 3500);
   };
 
   return (

@@ -28,12 +28,12 @@ export function DecryptingAnimation() {
         }
         return prev + 1;
       });
-    }, 20);
+    }, 30);
 
     const textInterval = setInterval(() => {
         const targetText = 'DECRYPTING BLOCKCHAIN RECORD...';
         setDisplayText(currentText => {
-            if (currentText === targetText) {
+            if (currentText === targetText && progress > 70) {
                 clearInterval(textInterval);
                 return targetText;
             }
@@ -53,7 +53,7 @@ export function DecryptingAnimation() {
             const revealPosition = Math.floor(targetText.length * (progress / 100));
             return targetText.substring(0, revealPosition) + nextText.substring(revealPosition);
         });
-    }, 60);
+    }, 75);
 
     return () => {
       clearInterval(progressInterval);
@@ -103,7 +103,7 @@ export function DecryptingAnimation() {
                 className="absolute top-0 left-0 w-full h-1 bg-cyber-green/70"
                 style={{ boxShadow: '0 0 8px 2px #00FF9C' }}
                 animate={{ top: ['0%', '100%'] }}
-                transition={{ duration: 1.5, repeat: Infinity, ease: 'linear' }}
+                transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
             />
             <div className="text-xs text-cyber-green/50 break-all leading-relaxed h-full overflow-hidden">
                 {generateRandomString(2000)}
