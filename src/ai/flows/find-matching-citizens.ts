@@ -3,28 +3,12 @@
  * @fileOverview An AI agent to find matching citizen profiles based on a generated mugshot.
  *
  * - findMatchingCitizens - A function that triggers the citizen matching flow.
- * - FindMatchingCitizensInput - The input type for the findMatchingCitizens function.
- * - FindMatchingCitizensOutput - The return type for the findMatchingCitizens function.
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import { CitizenProfile } from '@/lib/types';
+import { CitizenProfile, FindMatchingCitizensInputSchema, FindMatchingCitizensOutputSchema, type FindMatchingCitizensInput, type FindMatchingCitizensOutput } from '@/lib/types';
 
-export const FindMatchingCitizensInputSchema = z.object({
-  mugshotDataUri: z
-    .string()
-    .describe(
-      "A generated mugshot of a person of interest, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
-    ),
-    citizenProfiles: z.array(z.custom<CitizenProfile>()).describe('A list of citizen profiles to search through.'),
-});
-export type FindMatchingCitizensInput = z.infer<typeof FindMatchingCitizensInputSchema>;
-
-export const FindMatchingCitizensOutputSchema = z.object({
-  matchingCitizenIds: z.array(z.string()).describe('A list of profile IDs of citizens who are a potential match to the provided mugshot.'),
-});
-export type FindMatchingCitizensOutput = z.infer<typeof FindMatchingCitizensOutputSchema>;
 
 export async function findMatchingCitizens(input: FindMatchingCitizensInput): Promise<FindMatchingCitizensOutput> {
   return findMatchingCitizensFlow(input);

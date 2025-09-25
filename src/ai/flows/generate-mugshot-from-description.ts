@@ -3,27 +3,11 @@
  * @fileOverview An AI agent to generate a mugshot from a textual description.
  *
  * - generateMugshotFromDescription - A function that triggers the mugshot generation flow.
- * - GenerateMugshotFromDescriptionInput - The input type for the generateMugshotFromDescription function.
- * - GenerateMugshotFromDescriptionOutput - The return type for the generateMugshotFromDescription function.
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
 import {googleAI} from '@genkit-ai/googleai';
-
-export const GenerateMugshotFromDescriptionInputSchema = z.object({
-  description: z.string().describe('A detailed textual description of a person of interest.'),
-});
-export type GenerateMugshotFromDescriptionInput = z.infer<typeof GenerateMugshotFromDescriptionInputSchema>;
-
-export const GenerateMugshotFromDescriptionOutputSchema = z.object({
-  mugshotDataUri: z
-    .string()
-    .describe(
-      "The generated mugshot image as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
-    ),
-});
-export type GenerateMugshotFromDescriptionOutput = z.infer<typeof GenerateMugshotFromDescriptionOutputSchema>;
+import { GenerateMugshotFromDescriptionInputSchema, GenerateMugshotFromDescriptionOutputSchema, type GenerateMugshotFromDescriptionInput, type GenerateMugshotFromDescriptionOutput } from '@/lib/types';
 
 
 export async function generateMugshotFromDescription(input: GenerateMugshotFromDescriptionInput): Promise<GenerateMugshotFromDescriptionOutput> {
