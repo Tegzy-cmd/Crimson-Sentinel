@@ -23,7 +23,7 @@ export default function LoginPage() {
       <div className="absolute top-8 left-8">
         <Link href="/" className="flex items-center gap-2 text-white">
           <Icons.logo className="h-8 w-8" />
-          <h1 className="font-headline text-2xl font-bold">LawChain</h1>
+          <h1 className="font-headline text-2xl font-bold">Crimson Sentinel</h1>
         </Link>
       </div>
       

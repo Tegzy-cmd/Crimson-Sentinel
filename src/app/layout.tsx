@@ -4,8 +4,8 @@ import { Toaster } from "@/components/ui/toaster"
 import { FirebaseProvider } from '@/firebase/provider';
 
 export const metadata: Metadata = {
-  title: 'LawChain',
-  description: 'Blockchain-Based Crime Profiling System',
+  title: 'Crimson Sentinel',
+  description: 'Advanced Crime Profiling and Analysis Platform',
 };
 
 export default function RootLayout({

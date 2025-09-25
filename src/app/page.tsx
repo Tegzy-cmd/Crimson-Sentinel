@@ -15,7 +15,7 @@ export default function Home() {
         <div className="container mx-auto h-16 flex items-center justify-between px-4">
           <Link href="/" className="flex items-center gap-2">
             <Icons.logo className="h-8 w-8 text-primary" />
-            <span className="font-headline text-xl font-bold">LawChain</span>
+            <span className="font-headline text-xl font-bold">Crimson Sentinel</span>
           </Link>
           <div className="flex items-center gap-2">
             <Button asChild variant="outline">
@@ -46,7 +46,7 @@ export default function Home() {
               Revolutionizing Crime Profiling
             </h1>
             <p className="text-lg md:text-xl max-w-3xl mx-auto text-muted-foreground mb-8">
-              LawChain provides an immutable, blockchain-based platform for secure and transparent crime data management, empowering law enforcement with next-generation tools.
+              Crimson Sentinel provides an immutable, blockchain-based platform for secure and transparent crime data management, empowering law enforcement with next-generation tools.
             </p>
             <Button size="lg" asChild>
               <Link href="/dashboard">Access Dashboard</Link>
@@ -110,7 +110,7 @@ export default function Home() {
 
       <footer className="py-6 bg-card border-t">
         <div className="container mx-auto text-center text-muted-foreground text-sm px-4">
-          <p>&copy; {new Date().getFullYear()} LawChain. All Rights Reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Crimson Sentinel. All Rights Reserved.</p>
         </div>
       </footer>
     </div>

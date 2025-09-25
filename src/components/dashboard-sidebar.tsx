@@ -53,7 +53,7 @@ export function DashboardSidebar() {
         <div className="flex items-center gap-2">
           <Icons.logo className="size-8 text-sidebar-primary" />
           <span className="text-xl font-bold font-headline text-sidebar-foreground">
-            LawChain
+            Crimson Sentinel
           </span>
         </div>
       </SidebarHeader>
