@@ -22,7 +22,7 @@ const generateMugshotFromDescriptionFlow = ai.defineFlow(
   },
   async ({ description }) => {
     const { media } = await ai.generate({
-        model: googleAI.model('gemini-1.5-flash-latest'),
+        model: googleAI.model('gemini-1.5-flash'),
         prompt: `Generate a photorealistic facial mugshot of a person based on the following description. The image should be a standard police booking photo: front-facing, neutral expression, with a plain, neutral background. Do not include any text or artifacts on the image.
 
 Description: "${description}"`,
