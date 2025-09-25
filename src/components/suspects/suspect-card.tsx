@@ -75,12 +75,14 @@ export function SuspectCard({ profile }: SuspectCardProps) {
                 <div>
                     <h4 className="font-semibold mb-2">Previous Offenses</h4>
                     <div className="space-y-2">
-                        {profile.previousOffenses.map((offense, index) => (
+                        {profile.previousOffenses && profile.previousOffenses.length > 0 ? profile.previousOffenses.map((offense, index) => (
                             <div key={index} className='flex justify-between items-center text-xs'>
                                 <span>{offense.offense} ({offense.caseId})</span>
                                 <Badge variant="secondary">{new Date(offense.date).toLocaleDateString()}</Badge>
                             </div>
-                        ))}
+                        )) : (
+                            <p className="text-muted-foreground text-xs">No previous offenses recorded.</p>
+                        )}
                     </div>
                 </div>
                 
@@ -89,7 +91,7 @@ export function SuspectCard({ profile }: SuspectCardProps) {
                 <div className="grid grid-cols-2 gap-4">
                      <div>
                         <h4 className="font-semibold mb-2">Known Associates</h4>
-                        {profile.knownAssociates.length > 0 ? (
+                        {profile.knownAssociates && profile.knownAssociates.length > 0 ? (
                             <ul className="list-disc list-inside text-muted-foreground">
                                 {profile.knownAssociates.map(associate => <li key={associate}>{associate}</li>)}
                             </ul>

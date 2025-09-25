@@ -41,11 +41,11 @@ import { useToast } from '@/hooks/use-toast';
 import { cva } from 'class-variance-authority';
 import { Skeleton } from '@/components/ui/skeleton';
 
-const statusVariants = cva('', {
+const statusVariants = cva('font-semibold', {
   variants: {
     status: {
       Open: 'bg-destructive/20 text-destructive border-destructive/30',
-      'Under Investigation': 'bg-accent/20 text-accent border-accent/30',
+      'Under Investigation': 'bg-accent/20 text-accent-foreground border-accent/30',
       Closed: 'bg-secondary text-secondary-foreground border-secondary/30',
     },
   },
@@ -66,7 +66,7 @@ export function CrimeRecordsTable() {
   const [crimeTypeFilter, setCrimeTypeFilter] = React.useState('all');
   const [currentPage, setCurrentPage] = React.useState(1);
   const [selectedReport, setSelectedReport] = React.useState<CrimeReport | null>(null);
-  const [dialogLoading, setDialogLoading] = React.useState(false); // ✅ dialog skeleton state
+  const [dialogLoading, setDialogLoading] = React.useState(false);
   const { toast } = useToast();
   const reportsPerPage = 7;
 
@@ -95,6 +95,8 @@ export function CrimeRecordsTable() {
       description: `Case ${report.caseId} has been updated to "${newStatus}".`,
     });
   };
+
+  const crimeTypes = Array.from(new Set(allCrimeReports.map(r => r.crimeType)));
 
   const filteredReports = crimeReports.filter((report) => {
     const searchMatch =
@@ -155,6 +157,9 @@ export function CrimeRecordsTable() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Crime Types</SelectItem>
+                  {crimeTypes.map(type => (
+                    <SelectItem key={type} value={type}>{type}</SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
               <Select

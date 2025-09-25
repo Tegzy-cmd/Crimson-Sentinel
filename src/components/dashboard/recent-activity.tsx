@@ -12,11 +12,11 @@ import { Badge } from "../ui/badge";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-const statusVariants = cva("", {
+const statusVariants = cva("font-semibold", {
   variants: {
     status: {
       'Open': 'bg-destructive/20 text-destructive border-destructive/30',
-      'Under Investigation': 'bg-accent/20 text-accent border-accent/30',
+      'Under Investigation': 'bg-accent/20 text-accent-foreground border-accent/30',
       'Closed': 'bg-secondary text-secondary-foreground border-secondary/30',
     },
   },
