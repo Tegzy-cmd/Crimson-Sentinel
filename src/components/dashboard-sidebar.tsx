@@ -16,8 +16,7 @@ import {
   PenSquare,
   BookCopy,
   BrainCircuit,
-  Users,
-  ScanFace
+  Users
 } from 'lucide-react';
 import { Icons } from '@/components/icons';
 
@@ -40,7 +39,6 @@ const menuItems = [
         group: 'Analysis',
         items: [
             { href: '/dashboard/ai-analysis', label: 'AI Analysis', icon: BrainCircuit },
-            { href: '/dashboard/facial-scan', label: 'Facial Scan', icon: ScanFace },
         ]
     }
 ];
