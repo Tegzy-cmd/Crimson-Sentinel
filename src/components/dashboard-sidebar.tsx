@@ -16,7 +16,8 @@ import {
   PenSquare,
   BookCopy,
   BrainCircuit,
-  Users
+  Users,
+  ScanFace
 } from 'lucide-react';
 import { Icons } from '@/components/icons';
 
@@ -31,7 +32,7 @@ const menuItems = [
         group: 'Investigation',
         items: [
             { href: '/dashboard/records', label: 'Crime Records', icon: BookCopy },
-            { href: '/dashboard/suspects', label: 'Suspects', icon: Users },
+            { href: '/dashboard/citizens', label: 'Citizens', icon: Users },
             { href: '/dashboard/report-crime', label: 'File Report', icon: PenSquare },
         ]
     },
@@ -39,6 +40,7 @@ const menuItems = [
         group: 'Analysis',
         items: [
             { href: '/dashboard/ai-analysis', label: 'AI Analysis', icon: BrainCircuit },
+            { href: '/dashboard/facial-scan', label: 'Facial Scan', icon: ScanFace },
         ]
     }
 ];

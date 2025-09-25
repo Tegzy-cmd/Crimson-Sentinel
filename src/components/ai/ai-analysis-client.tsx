@@ -11,9 +11,9 @@ import { generateAiAnalysisReport } from '@/ai/flows/generate-ai-analysis-report
 import type { GenerateAiAnalysisReportOutput } from '@/ai/flows/generate-ai-analysis-report';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, Sparkles, User, Search, FileText } from 'lucide-react';
-import { crimeReports, suspectProfiles as allSuspectProfiles } from '@/lib/data';
-import { SuspectProfile } from '@/lib/types';
-import { SuspectCard } from '../suspects/suspect-card';
+import { crimeReports, citizenProfiles as allCitizenProfiles } from '@/lib/data';
+import { CitizenProfile } from '@/lib/types';
+import { CitizenCard } from '../citizens/citizen-card';
 import { ScrollArea } from '../ui/scroll-area';
 import { Checkbox } from '../ui/checkbox';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
@@ -29,16 +29,16 @@ const initialCrimeReports = JSON.stringify(
 
 export function AiAnalysisClient() {
   const [crimeReportsInput, setCrimeReportsInput] = useState(initialCrimeReports);
-  const [selectedSuspectIds, setSelectedSuspectIds] = useState<string[]>(['SP-001']);
-  const [suspectSearchTerm, setSuspectSearchTerm] = useState('');
+  const [selectedCitizenIds, setSelectedCitizenIds] = useState<string[]>(['CP-001']);
+  const [citizenSearchTerm, setCitizenSearchTerm] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isGeneratingReport, setIsGeneratingReport] = useState(false);
   const [result, setResult] = useState<AnalyzeCrimeProfilesOutput | null>(null);
   const [generatedReport, setGeneratedReport] = useState<GenerateAiAnalysisReportOutput | null>(null);
   const { toast } = useToast();
 
-  const handleSuspectSelection = (profileId: string) => {
-    setSelectedSuspectIds(prev =>
+  const handleCitizenSelection = (profileId: string) => {
+    setSelectedCitizenIds(prev =>
       prev.includes(profileId)
         ? prev.filter(id => id !== profileId)
         : [...prev, profileId]
@@ -50,12 +50,12 @@ export function AiAnalysisClient() {
     setResult(null);
     setGeneratedReport(null);
 
-    const selectedProfiles = allSuspectProfiles.filter(p => selectedSuspectIds.includes(p.profileId));
+    const selectedProfiles = allCitizenProfiles.filter(p => selectedCitizenIds.includes(p.profileId));
     
     if (selectedProfiles.length === 0) {
         toast({
-            title: 'No Suspects Selected',
-            description: 'Please select at least one suspect profile to analyze.',
+            title: 'No Citizens Selected',
+            description: 'Please select at least one citizen profile to analyze.',
             variant: 'destructive',
         });
         setIsLoading(false);
@@ -101,15 +101,15 @@ export function AiAnalysisClient() {
     }
   };
   
-  let updatedProfiles: SuspectProfile[] = [];
+  let updatedProfiles: CitizenProfile[] = [];
   try {
       updatedProfiles = result?.updatedSuspectProfiles ? JSON.parse(result.updatedSuspectProfiles) : [];
   } catch (error) {
-      console.error("Failed to parse updated suspect profiles", error);
+      console.error("Failed to parse updated citizen profiles", error);
   }
 
-  const filteredSuspects = allSuspectProfiles.filter(profile =>
-    profile.name.toLowerCase().includes(suspectSearchTerm.toLowerCase())
+  const filteredCitizens = allCitizenProfiles.filter(profile =>
+    profile.name.toLowerCase().includes(citizenSearchTerm.toLowerCase())
   );
 
   const report = generatedReport?.report;
@@ -133,8 +133,8 @@ export function AiAnalysisClient() {
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle>Select Suspect Profiles</CardTitle>
-            <CardDescription>Choose the suspect profiles for the AI to analyze.</CardDescription>
+            <CardTitle>Select Citizen Profiles</CardTitle>
+            <CardDescription>Choose the citizen profiles for the AI to analyze.</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="relative mb-4">
@@ -142,18 +142,18 @@ export function AiAnalysisClient() {
                 <Input
                     placeholder="Search by name..."
                     className="pl-10"
-                    value={suspectSearchTerm}
-                    onChange={(e) => setSuspectSearchTerm(e.target.value)}
+                    value={citizenSearchTerm}
+                    onChange={(e) => setCitizenSearchTerm(e.target.value)}
                 />
             </div>
             <ScrollArea className="h-[340px] pr-4">
                 <div className="space-y-4">
-                    {filteredSuspects.map(profile => (
+                    {filteredCitizens.map(profile => (
                         <div key={profile.profileId} className="flex items-center space-x-4 p-3 rounded-md border has-[:checked]:bg-muted/50 has-[:checked]:border-primary/50 transition-colors">
                              <Checkbox
                                 id={profile.profileId}
-                                checked={selectedSuspectIds.includes(profile.profileId)}
-                                onCheckedChange={() => handleSuspectSelection(profile.profileId)}
+                                checked={selectedCitizenIds.includes(profile.profileId)}
+                                onCheckedChange={() => handleCitizenSelection(profile.profileId)}
                              />
                              <label htmlFor={profile.profileId} className="flex items-center gap-3 cursor-pointer flex-1">
                                 <Avatar className="w-10 h-10 border">
@@ -254,11 +254,11 @@ export function AiAnalysisClient() {
 
             <Card>
                 <CardHeader>
-                    <CardTitle>Updated Suspect Profiles</CardTitle>
+                    <CardTitle>Updated Citizen Profiles</CardTitle>
                 </CardHeader>
                 <CardContent className="grid gap-6 md:grid-cols-2">
                     {updatedProfiles.map(profile => (
-                       <SuspectCard key={profile.profileId} profile={profile} />
+                       <CitizenCard key={profile.profileId} profile={profile} />
                     ))}
                 </CardContent>
             </Card>

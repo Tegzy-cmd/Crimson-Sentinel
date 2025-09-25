@@ -11,7 +11,7 @@ export type CrimeReport = {
   victims: string[];
 };
 
-export type SuspectProfile = {
+export type CitizenProfile = {
   profileId: string;
   name: string;
   age: number;

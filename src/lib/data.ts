@@ -1,5 +1,5 @@
 
-import { CrimeReport, SuspectProfile } from './types';
+import { CrimeReport, CitizenProfile } from './types';
 
 export const crimeReports: CrimeReport[] = [
   {
@@ -14,7 +14,7 @@ export const crimeReports: CrimeReport[] = [
       { id: 'EV-001', name: 'cctv_footage.mp4', hash: '0x1a2b...' },
       { id: 'EV-002', name: 'fingerprints.dat', hash: '0x3c4d...' },
     ],
-    suspects: ['SP-001'],
+    suspects: ['CP-001'],
     victims: ['Victim A'],
   },
   {
@@ -38,7 +38,7 @@ export const crimeReports: CrimeReport[] = [
     status: 'Closed',
     description: 'Victim reported losing funds to an online investment scam. Digital trail led to suspect who has been apprehended.',
     evidence: [{ id: 'EV-004', name: 'transaction_logs.csv', hash: '0x7g8h...' }],
-    suspects: ['SP-002'],
+    suspects: ['CP-002'],
     victims: ['Victim C'],
   },
   {
@@ -74,14 +74,14 @@ export const crimeReports: CrimeReport[] = [
     status: 'Open',
     description: 'Commercial warehouse broken into. Goods worth millions reported stolen. Similar MO to CR-2024-001.',
     evidence: [{ id: 'EV-006', name: 'security_log.txt', hash: '0xk1l2...' }],
-    suspects: ['SP-001'],
+    suspects: ['CP-001'],
     victims: ['Company X'],
   },
 ];
 
-export const suspectProfiles: SuspectProfile[] = [
+export const citizenProfiles: CitizenProfile[] = [
   {
-    profileId: 'SP-001',
+    profileId: 'CP-001',
     name: 'Tunde "Shadow" Adebayo',
     age: 34,
     gender: 'Male',
@@ -101,14 +101,14 @@ export const suspectProfiles: SuspectProfile[] = [
       { offense: 'Petty Theft', date: '2019-05-12', caseId: 'CR-2019-112' },
       { offense: 'Breaking and Entering', date: '2021-11-30', caseId: 'CR-2021-543' },
     ],
-    knownAssociates: ['SP-003'],
+    knownAssociates: ['CP-003'],
     family: ['Funke Adebayo (Sister, estranged)'],
     relationships: ['Ex-partner: Kemi Adewale'],
     estimatedNetWorth: 50000,
     knownAssets: ['Motorcycle (Bajaj Boxer)', 'Various untraceable electronics']
   },
   {
-    profileId: 'SP-002',
+    profileId: 'CP-002',
     name: 'Amina "Cyber" Yusuf',
     age: 28,
     gender: 'Female',
@@ -130,7 +130,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: ['Apartment in Gwarimpa', 'Toyota Camry 2018']
   },
   {
-    profileId: 'SP-003',
+    profileId: 'CP-003',
     name: 'Chinedu "Spark" Okafor',
     age: 29,
     gender: 'Male',
@@ -147,13 +147,13 @@ export const suspectProfiles: SuspectProfile[] = [
     previousOffenses: [
       { offense: 'Vandalism', date: '2020-08-01', caseId: 'CR-2020-331' },
     ],
-    knownAssociates: ['SP-001'],
+    knownAssociates: ['CP-001'],
     family: ['Ngozi Okafor (Mother)'],
     estimatedNetWorth: 15000,
     knownAssets: []
   },
   {
-    profileId: 'SP-004',
+    profileId: 'CP-004',
     name: 'Ngozi "Gold" Okoro',
     age: 42,
     gender: 'Female',
@@ -172,7 +172,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: ['Boutique in Onitsha Market']
   },
   {
-    profileId: 'SP-005',
+    profileId: 'CP-005',
     name: 'Emeka "The Bull" Nwosu',
     age: 38,
     gender: 'Male',
@@ -191,7 +191,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: []
   },
   {
-    profileId: 'SP-006',
+    profileId: 'CP-006',
     name: 'Fatima "Sly" Bello',
     age: 24,
     gender: 'Female',
@@ -210,7 +210,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: []
   },
   {
-    profileId: 'SP-007',
+    profileId: 'CP-007',
     name: 'Ikenna "Ghost" Eze',
     age: 31,
     gender: 'Male',
@@ -222,14 +222,14 @@ export const suspectProfiles: SuspectProfile[] = [
     distinguishingFeatures: 'Known to change appearance frequently.',
     biometrics: {},
     previousOffenses: [],
-    knownAssociates: ['SP-001'],
+    knownAssociates: ['CP-001'],
     family: [],
     relationships: [],
     estimatedNetWorth: 100000,
     knownAssets: ['Several untraceable digital currency wallets']
   },
   {
-    profileId: 'SP-008',
+    profileId: 'CP-008',
     name: 'Hadiza "Mama H" Abubakar',
     age: 55,
     gender: 'Female',
@@ -248,7 +248,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: ['Restaurant business', 'Property in Kano']
   },
   {
-    profileId: 'SP-009',
+    profileId: 'CP-009',
     name: 'Segun "Bolt" Peters',
     age: 26,
     gender: 'Male',
@@ -267,7 +267,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: []
   },
   {
-    profileId: 'SP-010',
+    profileId: 'CP-010',
     name: 'Chioma "The Fixer" Adiele',
     age: 39,
     gender: 'Female',
@@ -286,7 +286,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: ['Luxury apartment', 'Mercedes G-Wagon']
   },
   {
-    profileId: 'SP-011',
+    profileId: 'CP-011',
     name: 'Musa "Blade" Danjuma',
     age: 33,
     gender: 'Male',
@@ -305,7 +305,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: []
   },
   {
-    profileId: 'SP-012',
+    profileId: 'CP-012',
     name: 'Zainab "Zee" Aliyu',
     age: 22,
     gender: 'Female',
@@ -317,14 +317,14 @@ export const suspectProfiles: SuspectProfile[] = [
     distinguishingFeatures: 'Piercing on her right nostril.',
     biometrics: {},
     previousOffenses: [],
-    knownAssociates: ['SP-002'],
+    knownAssociates: ['CP-002'],
     family: [],
     relationships: [],
     estimatedNetWorth: 80000,
     knownAssets: ['High-end computer setup']
   },
   {
-    profileId: 'SP-013',
+    profileId: 'CP-013',
     name: 'Kunle "Biggie" Bello',
     age: 45,
     gender: 'Male',
@@ -343,7 +343,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: ['Owns a transport business']
   },
   {
-    profileId: 'SP-014',
+    profileId: 'CP-014',
     name: 'Folake "Aunty" Ojo',
     age: 50,
     gender: 'Female',
@@ -362,7 +362,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: ['Owns multiple properties in Ibadan']
   },
   {
-    profileId: 'SP-015',
+    profileId: 'CP-015',
     name: 'Dayo "Dash" Adekunle',
     age: 28,
     gender: 'Male',
@@ -374,14 +374,14 @@ export const suspectProfiles: SuspectProfile[] = [
     distinguishingFeatures: 'Always on a motorcycle.',
     biometrics: {},
     previousOffenses: [ { offense: 'Smuggling', date: '2021-03-12', caseId: 'CR-2021-123' } ],
-    knownAssociates: ['SP-009'],
+    knownAssociates: ['CP-009'],
     family: [],
     relationships: [],
     estimatedNetWorth: 60000,
     knownAssets: ['Power bike']
   },
   {
-    profileId: 'SP-016',
+    profileId: 'CP-016',
     name: 'Simisola "Simi" Adeyemi',
     age: 29,
     gender: 'Female',
@@ -400,7 +400,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: ['Stocks in multiple tech companies']
   },
   {
-    profileId: 'SP-017',
+    profileId: 'CP-017',
     name: 'Jide "The Oracle" Salami',
     age: 60,
     gender: 'Male',
@@ -419,7 +419,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: ['Large collection of antique books']
   },
   {
-    profileId: 'SP-018',
+    profileId: 'CP-018',
     name: 'Yemisi "Yemi" Balogun',
     age: 32,
     gender: 'Female',
@@ -438,7 +438,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: ['Adire workshop and store']
   },
   {
-    profileId: 'SP-019',
+    profileId: 'CP-019',
     name: 'Umar "The Negotiator" Farouk',
     age: 48,
     gender: 'Male',
@@ -457,7 +457,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: ['Livestock trading business']
   },
   {
-    profileId: 'SP-020',
+    profileId: 'CP-020',
     name: 'Efe "The Artist" Ejor',
     age: 27,
     gender: 'Male',
@@ -476,7 +476,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: ['Art studio']
   },
   {
-    profileId: 'SP-021',
+    profileId: 'CP-021',
     name: 'Binta "Spicy" Mohammed',
     age: 35,
     gender: 'Female',
@@ -495,7 +495,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: ['Suya spot']
   },
   {
-    profileId: 'SP-022',
+    profileId: 'CP-022',
     name: 'Femi "Fingers" Olatunji',
     age: 30,
     gender: 'Male',
@@ -507,14 +507,14 @@ export const suspectProfiles: SuspectProfile[] = [
     distinguishingFeatures: 'Expert pickpocket.',
     biometrics: { fingerprintHash: '0x4d3c2b1a' },
     previousOffenses: [ { offense: 'Theft', date: '2023-03-20', caseId: 'CR-2023-101' } ],
-    knownAssociates: ['SP-001'],
+    knownAssociates: ['CP-001'],
     family: [],
     relationships: [],
     estimatedNetWorth: 25000,
     knownAssets: []
   },
   {
-    profileId: 'SP-023',
+    profileId: 'CP-023',
     name: 'Aisha "The Trader" Ibrahim',
     age: 40,
     gender: 'Female',
@@ -526,14 +526,14 @@ export const suspectProfiles: SuspectProfile[] = [
     distinguishingFeatures: 'Prominent trader in the main market.',
     biometrics: {},
     previousOffenses: [],
-    knownAssociates: ['SP-004'],
+    knownAssociates: ['CP-004'],
     family: [],
     relationships: [],
     estimatedNetWorth: 2000000,
     knownAssets: ['Multiple shops in Onitsha market']
   },
   {
-    profileId: 'SP-024',
+    profileId: 'CP-024',
     name: 'Tariq "Techie" Momoh',
     age: 25,
     gender: 'Male',
@@ -545,14 +545,14 @@ export const suspectProfiles: SuspectProfile[] = [
     distinguishingFeatures: 'Repairs phones and laptops.',
     biometrics: {},
     previousOffenses: [],
-    knownAssociates: ['SP-002', 'SP-012'],
+    knownAssociates: ['CP-002', 'CP-012'],
     family: [],
     relationships: [],
     estimatedNetWorth: 120000,
     knownAssets: ['Computer repair shop']
   },
   {
-    profileId: 'SP-025',
+    profileId: 'CP-025',
     name: 'Gloria "Glory" Asuquo',
     age: 36,
     gender: 'Female',
@@ -564,14 +564,14 @@ export const suspectProfiles: SuspectProfile[] = [
     distinguishingFeatures: 'Manages a popular nightclub.',
     biometrics: {},
     previousOffenses: [],
-    knownAssociates: ['SP-010'],
+    knownAssociates: ['CP-010'],
     family: [],
     relationships: [],
     estimatedNetWorth: 900000,
     knownAssets: ['Nightclub']
   },
   {
-    profileId: 'SP-026',
+    profileId: 'CP-026',
     name: 'Rotimi "Roti" Bakare',
     age: 41,
     gender: 'Male',
@@ -590,7 +590,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: ['Danfo bus']
   },
   {
-    profileId: 'SP-027',
+    profileId: 'CP-027',
     name: 'Halima "The Weaver" Sani',
     age: 47,
     gender: 'Female',
@@ -609,7 +609,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: ['Weaving workshop']
   },
   {
-    profileId: 'SP-028',
+    profileId: 'CP-028',
     name: 'Bayo "BJ" Junior',
     age: 23,
     gender: 'Male',
@@ -628,7 +628,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: ['Guitar']
   },
   {
-    profileId: 'SP-029',
+    profileId: 'CP-029',
     name: 'Ifunanya "Ify" Obasi',
     age: 28,
     gender: 'Female',
@@ -647,7 +647,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: []
   },
   {
-    profileId: 'SP-030',
+    profileId: 'CP-030',
     name: 'Suleiman "Sule" Bako',
     age: 52,
     gender: 'Male',
@@ -666,7 +666,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: ['Farmland']
   },
   {
-    profileId: 'SP-031',
+    profileId: 'CP-031',
     name: 'Esther "Star" Bassey',
     age: 26,
     gender: 'Female',
@@ -678,14 +678,14 @@ export const suspectProfiles: SuspectProfile[] = [
     distinguishingFeatures: 'Nollywood actress.',
     biometrics: {},
     previousOffenses: [],
-    knownAssociates: ['SP-025'],
+    knownAssociates: ['CP-025'],
     family: [],
     relationships: [],
     estimatedNetWorth: 1200000,
     knownAssets: []
   },
   {
-    profileId: 'SP-032',
+    profileId: 'CP-032',
     name: 'Gideon "Giddy" Okon',
     age: 31,
     gender: 'Male',
@@ -704,7 +704,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: ['Cocoa plantation']
   },
   {
-    profileId: 'SP-033',
+    profileId: 'CP-033',
     name: 'Rukayat "Ruky" Lawal',
     age: 33,
     gender: 'Female',
@@ -723,7 +723,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: ['Fashion house']
   },
   {
-    profileId: 'SP-034',
+    profileId: 'CP-034',
     name: 'Ahmed "The Scholar" Idris',
     age: 58,
     gender: 'Male',
@@ -742,7 +742,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: ['Personal library']
   },
   {
-    profileId: 'SP-035',
+    profileId: 'CP-035',
     name: 'Patience "Pat" Jonathan',
     age: 43,
     gender: 'Female',
@@ -754,14 +754,14 @@ export const suspectProfiles: SuspectProfile[] = [
     distinguishingFeatures: 'Owns a chain of restaurants.',
     biometrics: {},
     previousOffenses: [],
-    knownAssociates: ['SP-008'],
+    knownAssociates: ['CP-008'],
     family: [],
     relationships: [],
     estimatedNetWorth: 3000000,
     knownAssets: ['Restaurant chain']
   },
   {
-    profileId: 'SP-036',
+    profileId: 'CP-036',
     name: 'Victor "Vicky" Ikpeba',
     age: 29,
     gender: 'Male',
@@ -780,7 +780,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: []
   },
   {
-    profileId: 'SP-037',
+    profileId: 'CP-037',
     name: 'Bukola "Buky" Saraki',
     age: 37,
     gender: 'Female',
@@ -799,7 +799,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: ['Properties in Abuja']
   },
   {
-    profileId: 'SP-038',
+    profileId: 'CP-038',
     name: 'Osas "O" Ighodaro',
     age: 28,
     gender: 'Male',
@@ -818,7 +818,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: []
   },
   {
-    profileId: 'SP-039',
+    profileId: 'CP-039',
     name: 'Ada "The Coder" Loveth',
     age: 24,
     gender: 'Female',
@@ -830,14 +830,14 @@ export const suspectProfiles: SuspectProfile[] = [
     distinguishingFeatures: 'Software developer.',
     biometrics: {},
     previousOffenses: [],
-    knownAssociates: ['SP-002', 'SP-012', 'SP-024'],
+    knownAssociates: ['CP-002', 'CP-012', 'CP-024'],
     family: [],
     relationships: [],
     estimatedNetWorth: 300000,
     knownAssets: []
   },
   {
-    profileId: 'SP-040',
+    profileId: 'CP-040',
     name: 'Mustapha "Musty" Bello',
     age: 44,
     gender: 'Male',
@@ -856,7 +856,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: ['Gold mines']
   },
   {
-    profileId: 'SP-041',
+    profileId: 'CP-041',
     name: 'Funmilayo "Funmi" Kuti',
     age: 39,
     gender: 'Female',
@@ -875,7 +875,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: []
   },
   {
-    profileId: 'SP-042',
+    profileId: 'CP-042',
     name: 'Pascal "Pasky" Uzoma',
     age: 34,
     gender: 'Male',
@@ -894,7 +894,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: ['Car dealership']
   },
   {
-    profileId: 'SP-043',
+    profileId: 'CP-043',
     name: 'Blessing "BB" Okoro',
     age: 30,
     gender: 'Female',
@@ -913,7 +913,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: []
   },
   {
-    profileId: 'SP-044',
+    profileId: 'CP-044',
     name: 'Kelechi "KC" Iheanacho',
     age: 27,
     gender: 'Male',
@@ -925,14 +925,14 @@ export const suspectProfiles: SuspectProfile[] = [
     distinguishingFeatures: 'Professional footballer.',
     biometrics: {},
     previousOffenses: [],
-    knownAssociates: ['SP-036'],
+    knownAssociates: ['CP-036'],
     family: [],
     relationships: [],
     estimatedNetWorth: 50000000,
     knownAssets: ['Mansion in Owerri']
   },
   {
-    profileId: 'SP-045',
+    profileId: 'CP-045',
     name: 'Jamila "Jummy" Abubakar',
     age: 46,
     gender: 'Female',
@@ -951,7 +951,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: ['Large-scale farm']
   },
   {
-    profileId: 'SP-046',
+    profileId: 'CP-046',
     name: 'Ochuko "Oche" Efe',
     age: 33,
     gender: 'Male',
@@ -970,7 +970,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: []
   },
   {
-    profileId: 'SP-047',
+    profileId: 'CP-047',
     name: 'Titi "Layo" Alade',
     age: 31,
     gender: 'Female',
@@ -982,14 +982,14 @@ export const suspectProfiles: SuspectProfile[] = [
     distinguishingFeatures: 'Art gallery owner.',
     biometrics: {},
     previousOffenses: [],
-    knownAssociates: ['SP-016', 'SP-020'],
+    knownAssociates: ['CP-016', 'CP-020'],
     family: [],
     relationships: [],
     estimatedNetWorth: 3500000,
     knownAssets: ['Art gallery']
   },
   {
-    profileId: 'SP-048',
+    profileId: 'CP-048',
     name: 'Abiodun "Abi" Shittu',
     age: 50,
     gender: 'Male',
@@ -1001,14 +1001,14 @@ export const suspectProfiles: SuspectProfile[] = [
     distinguishingFeatures: 'Historian and author.',
     biometrics: {},
     previousOffenses: [],
-    knownAssociates: ['SP-017'],
+    knownAssociates: ['CP-017'],
     family: [],
     relationships: [],
     estimatedNetWorth: 600000,
     knownAssets: []
   },
   {
-    profileId: 'SP-049',
+    profileId: 'CP-049',
     name: 'Wunmi "Wiz" Toriola',
     age: 29,
     gender: 'Female',
@@ -1027,7 +1027,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: ['Event planning company']
   },
   {
-    profileId: 'SP-050',
+    profileId: 'CP-050',
     name: 'Tanko "The General" Yakasai',
     age: 65,
     gender: 'Male',
@@ -1046,7 +1046,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: ['Real estate holdings']
   },
   {
-    profileId: 'SP-051',
+    profileId: 'CP-051',
     name: 'Remi "The Matriarch" Tinubu',
     age: 62,
     gender: 'Female',
@@ -1058,14 +1058,14 @@ export const suspectProfiles: SuspectProfile[] = [
     distinguishingFeatures: 'Prominent political figure.',
     biometrics: {},
     previousOffenses: [],
-    knownAssociates: ['SP-037'],
+    knownAssociates: ['CP-037'],
     family: [],
     relationships: [],
     estimatedNetWorth: 25000000,
     knownAssets: ['Numerous properties across Nigeria']
   },
   {
-    profileId: 'SP-052',
+    profileId: 'CP-052',
     name: 'Danjuma "Dan" Goje',
     age: 59,
     gender: 'Male',
@@ -1084,7 +1084,7 @@ export const suspectProfiles: SuspectProfile[] = [
     knownAssets: ['Hotels and businesses']
   },
   {
-    profileId: 'SP-053',
+    profileId: 'CP-053',
     name: 'Gbemi "G-Force" Olateru',
     age: 38,
     gender: 'Female',
@@ -1096,7 +1096,7 @@ export const suspectProfiles: SuspectProfile[] = [
     distinguishingFeatures: 'Media personality and entrepreneur.',
     biometrics: {},
     previousOffenses: [],
-    knownAssociates: ['SP-043'],
+    knownAssociates: ['CP-043'],
     family: [],
     relationships: [],
     estimatedNetWorth: 4000000,
