@@ -13,12 +13,10 @@ import {
 } from '@/components/ui/sidebar';
 import {
   LayoutDashboard,
-  FileText,
   PenSquare,
-  Sparkles,
   BookCopy,
   BrainCircuit,
-  Settings
+  Users
 } from 'lucide-react';
 import { Icons } from '@/components/icons';
 
@@ -33,6 +31,7 @@ const menuItems = [
         group: 'Investigation',
         items: [
             { href: '/dashboard/records', label: 'Crime Records', icon: BookCopy },
+            { href: '/dashboard/suspects', label: 'Suspects', icon: Users },
             { href: '/dashboard/report-crime', label: 'File Report', icon: PenSquare },
         ]
     },
@@ -67,7 +66,7 @@ export function DashboardSidebar() {
                         <Link href={item.href} passHref>
                             <SidebarMenuButton
                             asChild
-                            isActive={pathname === item.href}
+                            isActive={pathname.startsWith(item.href) && (item.href !== '/dashboard' || pathname === '/dashboard')}
                             tooltip={item.label}
                             className="data-[active=true]:border-l-2 data-[active=true]:border-sidebar-primary data-[active=true]:pl-[calc(0.5rem-2px)]"
                             >

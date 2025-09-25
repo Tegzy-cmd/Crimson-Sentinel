@@ -84,51 +84,71 @@ export const suspectProfiles: SuspectProfile[] = [
     name: 'Tunde "Shadow" Adebayo',
     age: 34,
     gender: 'Male',
+    height: 180,
+    weight: 82,
+    skinTone: 'Dark Brown',
     profilePictureUrl: 'https://picsum.photos/seed/sp-001/100/100',
-    lastKnownAddress: 'Unknown, believed to be in Lagos mainland',
+    lastKnownResidence: 'Unknown, believed to be in Lagos mainland',
+    nextOfKin: 'Funke Adebayo (Sister)',
     distinguishingFeatures: 'Faint scar above left eyebrow. Tattoo of a spider on right forearm.',
     biometrics: {
-      fingerprintHash: "0xf4b1...a2c3",
-      retinalScanHash: "0x9d8e...f7g6",
-      dnaSignature: "0x3h2j...k1l0"
+      fingerprintHash: "0xf4b1a2c3d4e5f6a7b8c9d0e1f2a3b4c5",
+      retinalScanHash: "0x9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4",
+      dnaSignature: "0x3h2j1k0l9g8f7e6d5c4b3a210f9e8d7"
     },
     previousOffenses: [
       { offense: 'Petty Theft', date: '2019-05-12', caseId: 'CR-2019-112' },
       { offense: 'Breaking and Entering', date: '2021-11-30', caseId: 'CR-2021-543' },
     ],
     knownAssociates: ['SP-003'],
+    family: ['Funke Adebayo (Sister, estranged)'],
+    relationships: ['Ex-partner: Kemi Adewale'],
+    estimatedNetWorth: 50000,
+    knownAssets: ['Motorcycle (Bajaj Boxer)', 'Various untraceable electronics']
   },
   {
     profileId: 'SP-002',
     name: 'Amina "Cyber" Yusuf',
     age: 28,
     gender: 'Female',
+    height: 165,
+    weight: 60,
+    skinTone: 'Light Brown',
     profilePictureUrl: 'https://picsum.photos/seed/sp-002/100/100',
-    lastKnownAddress: '15 Gwarimpa Estate, Abuja',
+    lastKnownResidence: '15 Gwarimpa Estate, Abuja',
+    nextOfKin: 'Ibrahim Yusuf (Father)',
     distinguishingFeatures: 'Wears glasses. Often seen with a high-end laptop.',
     biometrics: {
-      fingerprintHash: "0xab12...c3d4",
+      fingerprintHash: "0xab12c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
     },
     previousOffenses: [
         { offense: 'Identity Theft', date: '2022-01-20', caseId: 'CR-2022-089' },
     ],
     knownAssociates: [],
+    estimatedNetWorth: 250000,
+    knownAssets: ['Apartment in Gwarimpa', 'Toyota Camry 2018']
   },
   {
     profileId: 'SP-003',
     name: 'Chinedu "Spark" Okafor',
     age: 29,
     gender: 'Male',
+    height: 175,
+    weight: 68,
+    skinTone: 'Brown',
     profilePictureUrl: 'https://picsum.photos/seed/sp-003/100/100',
-    lastKnownAddress: 'Aba, Abia State',
+    lastKnownResidence: 'Aba, Abia State',
     distinguishingFeatures: 'Lanky build. Walks with a slight limp.',
     biometrics: {
-        fingerprintHash: "0x5e6f...a7b8",
-        dnaSignature: "0x9c8d...e7f6"
+        fingerprintHash: "0x5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0",
+        dnaSignature: "0x9c8d7e6f5a4b3c2d1e0f9a8b7c6d5e4"
     },
     previousOffenses: [
       { offense: 'Vandalism', date: '2020-08-01', caseId: 'CR-2020-331' },
     ],
     knownAssociates: ['SP-001'],
+    family: ['Ngozi Okafor (Mother)'],
+    estimatedNetWorth: 15000,
+    knownAssets: []
   },
 ];

@@ -1,17 +1,16 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { analyzeCrimeProfiles } from '@/ai/flows/analyze-crime-profiles-with-ai';
 import type { AnalyzeCrimeProfilesOutput } from '@/ai/flows/analyze-crime-profiles-with-ai';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Sparkles, User, Fingerprint } from 'lucide-react';
+import { Loader2, Sparkles } from 'lucide-react';
 import { crimeReports, suspectProfiles as allSuspectProfiles } from '@/lib/data';
-import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { SuspectProfile } from '@/lib/types';
+import { SuspectCard } from '../suspects/suspect-card';
 
 
 const initialCrimeReports = JSON.stringify(
@@ -128,60 +127,7 @@ export function AiAnalysisClient() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                     {updatedProfiles.map(profile => (
-                       <Card key={profile.profileId} className="p-4">
-                           <div className="flex flex-col sm:flex-row items-start gap-4">
-                               <Avatar className="w-20 h-20 border self-start">
-                                   {profile.profilePictureUrl && <AvatarImage src={profile.profilePictureUrl} alt={profile.name} />}
-                                   <AvatarFallback>
-                                       <User className="w-8 h-8"/>
-                                   </AvatarFallback>
-                               </Avatar>
-                               <div className="flex-1">
-                                   <CardTitle className="text-xl">{profile.name}</CardTitle>
-                                   <CardDescription>Profile ID: {profile.profileId}</CardDescription>
-                                   <div className="mt-2 text-sm text-muted-foreground space-y-1">
-                                       <p><strong>Age:</strong> {profile.age}</p>
-                                       <p><strong>Gender:</strong> {profile.gender}</p>
-                                       <p><strong>Last Known Address:</strong> {profile.lastKnownAddress}</p>
-                                       <p><strong>Distinguishing Features:</strong> {profile.distinguishingFeatures}</p>
-                                   </div>
-                               </div>
-                               {profile.biometrics && (
-                                <div className="text-center p-2 rounded-lg bg-muted self-start mt-2 sm:mt-0">
-                                    <Fingerprint className="h-10 w-10 text-primary mx-auto"/>
-                                    <p className="text-xs text-muted-foreground mt-1 font-semibold">Biometrics on File</p>
-                                </div>
-                               )}
-                           </div>
-                           {profile.biometrics && (
-                            <div className="mt-4 p-3 rounded-md bg-muted/50">
-                                <h4 className="font-semibold mb-2 text-sm">Biometric Data</h4>
-                                <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs font-mono text-muted-foreground">
-                                    {profile.biometrics.fingerprintHash && <p><strong>Fingerprint:</strong> {profile.biometrics.fingerprintHash}</p>}
-                                    {profile.biometrics.retinalScanHash && <p><strong>Retina:</strong> {profile.biometrics.retinalScanHash}</p>}
-                                    {profile.biometrics.dnaSignature && <p><strong>DNA:</strong> {profile.biometrics.dnaSignature}</p>}
-                                </div>
-                            </div>
-                           )}
-                           <div className="mt-4">
-                                <h4 className="font-semibold mb-2">Previous Offenses</h4>
-                                <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
-                                    {profile.previousOffenses.map((offense, index) => (
-                                        <li key={index}>{offense.offense} on {new Date(offense.date).toLocaleDateString()} (Case: {offense.caseId})</li>
-                                    ))}
-                                </ul>
-                           </div>
-                           <div className="mt-4">
-                                <h4 className="font-semibold mb-2">Known Associates</h4>
-                                {profile.knownAssociates.length > 0 ? (
-                                    <ul className="list-disc list-inside text-sm text-muted-foreground">
-                                        {profile.knownAssociates.map(associate => <li key={associate}>{associate}</li>)}
-                                    </ul>
-                                ): (
-                                    <p className="text-sm text-muted-foreground">None listed.</p>
-                                )}
-                           </div>
-                       </Card>
+                       <SuspectCard key={profile.profileId} profile={profile} />
                     ))}
                 </CardContent>
             </Card>

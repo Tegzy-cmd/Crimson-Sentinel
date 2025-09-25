@@ -36,7 +36,6 @@ import { format } from 'date-fns';
 import { useToast } from '@/hooks/use-toast';
 import { useState } from 'react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../ui/accordion';
-import { Label } from '../ui/label';
 
 const formSchema = z.object({
   crimeType: z.string().min(1, 'Crime type is required'),
@@ -292,7 +291,7 @@ export function CrimeReportForm() {
                           {evidence.isHashing ? (
                             <div className="flex items-center gap-2 text-primary justify-end">
                               <Loader2 className="h-4 w-4 animate-spin" />
-                              <span className="text-xs">Generating...</span>
+                              <span className="text-xs">Generating Hash...</span>
                             </div>
                           ) : evidence.hash ? (
                              <div className="flex items-center gap-2 text-green-600 justify-end">

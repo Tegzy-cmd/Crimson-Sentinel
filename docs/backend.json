@@ -38,8 +38,12 @@
         "name": { "type": "string" },
         "age": { "type": "number" },
         "gender": { "type": "string", "enum": ["Male", "Female", "Other"] },
+        "height": { "type": "number", "description": "Height in centimeters." },
+        "weight": { "type": "number", "description": "Weight in kilograms." },
+        "skinTone": { "type": "string" },
         "profilePictureUrl": { "type": "string", "format": "uri" },
-        "lastKnownAddress": { "type": "string" },
+        "lastKnownResidence": { "type": "string" },
+        "nextOfKin": { "type": "string" },
         "distinguishingFeatures": { "type": "string" },
         "biometrics": {
           "type": "object",
@@ -61,7 +65,11 @@
             "required": ["offense", "date", "caseId"]
           }
         },
-        "knownAssociates": { "type": "array", "items": { "type": "string" } }
+        "knownAssociates": { "type": "array", "items": { "type": "string" } },
+        "family": { "type": "array", "items": { "type": "string" } },
+        "relationships": { "type": "array", "items": { "type": "string" } },
+        "estimatedNetWorth": { "type": "number" },
+        "knownAssets": { "type": "array", "items": { "type": "string" } }
       },
       "required": ["profileId", "name", "age", "gender"]
     }

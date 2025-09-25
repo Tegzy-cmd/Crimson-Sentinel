@@ -16,8 +16,12 @@ export type SuspectProfile = {
   name: string;
   age: number;
   gender: 'Male' | 'Female' | 'Other';
+  height?: number; // in cm
+  weight?: number; // in kg
+  skinTone?: string;
   profilePictureUrl?: string;
-  lastKnownAddress: string;
+  lastKnownResidence: string;
+  nextOfKin?: string;
   distinguishingFeatures: string;
   biometrics?: {
     fingerprintHash?: string;
@@ -30,4 +34,8 @@ export type SuspectProfile = {
     caseId: string;
   }[];
   knownAssociates: string[];
+  family?: string[];
+  relationships?: string[];
+  estimatedNetWorth?: number;
+  knownAssets?: string[];
 };
