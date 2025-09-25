@@ -40,6 +40,9 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { cva } from 'class-variance-authority';
 import { Skeleton } from '@/components/ui/skeleton';
+import { DecryptingAnimation } from './decrypting-animation';
+import { AnimatePresence, motion } from 'framer-motion';
+
 
 const statusVariants = cva('font-semibold', {
   variants: {
@@ -121,7 +124,7 @@ export function CrimeRecordsTable() {
     setSelectedReport(report);
     setDialogLoading(true);
     // simulate data fetch delay
-    setTimeout(() => setDialogLoading(false), 1200);
+    setTimeout(() => setDialogLoading(false), 2500);
   };
 
   return (
@@ -265,82 +268,69 @@ export function CrimeRecordsTable() {
       {/* Case Details Dialog */}
       {selectedReport && (
         <Dialog open={!!selectedReport} onOpenChange={(open) => !open && setSelectedReport(null)}>
-          <DialogContent className="sm:max-w-3xl">
-            <DialogHeader>
-              <DialogTitle className="font-headline text-2xl">
-                {dialogLoading ? <Skeleton className="h-8 w-48" /> : `Case Details: ${selectedReport.caseId}`}
-              </DialogTitle>
-              <DialogDescription>
-                {dialogLoading ? <Skeleton className="h-5 w-64 mt-1" /> : `Full report for ${selectedReport.crimeType}.`}
-              </DialogDescription>
-            </DialogHeader>
+          <DialogContent className={cn("sm:max-w-3xl min-h-[400px] flex flex-col", dialogLoading && "bg-cyber-dark p-0 border-0")}>
+            <AnimatePresence>
+                {dialogLoading ? (
+                    <DecryptingAnimation />
+                ) : (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 0.5 }}
+                        className="flex flex-col h-full"
+                    >
+                        <DialogHeader className="px-6 pt-6">
+                        <DialogTitle className="font-headline text-2xl">
+                            Case Details: {selectedReport.caseId}
+                        </DialogTitle>
+                        <DialogDescription>
+                            Full report for {selectedReport.crimeType}.
+                        </DialogDescription>
+                        </DialogHeader>
 
-            <div className="grid gap-6 py-4 text-sm max-h-[70vh] overflow-y-auto pr-6">
-              {dialogLoading ? (
-                // Skeleton version of dialog
-                <div className='space-y-4'>
-                  <div className="space-y-2">
-                    <Skeleton className="h-4 w-32" />
-                    <Skeleton className="h-4 w-48" />
-                  </div>
-                   <div className="space-y-2">
-                    <Skeleton className="h-4 w-32" />
-                    <Skeleton className="h-4 w-48" />
-                  </div>
-                  <div className="grid grid-cols-2 gap-4">
-                     <div className="space-y-2">
-                      <Skeleton className="h-4 w-24" />
-                      <Skeleton className="h-9 w-full" />
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                     <Skeleton className="h-4 w-32 mt-4" />
-                     <Skeleton className="h-20 w-full" />
-                  </div>
-                </div>
-              ) : (
-                <>
-                  <div className="grid grid-cols-2 gap-x-8 gap-y-4">
-                    <div>
-                      <p className="font-semibold mb-1">Date</p>
-                      <p className="text-muted-foreground">{selectedReport.date}</p>
-                    </div>
-                    <div>
-                      <p className="font-semibold mb-1">Location</p>
-                      <p className="text-muted-foreground">{selectedReport.location}</p>
-                    </div>
-                    <div>
-                      <p className="font-semibold mb-1">Current Status</p>
-                      <Badge variant="outline" className={cn(statusVariants({ status: selectedReport.status }))}>
-                        {selectedReport.status}
-                      </Badge>
-                    </div>
-                     <div>
-                        <p className="font-semibold mb-1">Update Status</p>
-                        <Select
-                          value={selectedReport.status}
-                          onValueChange={(newStatus: CrimeReport['status']) => handleStatusChange(selectedReport, newStatus)}
-                        >
-                          <SelectTrigger className="w-[180px]">
-                            <SelectValue placeholder="Change status..." />
-                          </SelectTrigger>
-                          <SelectContent>
-                            {statuses.map((status) => (
-                              <SelectItem key={status} value={status}>
-                                {status}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </div>
-                  </div>
-                  <div>
-                    <p className="font-semibold mt-2">Description:</p>
-                    <p className="text-muted-foreground whitespace-pre-wrap">{selectedReport.description}</p>
-                  </div>
-                </>
-              )}
-            </div>
+                        <div className="grid gap-6 py-4 px-6 text-sm flex-1 overflow-y-auto">
+                            <div className="grid grid-cols-2 gap-x-8 gap-y-4">
+                                <div>
+                                <p className="font-semibold mb-1">Date</p>
+                                <p className="text-muted-foreground">{selectedReport.date}</p>
+                                </div>
+                                <div>
+                                <p className="font-semibold mb-1">Location</p>
+                                <p className="text-muted-foreground">{selectedReport.location}</p>
+                                </div>
+                                <div>
+                                <p className="font-semibold mb-1">Current Status</p>
+                                <Badge variant="outline" className={cn(statusVariants({ status: selectedReport.status }))}>
+                                    {selectedReport.status}
+                                </Badge>
+                                </div>
+                                <div>
+                                    <p className="font-semibold mb-1">Update Status</p>
+                                    <Select
+                                    value={selectedReport.status}
+                                    onValueChange={(newStatus: CrimeReport['status']) => handleStatusChange(selectedReport, newStatus)}
+                                    >
+                                    <SelectTrigger className="w-[180px]">
+                                        <SelectValue placeholder="Change status..." />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        {statuses.map((status) => (
+                                        <SelectItem key={status} value={status}>
+                                            {status}
+                                        </SelectItem>
+                                        ))}
+                                    </SelectContent>
+                                    </Select>
+                                </div>
+                            </div>
+                            <div>
+                                <p className="font-semibold mt-2">Description:</p>
+                                <p className="text-muted-foreground whitespace-pre-wrap">{selectedReport.description}</p>
+                            </div>
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
           </DialogContent>
         </Dialog>
       )}

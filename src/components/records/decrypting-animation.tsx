@@ -1,0 +1,121 @@
+
+'use client';
+
+import { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { cn } from '@/lib/utils';
+
+const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=[]{}|;:,.<>?/`~';
+
+const generateRandomString = (length: number) => {
+  let result = '';
+  for (let i = 0; i < length; i++) {
+    result += characters.charAt(Math.floor(Math.random() * characters.length));
+  }
+  return result;
+};
+
+export function DecryptingAnimation() {
+  const [progress, setProgress] = useState(0);
+  const [displayText, setDisplayText] = useState('DECRYPTING BLOCKCHAIN RECORD...');
+
+  useEffect(() => {
+    const progressInterval = setInterval(() => {
+      setProgress(prev => {
+        if (prev >= 100) {
+          clearInterval(progressInterval);
+          return 100;
+        }
+        return prev + 1;
+      });
+    }, 20);
+
+    const textInterval = setInterval(() => {
+        const targetText = 'DECRYPTING BLOCKCHAIN RECORD...';
+        setDisplayText(currentText => {
+            if (currentText === targetText) {
+                clearInterval(textInterval);
+                return targetText;
+            }
+
+            let nextText = '';
+            for (let i = 0; i < targetText.length; i++) {
+                if (i < currentText.length && currentText[i] === targetText[i] && Math.random() > 0.1) {
+                    nextText += targetText[i];
+                } else if (targetText[i] === ' ') {
+                    nextText += ' ';
+                }
+                else {
+                    nextText += characters.charAt(Math.floor(Math.random() * characters.length));
+                }
+            }
+            // Gradually reveal the correct text
+            const revealPosition = Math.floor(targetText.length * (progress / 100));
+            return targetText.substring(0, revealPosition) + nextText.substring(revealPosition);
+        });
+    }, 60);
+
+    return () => {
+      clearInterval(progressInterval);
+      clearInterval(textInterval);
+    };
+  }, [progress]);
+
+  return (
+    <div className="w-full h-full bg-cyber-dark text-cyber-green font-mono flex flex-col items-center justify-center p-8 select-none">
+      <div className="w-full max-w-md space-y-6">
+        
+        <div className="font-bold text-lg tracking-widest text-center h-6 overflow-hidden">
+          <AnimatePresence>
+            <motion.div
+              key={displayText}
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.05 }}
+              className="text-shadow"
+            >
+              {displayText}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        <div className="relative w-full h-2 bg-cyber-green/10 border border-cyber-green/20 overflow-hidden">
+          <motion.div
+            className="absolute top-0 left-0 h-full bg-cyber-green"
+            style={{ boxShadow: '0 0 5px #00FF9C, 0 0 10px #00FF9C' }}
+            initial={{ width: '0%' }}
+            animate={{ width: `${progress}%` }}
+            transition={{ duration: 0.1, ease: 'linear' }}
+          />
+        </div>
+
+        <div className="flex justify-between items-center text-sm">
+            <span className="text-shadow">STATUS: DECRYPTING...</span>
+            <span className="text-shadow">{progress}%</span>
+        </div>
+
+        <div className="relative h-40 w-full border-2 border-cyber-green/30 p-2 overflow-hidden bg-cyber-dark/50">
+            <div 
+                className="absolute inset-0 bg-gradient-to-t from-cyber-dark via-transparent to-cyber-dark z-10"
+            />
+            <motion.div
+                className="absolute top-0 left-0 w-full h-1 bg-cyber-green/70"
+                style={{ boxShadow: '0 0 8px 2px #00FF9C' }}
+                animate={{ top: ['0%', '100%'] }}
+                transition={{ duration: 1.5, repeat: Infinity, ease: 'linear' }}
+            />
+            <div className="text-xs text-cyber-green/50 break-all leading-relaxed h-full overflow-hidden">
+                {generateRandomString(2000)}
+            </div>
+        </div>
+
+        <style jsx>{`
+            .text-shadow {
+                text-shadow: 0 0 3px #00FF9C, 0 0 5px #00FF9C;
+            }
+        `}</style>
+      </div>
+    </div>
+  );
+}
