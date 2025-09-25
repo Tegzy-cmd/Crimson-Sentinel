@@ -8,20 +8,40 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
+  SidebarGroup,
+  SidebarGroupLabel
 } from '@/components/ui/sidebar';
 import {
   LayoutDashboard,
   FileText,
   PenSquare,
   Sparkles,
+  BookCopy,
+  BrainCircuit,
+  Settings
 } from 'lucide-react';
 import { Icons } from '@/components/icons';
 
 const menuItems = [
-  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/dashboard/records', label: 'Records', icon: FileText },
-  { href: '/dashboard/report-crime', label: 'Report Crime', icon: PenSquare },
-  { href: '/dashboard/ai-analysis', label: 'AI Analysis', icon: Sparkles },
+    {
+        group: 'Main',
+        items: [
+            { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+        ]
+    },
+    {
+        group: 'Investigation',
+        items: [
+            { href: '/dashboard/records', label: 'Crime Records', icon: BookCopy },
+            { href: '/dashboard/report-crime', label: 'File Report', icon: PenSquare },
+        ]
+    },
+    {
+        group: 'Analysis',
+        items: [
+            { href: '/dashboard/ai-analysis', label: 'AI Analysis', icon: BrainCircuit },
+        ]
+    }
 ];
 
 export function DashboardSidebar() {
@@ -39,23 +59,28 @@ export function DashboardSidebar() {
       </SidebarHeader>
       <SidebarContent>
         <SidebarMenu>
-          {menuItems.map((item) => (
-            <SidebarMenuItem key={item.href}>
-              <Link href={item.href} passHref>
-                <SidebarMenuButton
-                  asChild
-                  isActive={pathname === item.href}
-                  tooltip={item.label}
-                  className="data-[active=true]:border-l-2 data-[active=true]:border-sidebar-primary data-[active=true]:pl-[calc(0.5rem-2px)]"
-                >
-                  <div>
-                    <item.icon />
-                    <span>{item.label}</span>
-                  </div>
-                </SidebarMenuButton>
-              </Link>
-            </SidebarMenuItem>
-          ))}
+            {menuItems.map((group) => (
+                <SidebarGroup key={group.group}>
+                    <SidebarGroupLabel>{group.group}</SidebarGroupLabel>
+                    {group.items.map((item) => (
+                        <SidebarMenuItem key={item.href}>
+                        <Link href={item.href} passHref>
+                            <SidebarMenuButton
+                            asChild
+                            isActive={pathname === item.href}
+                            tooltip={item.label}
+                            className="data-[active=true]:border-l-2 data-[active=true]:border-sidebar-primary data-[active=true]:pl-[calc(0.5rem-2px)]"
+                            >
+                            <div>
+                                <item.icon />
+                                <span>{item.label}</span>
+                            </div>
+                            </SidebarMenuButton>
+                        </Link>
+                        </SidebarMenuItem>
+                    ))}
+                </SidebarGroup>
+            ))}
         </SidebarMenu>
       </SidebarContent>
     </>
