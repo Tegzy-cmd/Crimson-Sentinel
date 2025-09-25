@@ -27,7 +27,6 @@ const generateMugshotFromDescriptionFlow = ai.defineFlow(
 
 Description: "${description}"`,
         config: {
-          aspectRatio: '1:1',
           responseModalities: ['IMAGE'],
         },
       });
