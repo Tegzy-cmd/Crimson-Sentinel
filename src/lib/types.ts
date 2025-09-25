@@ -13,36 +13,39 @@ export type CrimeReport = {
   victims: string[];
 };
 
-export type SuspectProfile = {
-  profileId: string;
-  name: string;
-  age: number;
-  gender: 'Male' | 'Female' | 'Other';
-  height?: number; // in cm
-  weight?: number; // in kg
-  skinTone?: string;
-  profilePictureUrl?: string;
-  lastKnownResidence: string;
-  nextOfKin?: string;
-  distinguishingFeatures: string;
-  biometrics?: {
-    fingerprintHash?: string;
-    retinalScanHash?: string;
-    dnaSignature?: string;
-  };
-  previousOffenses: {
-    offense: string;
-    date: string;
-    caseId: string;
-  }[];
-  knownAssociates: string[];
-  family?: string[];
-  relationships?: string[];
-  estimatedNetWorth?: number;
-  knownAssets?: string[];
-};
+export const CitizenProfileSchema = z.object({
+  profileId: z.string().describe("Unique identifier for the suspect."),
+  name: z.string(),
+  age: z.number(),
+  gender: z.enum(['Male', 'Female', 'Other']),
+  height: z.number().optional().describe("Height in centimeters."),
+  weight: z.number().optional().describe("Weight in kilograms."),
+  skinTone: z.string().optional(),
+  profilePictureUrl: z.string().format("uri").optional(),
+  lastKnownResidence: z.string(),
+  nextOfKin: z.string().optional(),
+  distinguishingFeatures: z.string(),
+  biometrics: z.object({
+    fingerprintHash: z.string().optional(),
+    retinalScanHash: z.string().optional(),
+    dnaSignature: z.string().optional()
+  }).optional(),
+  previousOffenses: z.array(z.object({
+    offense: z.string(),
+    date: z.string().format("date-time"),
+    caseId: z.string()
+  })).optional(),
+  knownAssociates: z.array(z.string()).optional(),
+  family: z.array(z.string()).optional(),
+  relationships: z.array(z.string()).optional(),
+  estimatedNetWorth: z.number().optional(),
+  knownAssets: z.array(z.string()).optional()
+});
 
-export type CitizenProfile = SuspectProfile;
+
+export type CitizenProfile = z.infer<typeof CitizenProfileSchema>;
+
+export type SuspectProfile = CitizenProfile;
 
 // Schema for generateMugshotFromDescription flow
 export const GenerateMugshotFromDescriptionInputSchema = z.object({
@@ -75,3 +78,12 @@ export const FindMatchingCitizensOutputSchema = z.object({
   matchingCitizenIds: z.array(z.string()).describe('A list of profile IDs of citizens who are a potential match to the provided mugshot.'),
 });
 export type FindMatchingCitizensOutput = z.infer<typeof FindMatchingCitizensOutputSchema>;
+
+// Schema for behavioral analysis flow
+export const BehavioralAnalysisOutputSchema = z.object({
+    personalityTraits: z.string().describe("A summary of the individual's likely personality characteristics."),
+    modusOperandi: z.string().describe("The individual's likely method of operation if they have a criminal history."),
+    potentialRiskAssessment: z.string().describe("An assessment of the individual's potential risk to public safety."),
+    socialNetworkAnalysis: z.string().describe("An analysis of the individual's social connections."),
+});
+export type BehavioralAnalysisOutput = z.infer<typeof BehavioralAnalysisOutputSchema>;

@@ -1,22 +1,56 @@
-import { CitizenProfile } from '@/lib/types';
+'use client';
+
+import { CitizenProfile, BehavioralAnalysisOutput } from '@/lib/types';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
-import { User, Fingerprint } from 'lucide-react';
+import { User, Fingerprint, BrainCircuit, Loader2 } from 'lucide-react';
 import { Badge } from '../ui/badge';
 import { Separator } from '../ui/separator';
+import { Button } from '../ui/button';
+import { useState } from 'react';
+import { generateBehavioralAnalysis } from '@/ai/flows/generate-behavioral-analysis';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../ui/dialog';
+import { useToast } from '@/hooks/use-toast';
+import { Skeleton } from '../ui/skeleton';
 
 type CitizenCardProps = {
     profile: CitizenProfile;
 }
 
 export function CitizenCard({ profile }: CitizenCardProps) {
+    const [isAnalysisOpen, setIsAnalysisOpen] = useState(false);
+    const [isLoadingAnalysis, setIsLoadingAnalysis] = useState(false);
+    const [analysisResult, setAnalysisResult] = useState<BehavioralAnalysisOutput | null>(null);
+    const { toast } = useToast();
     
     const formatCurrency = (value?: number) => {
         if (value === undefined) return 'N/A';
         return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'NGN', minimumFractionDigits: 0 }).format(value);
     }
 
+    const handleAnalyzeBehavior = async () => {
+        setIsAnalysisOpen(true);
+        if (analysisResult) return; // Don't re-fetch if we already have it
+
+        setIsLoadingAnalysis(true);
+        try {
+            const result = await generateBehavioralAnalysis(profile);
+            setAnalysisResult(result);
+        } catch (error) {
+            console.error("Behavioral analysis failed:", error);
+            toast({
+                title: 'Analysis Failed',
+                description: 'Could not generate behavioral analysis for this citizen.',
+                variant: 'destructive'
+            });
+            setIsAnalysisOpen(false); // Close dialog on error
+        } finally {
+            setIsLoadingAnalysis(false);
+        }
+    }
+
     return (
+        <>
         <Card className="flex flex-col">
             <CardHeader className="flex-row items-start gap-4 space-y-0">
                  <Avatar className="w-20 h-20 border self-start">
@@ -44,6 +78,15 @@ export function CitizenCard({ profile }: CitizenCardProps) {
                 )}
             </CardHeader>
             <CardContent className="space-y-4 text-sm flex-1 flex flex-col">
+                 <Button variant="outline" size="sm" onClick={handleAnalyzeBehavior} disabled={isLoadingAnalysis}>
+                    {isLoadingAnalysis ? (
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    ) : (
+                        <BrainCircuit className="mr-2 h-4 w-4" />
+                    )}
+                    Behavior Analysis
+                </Button>
+
                 <div className="space-y-2">
                     <div>
                         <p className="font-semibold text-xs text-muted-foreground">Distinguishing Features</p>
@@ -127,5 +170,50 @@ export function CitizenCard({ profile }: CitizenCardProps) {
 
             </CardContent>
         </Card>
+
+        <Dialog open={isAnalysisOpen} onOpenChange={setIsAnalysisOpen}>
+            <DialogContent className="sm:max-w-lg">
+                <DialogHeader>
+                    <DialogTitle className="font-headline text-xl">Behavioral Analysis: {profile.name}</DialogTitle>
+                    <DialogDescription>AI-generated psychological and behavioral profile.</DialogDescription>
+                </DialogHeader>
+                <div className="py-4 space-y-6 max-h-[60vh] overflow-y-auto pr-4">
+                    {isLoadingAnalysis ? (
+                        <div className="space-y-4">
+                            <Skeleton className="h-4 w-1/3" />
+                            <Skeleton className="h-16 w-full" />
+                            <Skeleton className="h-4 w-1/3" />
+                            <Skeleton className="h-12 w-full" />
+                            <Skeleton className="h-4 w-1/3" />
+                            <Skeleton className="h-12 w-full" />
+                        </div>
+                    ) : analysisResult ? (
+                        <>
+                            <div>
+                                <h4 className="font-semibold mb-2">Personality Traits</h4>
+                                <p className="text-sm text-muted-foreground">{analysisResult.personalityTraits}</p>
+                            </div>
+                             <div>
+                                <h4 className="font-semibold mb-2">Modus Operandi (M.O.)</h4>
+                                <p className="text-sm text-muted-foreground">{analysisResult.modusOperandi}</p>
+                            </div>
+                             <div>
+                                <h4 className="font-semibold mb-2">Potential Risk Assessment</h4>
+                                <p className="text-sm text-muted-foreground">{analysisResult.potentialRiskAssessment}</p>
+                            </div>
+                             <div>
+                                <h4 className="font-semibold mb-2">Social Network Analysis</h4>
+                                <p className="text-sm text-muted-foreground">{analysisResult.socialNetworkAnalysis}</p>
+                            </div>
+                        </>
+                    ) : (
+                         <div className="text-center text-muted-foreground">
+                            <p>No analysis generated yet.</p>
+                         </div>
+                    )}
+                </div>
+            </DialogContent>
+        </Dialog>
+        </>
     );
 }
