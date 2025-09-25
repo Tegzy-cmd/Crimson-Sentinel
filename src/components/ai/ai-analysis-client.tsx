@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -7,13 +8,14 @@ import { Textarea } from '@/components/ui/textarea';
 import { analyzeCrimeProfiles } from '@/ai/flows/analyze-crime-profiles-with-ai';
 import type { AnalyzeCrimeProfilesOutput } from '@/ai/flows/analyze-crime-profiles-with-ai';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Sparkles, User } from 'lucide-react';
+import { Loader2, Sparkles, User, Search } from 'lucide-react';
 import { crimeReports, suspectProfiles as allSuspectProfiles } from '@/lib/data';
 import { SuspectProfile } from '@/lib/types';
 import { SuspectCard } from '../suspects/suspect-card';
 import { ScrollArea } from '../ui/scroll-area';
 import { Checkbox } from '../ui/checkbox';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { Input } from '../ui/input';
 
 
 const initialCrimeReports = JSON.stringify(
@@ -25,6 +27,7 @@ const initialCrimeReports = JSON.stringify(
 export function AiAnalysisClient() {
   const [crimeReportsInput, setCrimeReportsInput] = useState(initialCrimeReports);
   const [selectedSuspectIds, setSelectedSuspectIds] = useState<string[]>(['SP-001']);
+  const [suspectSearchTerm, setSuspectSearchTerm] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState<AnalyzeCrimeProfilesOutput | null>(null);
   const { toast } = useToast();
@@ -78,6 +81,10 @@ export function AiAnalysisClient() {
       console.error("Failed to parse updated suspect profiles", error);
   }
 
+  const filteredSuspects = allSuspectProfiles.filter(profile =>
+    profile.name.toLowerCase().includes(suspectSearchTerm.toLowerCase())
+  );
+
   return (
     <div className="space-y-6">
       <div className="grid lg:grid-cols-2 gap-6 items-start">
@@ -101,9 +108,18 @@ export function AiAnalysisClient() {
             <CardDescription>Choose the suspect profiles for the AI to analyze.</CardDescription>
           </CardHeader>
           <CardContent>
-            <ScrollArea className="h-[400px] pr-4">
+            <div className="relative mb-4">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input
+                    placeholder="Search by name..."
+                    className="pl-10"
+                    value={suspectSearchTerm}
+                    onChange={(e) => setSuspectSearchTerm(e.target.value)}
+                />
+            </div>
+            <ScrollArea className="h-[340px] pr-4">
                 <div className="space-y-4">
-                    {allSuspectProfiles.map(profile => (
+                    {filteredSuspects.map(profile => (
                         <div key={profile.profileId} className="flex items-center space-x-4 p-3 rounded-md border has-[:checked]:bg-muted/50 has-[:checked]:border-primary/50 transition-colors">
                              <Checkbox
                                 id={profile.profileId}
