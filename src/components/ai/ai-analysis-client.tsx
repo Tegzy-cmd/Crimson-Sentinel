@@ -7,10 +7,13 @@ import { Textarea } from '@/components/ui/textarea';
 import { analyzeCrimeProfiles } from '@/ai/flows/analyze-crime-profiles-with-ai';
 import type { AnalyzeCrimeProfilesOutput } from '@/ai/flows/analyze-crime-profiles-with-ai';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Sparkles } from 'lucide-react';
+import { Loader2, Sparkles, User } from 'lucide-react';
 import { crimeReports, suspectProfiles as allSuspectProfiles } from '@/lib/data';
 import { SuspectProfile } from '@/lib/types';
 import { SuspectCard } from '../suspects/suspect-card';
+import { ScrollArea } from '../ui/scroll-area';
+import { Checkbox } from '../ui/checkbox';
+import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 
 
 const initialCrimeReports = JSON.stringify(
@@ -18,26 +21,42 @@ const initialCrimeReports = JSON.stringify(
   null,
   2
 );
-const initialSuspectProfiles = JSON.stringify(
-  allSuspectProfiles.filter(s => s.profileId === 'SP-001'),
-  null,
-  2
-);
 
 export function AiAnalysisClient() {
   const [crimeReportsInput, setCrimeReportsInput] = useState(initialCrimeReports);
-  const [suspectProfilesInput, setSuspectProfilesInput] = useState(initialSuspectProfiles);
+  const [selectedSuspectIds, setSelectedSuspectIds] = useState<string[]>(['SP-001']);
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState<AnalyzeCrimeProfilesOutput | null>(null);
   const { toast } = useToast();
 
+  const handleSuspectSelection = (profileId: string) => {
+    setSelectedSuspectIds(prev =>
+      prev.includes(profileId)
+        ? prev.filter(id => id !== profileId)
+        : [...prev, profileId]
+    );
+  };
+
   const handleAnalysis = async () => {
     setIsLoading(true);
     setResult(null);
+
+    const selectedProfiles = allSuspectProfiles.filter(p => selectedSuspectIds.includes(p.profileId));
+    
+    if (selectedProfiles.length === 0) {
+        toast({
+            title: 'No Suspects Selected',
+            description: 'Please select at least one suspect profile to analyze.',
+            variant: 'destructive',
+        });
+        setIsLoading(false);
+        return;
+    }
+
     try {
       const output = await analyzeCrimeProfiles({
         crimeReports: crimeReportsInput,
-        suspectProfiles: suspectProfilesInput,
+        suspectProfiles: JSON.stringify(selectedProfiles, null, 2),
       });
       setResult(output);
     } catch (error) {
@@ -61,31 +80,52 @@ export function AiAnalysisClient() {
 
   return (
     <div className="space-y-6">
-      <div className="grid lg:grid-cols-2 gap-6">
+      <div className="grid lg:grid-cols-2 gap-6 items-start">
         <Card>
           <CardHeader>
             <CardTitle>Crime Reports (JSON)</CardTitle>
+            <CardDescription>Input the crime reports you want to analyze.</CardDescription>
           </CardHeader>
           <CardContent>
             <Textarea
               value={crimeReportsInput}
               onChange={(e) => setCrimeReportsInput(e.target.value)}
-              className="min-h-[300px] font-mono text-xs"
+              className="min-h-[400px] font-mono text-xs"
               placeholder="Paste crime reports JSON here..."
             />
           </CardContent>
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle>Suspect Profiles (JSON)</CardTitle>
+            <CardTitle>Select Suspect Profiles</CardTitle>
+            <CardDescription>Choose the suspect profiles for the AI to analyze.</CardDescription>
           </CardHeader>
           <CardContent>
-            <Textarea
-              value={suspectProfilesInput}
-              onChange={(e) => setSuspectProfilesInput(e.target.value)}
-              className="min-h-[300px] font-mono text-xs"
-              placeholder="Paste suspect profiles JSON here..."
-            />
+            <ScrollArea className="h-[400px] pr-4">
+                <div className="space-y-4">
+                    {allSuspectProfiles.map(profile => (
+                        <div key={profile.profileId} className="flex items-center space-x-4 p-3 rounded-md border has-[:checked]:bg-muted/50 has-[:checked]:border-primary/50 transition-colors">
+                             <Checkbox
+                                id={profile.profileId}
+                                checked={selectedSuspectIds.includes(profile.profileId)}
+                                onCheckedChange={() => handleSuspectSelection(profile.profileId)}
+                             />
+                             <label htmlFor={profile.profileId} className="flex items-center gap-3 cursor-pointer flex-1">
+                                <Avatar className="w-10 h-10 border">
+                                    {profile.profilePictureUrl && <AvatarImage src={profile.profilePictureUrl} alt={profile.name} />}
+                                    <AvatarFallback>
+                                        <User className="w-5 h-5"/>
+                                    </AvatarFallback>
+                                </Avatar>
+                                <div>
+                                    <p className="font-semibold">{profile.name}</p>
+                                    <p className="text-xs text-muted-foreground">{profile.profileId}</p>
+                                </div>
+                             </label>
+                        </div>
+                    ))}
+                </div>
+            </ScrollArea>
           </CardContent>
         </Card>
       </div>
