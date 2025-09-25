@@ -21,7 +21,7 @@ export const CitizenProfileSchema = z.object({
   height: z.number().optional().describe("Height in centimeters."),
   weight: z.number().optional().describe("Weight in kilograms."),
   skinTone: z.string().optional(),
-  profilePictureUrl: z.string().format("uri").optional(),
+  profilePictureUrl: z.string().url().optional(),
   lastKnownResidence: z.string(),
   nextOfKin: z.string().optional(),
   distinguishingFeatures: z.string(),
@@ -32,7 +32,7 @@ export const CitizenProfileSchema = z.object({
   }).optional(),
   previousOffenses: z.array(z.object({
     offense: z.string(),
-    date: z.string().format("date-time"),
+    date: z.string().datetime(),
     caseId: z.string()
   })).optional(),
   knownAssociates: z.array(z.string()).optional(),
@@ -55,3 +55,33 @@ export const BehavioralAnalysisOutputSchema = z.object({
     socialNetworkAnalysis: z.string().describe("An analysis of the individual's social connections."),
 });
 export type BehavioralAnalysisOutput = z.infer<typeof BehavioralAnalysisOutputSchema>;
+
+export const MugshotOutputSchema = z.object({
+  mugshot: z
+    .string()
+    .describe(
+      'A photorealistic image of a person based on the description, as a data URI.'
+    ),
+});
+export type MugshotOutput = z.infer<typeof MugshotOutputSchema>;
+
+export const MatchingCitizensOutputSchema = z.object({
+  matches: z.array(
+    z.object({
+      profileId: z.string().describe('The profile ID of the matching citizen.'),
+      confidence: z
+        .number()
+        .describe(
+          'A confidence score from 0 to 1 on how likely the person is a match.'
+        ),
+      reasoning: z
+        .string()
+        .describe(
+          'A brief explanation of why the AI considers this a potential match.'
+        ),
+    })
+  ),
+});
+export type MatchingCitizensOutput = z.infer<
+  typeof MatchingCitizensOutputSchema
+>;
