@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
@@ -11,8 +11,8 @@ import { generateAiAnalysisReport } from '@/ai/flows/generate-ai-analysis-report
 import type { GenerateAiAnalysisReportOutput } from '@/ai/flows/generate-ai-analysis-report';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, Sparkles, User, Search, FileText } from 'lucide-react';
-import { crimeReports, citizenProfiles as allCitizenProfiles } from '@/lib/data';
-import { CitizenProfile } from '@/lib/types';
+import { getCitizenProfiles, getCrimeReports } from '@/firebase/service';
+import type { CitizenProfile, CrimeReport } from '@/lib/types';
 import { CitizenCard } from '../citizens/citizen-card';
 import { ScrollArea } from '../ui/scroll-area';
 import { Checkbox } from '../ui/checkbox';
@@ -20,15 +20,12 @@ import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { Input } from '../ui/input';
 import { Separator } from '../ui/separator';
 
-
-const initialCrimeReports = JSON.stringify(
-  crimeReports.filter(r => r.caseId === 'CR-2024-001' || r.caseId === 'CR-2024-006'),
-  null,
-  2
-);
-
 export function AiAnalysisClient() {
-  const [crimeReportsInput, setCrimeReportsInput] = useState(initialCrimeReports);
+  const [allCrimeReports, setAllCrimeReports] = useState<CrimeReport[]>([]);
+  const [allCitizenProfiles, setAllCitizenProfiles] = useState<CitizenProfile[]>([]);
+  const [initialDataLoading, setInitialDataLoading] = useState(true);
+
+  const [crimeReportsInput, setCrimeReportsInput] = useState('');
   const [selectedCitizenIds, setSelectedCitizenIds] = useState<string[]>(['CP-001']);
   const [citizenSearchTerm, setCitizenSearchTerm] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -36,6 +33,33 @@ export function AiAnalysisClient() {
   const [result, setResult] = useState<AnalyzeCrimeProfilesOutput | null>(null);
   const [generatedReport, setGeneratedReport] = useState<GenerateAiAnalysisReportOutput | null>(null);
   const { toast } = useToast();
+
+  useEffect(() => {
+    async function fetchData() {
+      try {
+        const [reports, profiles] = await Promise.all([
+            getCrimeReports(),
+            getCitizenProfiles()
+        ]);
+        setAllCrimeReports(reports);
+        setAllCitizenProfiles(profiles);
+
+        // Set initial state for the textarea
+        const initialReports = reports.filter(r => r.caseId === 'CR-2024-001' || r.caseId === 'CR-2024-006');
+        setCrimeReportsInput(JSON.stringify(initialReports, null, 2));
+
+      } catch (error) {
+        toast({
+          title: "Failed to load data",
+          description: "Could not fetch initial data from Firestore. Please check your connection and permissions.",
+          variant: "destructive",
+        });
+      } finally {
+        setInitialDataLoading(false);
+      }
+    }
+    fetchData();
+  }, [toast]);
 
   const handleCitizenSelection = (profileId: string) => {
     setSelectedCitizenIds(prev =>
@@ -113,6 +137,15 @@ export function AiAnalysisClient() {
   );
 
   const report = generatedReport?.report;
+
+  if (initialDataLoading) {
+    return (
+        <div className="flex justify-center items-center h-64">
+            <Loader2 className="h-8 w-8 animate-spin text-primary" />
+            <p className="ml-2 text-muted-foreground">Loading initial data from database...</p>
+        </div>
+    );
+  }
 
   return (
     <div className="space-y-6">

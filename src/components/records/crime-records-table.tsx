@@ -18,8 +18,8 @@ import {
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { crimeReports as allCrimeReports } from '@/lib/data';
-import { CrimeReport } from '@/lib/types';
+import { getCrimeReports, updateCrimeReportStatus } from '@/firebase/service';
+import type { CrimeReport } from '@/lib/types';
 import { Eye, Search } from 'lucide-react';
 import { Input } from '../ui/input';
 import {
@@ -61,8 +61,7 @@ const statuses: CrimeReport['status'][] = [
 ];
 
 export function CrimeRecordsTable() {
-  const [crimeReports, setCrimeReports] =
-    React.useState<CrimeReport[]>([]);
+  const [allCrimeReports, setAllCrimeReports] = React.useState<CrimeReport[]>([]);
   const [loading, setLoading] = React.useState(true);
   const [searchTerm, setSearchTerm] = React.useState('');
   const [statusFilter, setStatusFilter] = React.useState('all');
@@ -74,34 +73,60 @@ export function CrimeRecordsTable() {
   const reportsPerPage = 7;
 
   React.useEffect(() => {
-    setTimeout(() => {
-      setCrimeReports(allCrimeReports);
-      setLoading(false);
-    }, 1500);
-  }, []);
+    const fetchReports = async () => {
+        try {
+            const reports = await getCrimeReports();
+            setAllCrimeReports(reports);
+        } catch (error) {
+            toast({
+                title: 'Error Fetching Reports',
+                description: 'Could not load crime reports from the database.',
+                variant: 'destructive',
+            });
+        } finally {
+            setLoading(false);
+        }
+    };
 
-  const handleStatusChange = (report: CrimeReport | null, newStatus: CrimeReport['status']) => {
+    fetchReports();
+  }, [toast]);
+
+  const handleStatusChange = async (report: CrimeReport | null, newStatus: CrimeReport['status']) => {
     if (!report) return;
 
-    // Update the local state first for immediate UI feedback
+    const originalStatus = report.status;
     const updatedReport = { ...report, status: newStatus };
+    
+    // Update UI optimistically
     setSelectedReport(updatedReport);
-
-    setCrimeReports(prevReports => 
+    setAllCrimeReports(prevReports => 
       prevReports.map(r => r.caseId === report.caseId ? updatedReport : r)
     );
 
-    // In a real app, you would now make an API call to persist this change.
-    console.log(`Updating status for ${report.caseId} to ${newStatus}`);
-    toast({
-      title: "Status Updated",
-      description: `Case ${report.caseId} has been updated to "${newStatus}".`,
-    });
+    try {
+        await updateCrimeReportStatus(report.caseId, newStatus);
+        toast({
+          title: "Status Updated",
+          description: `Case ${report.caseId} has been updated to "${newStatus}".`,
+        });
+    } catch (error) {
+        // Revert UI on failure
+        toast({
+            title: 'Update Failed',
+            description: 'Could not update the report status in the database.',
+            variant: 'destructive',
+        });
+        const revertedReport = { ...report, status: originalStatus };
+        setSelectedReport(revertedReport);
+        setAllCrimeReports(prevReports =>
+            prevReports.map(r => r.caseId === report.caseId ? revertedReport : r)
+        );
+    }
   };
 
   const crimeTypes = Array.from(new Set(allCrimeReports.map(r => r.crimeType)));
 
-  const filteredReports = crimeReports.filter((report) => {
+  const filteredReports = allCrimeReports.filter((report) => {
     const searchMatch =
       report.caseId.toLowerCase().includes(searchTerm.toLowerCase()) ||
       report.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -133,7 +158,7 @@ export function CrimeRecordsTable() {
         <CardHeader>
           <CardTitle className="font-heading">Crime Records</CardTitle>
           <CardDescription>
-            Search, filter, and review all crime reports.
+            Search, filter, and review all crime reports from the live database.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -153,7 +178,7 @@ export function CrimeRecordsTable() {
               <Select
                 value={crimeTypeFilter}
                 onValueChange={setCrimeTypeFilter}
-                disabled={loading}
+                disabled={loading || crimeTypes.length === 0}
               >
                 <SelectTrigger className="w-full sm:w-[180px]">
                   <SelectValue placeholder="Filter by type" />
@@ -215,7 +240,7 @@ export function CrimeRecordsTable() {
                         <TableCell className="font-medium">{report.caseId}</TableCell>
                         <TableCell className="hidden sm:table-cell">{report.crimeType}</TableCell>
                         <TableCell className="hidden md:table-cell">{report.location}</TableCell>
-                        <TableCell className="hidden lg:table-cell">{report.date}</TableCell>
+                        <TableCell className="hidden lg:table-cell">{new Date(report.date).toLocaleDateString()}</TableCell>
                         <TableCell>
                           <Badge
                             variant="outline"
@@ -292,7 +317,7 @@ export function CrimeRecordsTable() {
                             <div className="grid grid-cols-2 gap-x-8 gap-y-4">
                                 <div>
                                 <p className="font-semibold mb-1">Date</p>
-                                <p className="text-muted-foreground">{selectedReport.date}</p>
+                                <p className="text-muted-foreground">{new Date(selectedReport.date).toLocaleString()}</p>
                                 </div>
                                 <div>
                                 <p className="font-semibold mb-1">Location</p>

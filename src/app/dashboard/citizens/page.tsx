@@ -1,15 +1,18 @@
 import { CitizenCard } from "@/components/citizens/citizen-card";
-import { citizenProfiles } from "@/lib/data";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { getCitizenProfiles } from "@/firebase/service";
+import type { CitizenProfile } from "@/lib/types";
 
-export default function CitizensPage() {
+export default async function CitizensPage() {
+    const citizenProfiles: CitizenProfile[] = await getCitizenProfiles();
+
     return (
         <div className="space-y-6">
             <Card>
                 <CardHeader>
                     <CardTitle className="font-heading text-2xl">Citizen Profiles</CardTitle>
                     <CardDescription>
-                        A comprehensive database of all known citizen profiles.
+                        A comprehensive database of all known citizen profiles, loaded directly from the secure database.
                     </CardDescription>
                 </CardHeader>
             </Card>

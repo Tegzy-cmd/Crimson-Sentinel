@@ -3,19 +3,8 @@
 
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from "recharts"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { crimeReports } from "@/lib/data"
+import type { CrimeReport } from "@/lib/types";
 import { ChartContainer, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
-
-const chartData = crimeReports.reduce((acc, report) => {
-  const month = new Date(report.date).toLocaleString('default', { month: 'short' });
-  const existingMonth = acc.find(item => item.name === month);
-  if (existingMonth) {
-    existingMonth.total++;
-  } else {
-    acc.push({ name: month, total: 1 });
-  }
-  return acc;
-}, [] as { name: string; total: number }[]).reverse();
 
 const chartConfig = {
   total: {
@@ -24,8 +13,22 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
+type CrimeTrendsChartProps = {
+  reports: CrimeReport[];
+}
 
-export function CrimeTrendsChart() {
+export function CrimeTrendsChart({ reports }: CrimeTrendsChartProps) {
+  const chartData = reports.reduce((acc, report) => {
+    const month = new Date(report.date).toLocaleString('default', { month: 'short' });
+    const existingMonth = acc.find(item => item.name === month);
+    if (existingMonth) {
+      existingMonth.total++;
+    } else {
+      acc.push({ name: month, total: 1 });
+    }
+    return acc;
+  }, [] as { name: string; total: number }[]).reverse();
+
   return (
     <Card>
       <CardHeader>

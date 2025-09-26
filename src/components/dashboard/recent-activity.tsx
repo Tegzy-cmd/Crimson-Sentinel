@@ -5,12 +5,12 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { crimeReports } from "@/lib/data"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { FileText, ShieldAlert } from "lucide-react";
 import { Badge } from "../ui/badge";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
+import type { CrimeReport } from "@/lib/types";
 
 const statusVariants = cva("font-semibold", {
   variants: {
@@ -22,8 +22,14 @@ const statusVariants = cva("font-semibold", {
   },
 });
 
-export function RecentActivity() {
-  const recentReports = crimeReports.slice(0, 5);
+type RecentActivityProps = {
+  reports: CrimeReport[];
+}
+
+export function RecentActivity({ reports }: RecentActivityProps) {
+  const recentReports = reports
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+    .slice(0, 5);
 
   return (
     <Card>

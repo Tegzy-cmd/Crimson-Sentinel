@@ -3,19 +3,8 @@
 
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from "recharts"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { crimeReports } from "@/lib/data"
+import type { CrimeReport } from "@/lib/types";
 import { ChartContainer, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
-
-const chartData = crimeReports.reduce((acc, report) => {
-  const city = report.city;
-  const existingCity = acc.find(item => item.name === city);
-  if (existingCity) {
-    existingCity.total++;
-  } else {
-    acc.push({ name: city, total: 1 });
-  }
-  return acc;
-}, [] as { name: string; total: number }[]);
 
 const chartConfig = {
   total: {
@@ -24,8 +13,22 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
+type CrimeHotspotsChartProps = {
+  reports: CrimeReport[];
+}
 
-export function CrimeHotspotsChart() {
+export function CrimeHotspotsChart({ reports }: CrimeHotspotsChartProps) {
+  const chartData = reports.reduce((acc, report) => {
+    const city = report.city;
+    const existingCity = acc.find(item => item.name === city);
+    if (existingCity) {
+      existingCity.total++;
+    } else {
+      acc.push({ name: city, total: 1 });
+    }
+    return acc;
+  }, [] as { name: string; total: number }[]);
+
   return (
     <Card>
       <CardHeader>

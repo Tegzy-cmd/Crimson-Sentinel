@@ -36,6 +36,8 @@ import { format } from 'date-fns';
 import { useToast } from '@/hooks/use-toast';
 import { useState } from 'react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../ui/accordion';
+import { addCrimeReport } from '@/firebase/service';
+import { useRouter } from 'next/navigation';
 
 const formSchema = z.object({
   crimeType: z.string().min(1, 'Crime type is required'),
@@ -55,6 +57,8 @@ type EvidenceFile = {
 
 export function CrimeReportForm() {
   const { toast } = useToast();
+  const router = useRouter();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [evidenceFiles, setEvidenceFiles] = useState<EvidenceFile[]>([]);
   
   const form = useForm<z.infer<typeof formSchema>>({
@@ -85,7 +89,7 @@ export function CrimeReportForm() {
 
     // Simulate async hash generation
     setTimeout(() => {
-        const randomHash = `0x${[...Array(32)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')}`;
+        const randomHash = `0x${[...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')}`;
         setEvidenceFiles(prev => {
             const newFiles = [...prev];
             newFiles[index].hash = randomHash;
@@ -96,15 +100,43 @@ export function CrimeReportForm() {
   };
 
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    console.log(evidenceFiles);
-    toast({
-      title: 'Report Submitted',
-      description: 'The crime report has been successfully filed and stored on the blockchain.',
-    });
-    form.reset();
-    setEvidenceFiles([]);
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    setIsSubmitting(true);
+    const caseId = `CR-${new Date().getFullYear()}-${String(Math.floor(Math.random() * 900) + 100).padStart(3, '0')}`;
+    const transactionHash = `0x${[...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')}`;
+
+    const reportData = {
+        ...values,
+        caseId,
+        transactionHash,
+        date: values.date.toISOString(),
+        status: 'Open' as 'Open',
+        suspects: values.suspects?.split(',').map(s => s.trim()).filter(s => s) || [],
+        victims: values.victims?.split(',').map(v => v.trim()).filter(v => v) || [],
+        evidence: evidenceFiles
+            .filter(e => e.hash)
+            .map(e => ({ id: `EV-${String(Math.random()).slice(2, 8)}`, name: e.file.name, hash: e.hash! })),
+    };
+
+    try {
+        await addCrimeReport(reportData);
+        toast({
+            title: 'Report Submitted',
+            description: `Case ${caseId} has been filed and stored on the blockchain.`,
+        });
+        form.reset();
+        setEvidenceFiles([]);
+        router.push('/dashboard/records');
+    } catch (error) {
+        console.error('Failed to submit report:', error);
+        toast({
+            title: 'Submission Failed',
+            description: 'Could not save the report to the database.',
+            variant: 'destructive'
+        });
+    } finally {
+        setIsSubmitting(false);
+    }
   }
 
   return (
@@ -249,7 +281,7 @@ export function CrimeReportForm() {
                       <FormItem>
                         <FormLabel className="flex items-center gap-2"><Users className="h-4 w-4"/> Suspects</FormLabel>
                         <FormControl>
-                          <Input placeholder="e.g., SP-001, John Doe" {...field} />
+                          <Input placeholder="e.g., CP-001, John Doe" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -313,7 +345,8 @@ export function CrimeReportForm() {
             </Accordion>
             
             <div className="flex justify-end pt-4">
-              <Button type="submit" size="lg" className="bg-primary hover:bg-primary/90">
+              <Button type="submit" size="lg" className="bg-primary hover:bg-primary/90" disabled={isSubmitting}>
+                {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Submit Report
               </Button>
             </div>

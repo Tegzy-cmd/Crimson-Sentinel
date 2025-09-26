@@ -2,11 +2,13 @@ import { StatsCard } from "@/components/dashboard/stats-card";
 import { CrimeTrendsChart } from "@/components/dashboard/crime-trends-chart";
 import { CrimeHotspotsChart } from "@/components/dashboard/crime-hotspots-chart";
 import { RecentActivity } from "@/components/dashboard/recent-activity";
-import { FileText, ShieldCheck, BarChart, Users, AlertTriangle } from "lucide-react";
-import { crimeReports } from "@/lib/data";
-import { Badge } from "@/components/ui/badge";
+import { FileText, ShieldCheck, BarChart, AlertTriangle } from "lucide-react";
+import { getCrimeReports } from "@/firebase/service";
+import type { CrimeReport } from "@/lib/types";
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  const crimeReports: CrimeReport[] = await getCrimeReports();
+
   const totalReports = crimeReports.length;
   const openCases = crimeReports.filter(r => r.status === 'Open').length;
   const investigatingCases = crimeReports.filter(r => r.status === 'Under Investigation').length;
@@ -46,15 +48,15 @@ export default function DashboardPage() {
 
       <div className="grid gap-6 xl:grid-cols-5">
         <div className="xl:col-span-3">
-          <CrimeTrendsChart />
+          <CrimeTrendsChart reports={crimeReports} />
         </div>
         <div className="xl:col-span-2">
-          <CrimeHotspotsChart />
+          <CrimeHotspotsChart reports={crimeReports} />
         </div>
       </div>
       
       <div>
-        <RecentActivity />
+        <RecentActivity reports={crimeReports} />
       </div>
     </div>
   );
