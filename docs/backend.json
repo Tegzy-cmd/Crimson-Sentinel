@@ -89,6 +89,26 @@
         "sourceProfiles": { "type": "string" }
       },
       "required": ["reportId", "generatedAt", "title", "summary", "keyFindings", "recommendations"]
+    },
+    "AuditLog": {
+        "title": "Audit Log",
+        "description": "A record of an action taken within the system.",
+        "type": "object",
+        "properties": {
+            "id": { "type": "string" },
+            "timestamp": { "type": "string", "format": "date-time" },
+            "user": {
+                "type": "object",
+                "properties": {
+                    "name": { "type": "string" },
+                    "role": { "type": "string" }
+                }
+            },
+            "action": { "type": "string" },
+            "context": { "type": "string" },
+            "details": { "type": "string" }
+        },
+        "required": ["id", "timestamp", "user", "action", "context", "details"]
     }
   },
   "auth": {
@@ -106,6 +126,10 @@
     "/investigative-reports/{reportId}": {
         "schema": { "$ref": "#/entities/InvestigativeReport" },
         "description": "Collection of AI-generated investigative reports."
+    },
+    "/audit-logs/{logId}": {
+        "schema": { "$ref": "#/entities/AuditLog" },
+        "description": "Immutable log of all system actions."
     }
   }
 }

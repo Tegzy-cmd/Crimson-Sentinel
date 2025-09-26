@@ -12,37 +12,11 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Calendar } from '@/components/ui/calendar';
 import { DateRange } from 'react-day-picker';
 import { format } from 'date-fns';
-import { Search, SlidersHorizontal, Calendar as CalendarIcon, FileDown, Link as LinkIcon, ShieldCheck } from 'lucide-react';
+import { Search, Calendar as CalendarIcon, FileDown, Link as LinkIcon } from 'lucide-react';
 import type { AuditLog, UserRole } from '@/lib/types';
 import { cn } from '@/lib/utils';
-
-// Mock Data
-const generateMockLogs = (count: number): AuditLog[] => {
-    const users = [
-        { name: 'Admin One', role: 'Administrator' as UserRole },
-        { name: 'Det. Adebayo', role: 'Investigator' as UserRole },
-        { name: 'Dr. Anya', role: 'Forensics Officer' as UserRole },
-        { name: 'Chief Inspector', role: 'Command' as UserRole },
-        { name: 'Data Clerk', role: 'Clerk' as UserRole },
-        { name: 'Auditor General', role: 'Auditor' as UserRole },
-    ];
-    const actions: AuditLog['action'][] = ['CREATE', 'UPDATE', 'DELETE', 'LOGIN', 'SYSTEM'];
-    const contexts = ['Crime Report', 'Citizen Profile', 'User Management', 'Blockchain Sync'];
-
-    return Array.from({ length: count }, (_, i) => {
-        const user = users[Math.floor(Math.random() * users.length)];
-        const action = actions[Math.floor(Math.random() * actions.length)];
-        const context = contexts[Math.floor(Math.random() * contexts.length)];
-        return {
-            id: `log-${Date.now() - i * 1000}`,
-            timestamp: new Date(Date.now() - i * 10000).toISOString(),
-            user,
-            action,
-            context,
-            details: `Action: ${action} on ${context} ${context === 'Crime Report' ? `(Case #CR-2024-${Math.floor(Math.random()*100)})`: ''}`,
-        };
-    });
-};
+import { getAuditLogs, onAuditLogsSnapshot } from '@/firebase/service';
+import { Skeleton } from '../ui/skeleton';
 
 
 const actionConfig: Record<AuditLog['action'], { color: string, icon?: React.ElementType }> = {
@@ -65,29 +39,25 @@ const roleBadgeVariants: Record<UserRole, string> = {
 
 export function AuditTrailClient() {
     const [logs, setLogs] = useState<AuditLog[]>([]);
+    const [loading, setLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState('');
     const [roleFilter, setRoleFilter] = useState('all');
     const [actionFilter, setActionFilter] = useState('all');
     const [dateRange, setDateRange] = useState<DateRange | undefined>();
 
     useEffect(() => {
-        // Initial load
-        const initialLogs = generateMockLogs(20);
-        setLogs(initialLogs);
+        const unsubscribe = onAuditLogsSnapshot((newLogs) => {
+            setLogs(newLogs.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()));
+            setLoading(false);
+        });
 
-        // Simulate real-time logs
-        const interval = setInterval(() => {
-            const newLog = generateMockLogs(1)[0];
-            newLog.timestamp = new Date().toISOString();
-            setLogs(prev => [newLog, ...prev]);
-        }, 5000);
-
-        return () => clearInterval(interval);
+        return () => unsubscribe();
     }, []);
 
     const filteredLogs = useMemo(() => {
         return logs
             .filter(log => {
+                if (!log.timestamp) return false;
                 const logDate = new Date(log.timestamp);
                 const from = dateRange?.from;
                 const to = dateRange?.to;
@@ -202,33 +172,46 @@ export function AuditTrailClient() {
 
                     <div className="h-[60vh] overflow-y-auto pr-4 space-y-2 font-mono">
                          <AnimatePresence>
-                            {filteredLogs.map(log => (
-                                <motion.div
-                                    key={log.id}
-                                    layout
-                                    initial={{ opacity: 0, y: -10 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, x: -20 }}
-                                    transition={{ duration: 0.3 }}
-                                    className={cn("flex gap-4 p-3 rounded-lg border", actionConfig[log.action].color)}
-                                >
-                                    <div className="text-xs text-muted-foreground pt-0.5">
-                                        {new Date(log.timestamp).toLocaleTimeString()}
-                                    </div>
-                                    <div className="flex-1 grid grid-cols-12 gap-4 items-center">
-                                        <div className="col-span-3">
-                                            <span className="font-bold text-foreground">{log.user.name}</span>
-                                            <Badge variant="outline" className={cn("ml-2 text-xs", roleBadgeVariants[log.user.role])}>{log.user.role}</Badge>
-                                        </div>
-                                         <div className="col-span-2">
-                                            <Badge variant="secondary" className="font-semibold">{log.action}</Badge>
-                                        </div>
-                                        <div className="col-span-7 text-sm text-muted-foreground">
-                                            <span>{log.details}</span>
+                            {loading ? (
+                                Array.from({length: 10}).map((_, i) => (
+                                    <div key={i} className="flex gap-4 p-3 rounded-lg border border-muted/20">
+                                        <Skeleton className="h-4 w-20 mt-1" />
+                                        <div className="flex-1 grid grid-cols-12 gap-4 items-center">
+                                            <div className="col-span-3"><Skeleton className="h-4 w-40" /></div>
+                                            <div className="col-span-2"><Skeleton className="h-6 w-20 rounded-full" /></div>
+                                            <div className="col-span-7"><Skeleton className="h-4 w-full" /></div>
                                         </div>
                                     </div>
-                                </motion.div>
-                            ))}
+                                ))
+                            ) : (
+                                filteredLogs.map(log => (
+                                    <motion.div
+                                        key={log.id}
+                                        layout
+                                        initial={{ opacity: 0, y: -10 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        exit={{ opacity: 0, x: -20 }}
+                                        transition={{ duration: 0.3 }}
+                                        className={cn("flex gap-4 p-3 rounded-lg border", actionConfig[log.action]?.color || 'border-gray-500/50 bg-gray-500/10 text-gray-400')}
+                                    >
+                                        <div className="text-xs text-muted-foreground pt-0.5">
+                                            {log.timestamp ? new Date(log.timestamp).toLocaleTimeString() : 'N/A'}
+                                        </div>
+                                        <div className="flex-1 grid grid-cols-12 gap-4 items-center">
+                                            <div className="col-span-3">
+                                                <span className="font-bold text-foreground">{log.user.name}</span>
+                                                <Badge variant="outline" className={cn("ml-2 text-xs", roleBadgeVariants[log.user.role])}>{log.user.role}</Badge>
+                                            </div>
+                                            <div className="col-span-2">
+                                                <Badge variant="secondary" className="font-semibold">{log.action}</Badge>
+                                            </div>
+                                            <div className="col-span-7 text-sm text-muted-foreground">
+                                                <span>{log.details}</span>
+                                            </div>
+                                        </div>
+                                    </motion.div>
+                                ))
+                            )}
                          </AnimatePresence>
                     </div>
 

@@ -1,6 +1,8 @@
+
 import { doc, getDoc, setDoc, collection, getDocs, updateDoc } from 'firebase/firestore';
 import { firestore } from './config';
 import type { UserRole, AppUser } from '@/lib/types';
+import { addAuditLog } from './service';
 
 
 // This function is for initial user creation during registration
@@ -56,7 +58,18 @@ export async function getAllUsers(): Promise<AppUser[]> {
 // This function updates a user's data in the 'users' collection
 export async function updateUser(uid: string, data: Partial<{ role: UserRole, disabled: boolean }>) {
     const userRef = doc(firestore, 'users', uid);
+    const userDoc = await getDoc(userRef);
+    const oldData = userDoc.data();
+
     await updateDoc(userRef, data);
+
+    if (data.role && data.role !== oldData?.role) {
+        await addAuditLog('UPDATE', 'User Management', `Changed role for user ${oldData?.displayName} (${uid}) to "${data.role}"`);
+    }
+    if (data.disabled !== undefined && data.disabled !== oldData?.disabled) {
+        const action = data.disabled ? 'Disabled' : 'Enabled';
+        await addAuditLog('UPDATE', 'User Management', `${action} account for user ${oldData?.displayName} (${uid})`);
+    }
 }
 
 // When a new user registers, we need to create their document in the `users` collection.
@@ -68,4 +81,5 @@ export async function onNewUserCreate(uid: string, email: string | null, display
         role,
         disabled: false
     });
+    await addAuditLog('CREATE', 'User Management', `Created new user: ${displayName} (${email}) with role "${role}"`);
 }
