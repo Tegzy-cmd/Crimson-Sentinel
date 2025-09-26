@@ -8,8 +8,8 @@ import { analyzeCrimeProfiles } from '@/ai/flows/analyze-crime-profiles-with-ai'
 import { generateAiAnalysisReport } from '@/ai/flows/generate-ai-analysis-report';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, Sparkles, User, Search, FileText, File as FileIcon } from 'lucide-react';
-import { getCitizenProfiles, getCrimeReports } from '@/firebase/service';
-import type { CitizenProfile, CrimeReport, AnalyzeCrimeProfilesOutput, GenerateAiAnalysisReportOutput } from '@/lib/types';
+import { getCitizenProfiles, getCrimeReports, addInvestigativeReport } from '@/firebase/service';
+import type { CitizenProfile, CrimeReport, AnalyzeCrimeProfilesOutput, GenerateAiAnalysisReportOutput, InvestigativeReport } from '@/lib/types';
 import { CitizenCard } from '../citizens/citizen-card';
 import { ScrollArea } from '../ui/scroll-area';
 import { Checkbox } from '../ui/checkbox';
@@ -118,11 +118,31 @@ export function AiAnalysisClient() {
         updatedSuspectProfiles: result.updatedSuspectProfiles,
       });
       setGeneratedReport(reportOutput);
+      
+      const reportId = `IR-${Date.now()}`;
+      const newReport: InvestigativeReport = {
+        reportId,
+        generatedAt: new Date().toISOString(),
+        title: reportOutput.report.title,
+        summary: reportOutput.report.summary,
+        keyFindings: reportOutput.report.keyFindings,
+        recommendations: reportOutput.report.recommendations,
+        sourceConnections: result.potentialConnections,
+        sourceProfiles: result.updatedSuspectProfiles,
+      };
+
+      await addInvestigativeReport(newReport);
+
+      toast({
+        title: "Report Generated and Saved",
+        description: `Investigative Report ${reportId} has been saved to the database.`,
+      });
+
     } catch (error) {
       console.error('Report generation failed:', error);
       toast({
         title: 'Report Generation Failed',
-        description: 'An error occurred while generating the report. Please try again.',
+        description: 'An error occurred while generating or saving the report. Please try again.',
         variant: 'destructive',
       });
     } finally {
@@ -335,5 +355,3 @@ export function AiAnalysisClient() {
     </div>
   );
 }
-
-    

@@ -125,5 +125,17 @@ export const GenerateAiAnalysisReportOutputSchema = z.object({
 });
 export type GenerateAiAnalysisReportOutput = z.infer<typeof GenerateAiAnalysisReportOutputSchema>;
 
+export const InvestigativeReportSchema = z.object({
+  reportId: z.string(),
+  generatedAt: z.string(),
+  title: z.string(),
+  summary: z.string(),
+  keyFindings: z.array(z.string()),
+  recommendations: z.array(z.string()),
+  sourceConnections: z.string(),
+  sourceProfiles: z.string(),
+});
+export type InvestigativeReport = z.infer<typeof InvestigativeReportSchema>;
+
 
 export type UserRole = 'Administrator' | 'Investigator' | 'Forensics Officer' | 'Command' | 'Clerk' | 'Auditor';

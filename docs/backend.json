@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "CrimeReport": {
@@ -72,6 +73,22 @@
         "knownAssets": { "type": "array", "items": { "type": "string" } }
       },
       "required": ["profileId", "name", "age", "gender"]
+    },
+    "InvestigativeReport": {
+      "title": "Investigative Report",
+      "description": "An AI-generated report detailing analysis findings.",
+      "type": "object",
+      "properties": {
+        "reportId": { "type": "string", "description": "Unique identifier for the report." },
+        "generatedAt": { "type": "string", "format": "date-time" },
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "keyFindings": { "type": "array", "items": { "type": "string" } },
+        "recommendations": { "type": "array", "items": { "type": "string" } },
+        "sourceConnections": { "type": "string" },
+        "sourceProfiles": { "type": "string" }
+      },
+      "required": ["reportId", "generatedAt", "title", "summary", "keyFindings", "recommendations"]
     }
   },
   "auth": {
@@ -85,6 +102,10 @@
     "/suspect-profiles/{profileId}": {
       "schema": { "$ref": "#/entities/SuspectProfile" },
       "description": "Collection of all suspect profiles."
+    },
+    "/investigative-reports/{reportId}": {
+        "schema": { "$ref": "#/entities/InvestigativeReport" },
+        "description": "Collection of AI-generated investigative reports."
     }
   }
 }
