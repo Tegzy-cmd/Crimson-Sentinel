@@ -1,9 +1,14 @@
 import { genkit } from 'genkit';
-import { googleAI } from '@genkit-ai/googleai';
+import { vertexAI } from '@genkit-ai/vertexai';
+
+let selectedModel = 'gemini-1.5-flash';
 
 export const ai = genkit({
   plugins: [
-    googleAI(), // no projectId/location here
+    vertexAI({
+      projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+      location: 'us-central1',
+    }),
   ],
-  model: googleAI.model('gemini-1.5-flash'),
+  model: selectedModel,
 });
