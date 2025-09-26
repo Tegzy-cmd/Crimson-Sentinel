@@ -50,6 +50,7 @@ export function AdminDashboard() {
                     icon={SlidersHorizontal}
                     title="RBAC Policy Configurator"
                     description="Define and manage role-based access control permissions."
+                    href="/dashboard/rbac-config"
                 />
                 <DashboardWidget
                     icon={FileClock}
