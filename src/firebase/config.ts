@@ -18,13 +18,24 @@ let app: FirebaseApp;
 let auth: Auth;
 let firestore: Firestore;
 
-if (getApps().length === 0) {
-  app = initializeApp(firebaseConfig);
+if (typeof window !== 'undefined') {
+  if (getApps().length === 0) {
+    app = initializeApp(firebaseConfig);
+  } else {
+    app = getApp();
+  }
+  auth = getAuth(app);
+  firestore = getFirestore(app);
 } else {
-  app = getApp();
+  // Handle server-side initialization if necessary
+  if (getApps().length === 0) {
+    app = initializeApp(firebaseConfig);
+  } else {
+    app = getApp();
+  }
+  auth = getAuth(app);
+  firestore = getFirestore(app);
 }
 
-auth = getAuth(app);
-firestore = getFirestore(app);
 
 export { app, auth, firestore };
