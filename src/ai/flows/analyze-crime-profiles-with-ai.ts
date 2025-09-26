@@ -36,6 +36,7 @@ export async function analyzeCrimeProfiles(input: AnalyzeCrimeProfilesInput): Pr
 
 const prompt = ai.definePrompt({
   name: 'analyzeCrimeProfilesPrompt',
+  model: 'gemini-1.5-flash',
   input: {schema: AnalyzeCrimeProfilesInputSchema},
   output: {schema: AnalyzeCrimeProfilesOutputSchema},
   prompt: `You are a crime analyst whose job is to analyze crime reports and suspect profiles to identify potential connections and update profiles with relevant information.

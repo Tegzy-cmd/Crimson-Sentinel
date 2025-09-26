@@ -32,6 +32,7 @@ export async function generateAiAnalysisReport(input: GenerateAiAnalysisReportIn
 
 const prompt = ai.definePrompt({
   name: 'generateAiAnalysisReportPrompt',
+  model: 'gemini-1.5-flash',
   input: {schema: GenerateAiAnalysisReportInputSchema},
   output: {schema: GenerateAiAnalysisReportOutputSchema},
   prompt: `You are an expert criminal intelligence analyst. Your task is to generate a formal investigative report based on the results of a previous AI analysis.

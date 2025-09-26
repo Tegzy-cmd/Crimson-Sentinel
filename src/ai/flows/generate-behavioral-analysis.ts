@@ -16,6 +16,7 @@ export async function generateBehavioralAnalysis(input: CitizenProfile): Promise
 
 const prompt = ai.definePrompt({
   name: 'generateBehavioralAnalysisPrompt',
+  model: 'gemini-1.5-flash',
   input: {schema: CitizenProfileSchema},
   output: {schema: BehavioralAnalysisOutputSchema},
   prompt: `You are an expert criminal psychologist and behavioral analyst. Your task is to create a detailed behavioral profile for the following individual based on their provided data.
