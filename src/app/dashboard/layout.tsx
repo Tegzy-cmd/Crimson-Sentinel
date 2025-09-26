@@ -21,7 +21,7 @@ export default function DashboardLayout({
 
   useEffect(() => {
     if (!loading && !user) {
-      router.push('/login');
+      router.push('/');
     }
   }, [user, loading, router]);
 
@@ -35,7 +35,7 @@ export default function DashboardLayout({
 
   if (error) {
     // Handle error state, maybe redirect to an error page
-    router.push('/login');
+    router.push('/');
     return null;
   }
   
