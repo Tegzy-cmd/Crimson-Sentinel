@@ -28,7 +28,7 @@ export default function AiAnalysisPage() {
     }
     
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 p-4 md:p-6 lg:p-8">
              <Card className="bg-gradient-to-r from-primary/90 to-primary text-primary-foreground">
                 <CardHeader>
                     <CardTitle className="font-heading text-2xl">AI-Powered Profile Analysis</CardTitle>

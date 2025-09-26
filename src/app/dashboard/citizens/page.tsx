@@ -7,7 +7,7 @@ export default async function CitizensPage() {
     const citizenProfiles: CitizenProfile[] = await getCitizenProfiles();
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 p-4 md:p-6 lg:p-8">
             <Card>
                 <CardHeader>
                     <CardTitle className="font-heading text-2xl">Citizen Profiles</CardTitle>

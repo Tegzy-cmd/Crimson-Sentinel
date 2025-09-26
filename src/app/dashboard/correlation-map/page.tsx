@@ -55,7 +55,7 @@ export default function CorrelationMapPage() {
     }
     
     return (
-        <div className="space-y-6 h-full flex flex-col">
+        <div className="space-y-6 h-full flex flex-col p-4 md:p-6 lg:p-8">
             <Card>
                 <CardHeader>
                     <CardTitle className="font-heading text-2xl">Case Correlation Map</CardTitle>

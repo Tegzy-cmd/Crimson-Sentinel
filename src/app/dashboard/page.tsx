@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useAuth } from '@/hooks/use-auth';
@@ -26,7 +27,7 @@ export default function DashboardPage() {
   const DashboardComponent = role ? dashboardComponents[role] : null;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 p-4 md:p-6 lg:p-8">
       {DashboardComponent ? <DashboardComponent /> : (
         <div className="space-y-6">
           <Skeleton className="h-32" />

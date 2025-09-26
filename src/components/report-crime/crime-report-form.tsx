@@ -38,6 +38,7 @@ import { useState } from 'react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../ui/accordion';
 import { addCrimeReport } from '@/firebase/service';
 import { useRouter } from 'next/navigation';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const formSchema = z.object({
   crimeType: z.string().min(1, 'Crime type is required'),
@@ -58,8 +59,9 @@ type EvidenceFile = {
 export function CrimeReportForm() {
   const { toast } = useToast();
   const router = useRouter();
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionState, setSubmissionState] = useState<'idle' | 'submitting' | 'animating' | 'success'>('idle');
   const [evidenceFiles, setEvidenceFiles] = useState<EvidenceFile[]>([]);
+  const [generatedInfo, setGeneratedInfo] = useState({ caseId: '', transactionHash: '' });
   
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -101,9 +103,11 @@ export function CrimeReportForm() {
 
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    setIsSubmitting(true);
+    setSubmissionState('submitting');
     const caseId = `CR-${new Date().getFullYear()}-${String(Math.floor(Math.random() * 900) + 100).padStart(3, '0')}`;
     const transactionHash = `0x${[...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')}`;
+
+    setGeneratedInfo({ caseId, transactionHash });
 
     const reportData = {
         ...values,
@@ -120,13 +124,20 @@ export function CrimeReportForm() {
 
     try {
         await addCrimeReport(reportData);
-        toast({
-            title: 'Report Submitted',
-            description: `Case ${caseId} has been filed and stored on the blockchain.`,
-        });
-        form.reset();
-        setEvidenceFiles([]);
-        router.push('/dashboard/records');
+        setSubmissionState('animating');
+        
+        // Start animation, then show success, then redirect
+        setTimeout(() => {
+            setSubmissionState('success');
+            toast({
+                title: 'Report Submitted',
+                description: `Case ${caseId} has been filed and stored on the blockchain.`,
+            });
+            setTimeout(() => {
+                router.push('/dashboard/records');
+            }, 3000);
+        }, 3000);
+
     } catch (error) {
         console.error('Failed to submit report:', error);
         toast({
@@ -134,10 +145,72 @@ export function CrimeReportForm() {
             description: 'Could not save the report to the database.',
             variant: 'destructive'
         });
-    } finally {
-        setIsSubmitting(false);
+        setSubmissionState('idle');
     }
   }
+
+  if (submissionState === 'animating' || submissionState === 'success') {
+    return (
+        <Card className="min-h-[600px] flex flex-col items-center justify-center p-8 bg-background font-mono text-primary overflow-hidden">
+            <AnimatePresence mode="wait">
+                {submissionState === 'animating' && (
+                    <motion.div
+                        key="animating"
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -20 }}
+                        className="text-center"
+                    >
+                         <h2 className="text-xl font-bold tracking-widest text-shadow mb-4">COMMITTING RECORD TO LEDGER...</h2>
+                        <div className="flex items-center justify-center space-x-2 my-8">
+                            {[...Array(5)].map((_, i) => (
+                                <motion.div key={i} className="w-10 h-10 border-2 border-primary/50 bg-primary/10" />
+                            ))}
+                            <motion.div 
+                                className="w-10 h-10 border-2 border-primary bg-primary/20 relative"
+                                initial={{ scale: 0.5, opacity: 0 }}
+                                animate={{ scale: 1, opacity: 1 }}
+                                transition={{ delay: 0.5, type: 'spring' }}
+                            >
+                               <Loader2 className="absolute inset-0 m-auto h-6 w-6 animate-spin"/>
+                            </motion.div>
+                        </div>
+                        <p className="text-sm text-primary/70">Record immutably stored on blockchain at {new Date().toISOString()}</p>
+                    </motion.div>
+                )}
+                 {submissionState === 'success' && (
+                    <motion.div
+                        key="success"
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        className="text-center"
+                    >
+                        <CheckCircle className="h-16 w-16 mx-auto text-primary mb-4" />
+                        <h2 className="text-2xl font-bold tracking-widest text-shadow mb-2">CRIME REPORT FILED SUCCESSFULLY</h2>
+                        <p className="text-lg text-primary/80 mb-6">Immutable Record Created</p>
+                        
+                        <div className="space-y-4 text-left p-4 rounded-lg border border-primary/20 bg-primary/5 max-w-lg mx-auto">
+                            <div>
+                                <p className="text-xs font-semibold text-primary/70">CASE ID</p>
+                                <p className="text-base break-all">{generatedInfo.caseId}</p>
+                            </div>
+                             <div>
+                                <p className="text-xs font-semibold text-primary/70">BLOCKCHAIN TRANSACTION HASH</p>
+                                <p className="text-sm break-all text-primary/80">{generatedInfo.transactionHash}</p>
+                            </div>
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+            <style jsx>{`
+                .text-shadow {
+                    text-shadow: 0 0 5px hsl(var(--primary) / 0.5);
+                }
+            `}</style>
+        </Card>
+    );
+  }
+
 
   return (
     <Card>
@@ -150,7 +223,7 @@ export function CrimeReportForm() {
       <CardContent>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-            <Accordion type="multiple" defaultValue={['item-1', 'item-2', 'item-3']} className="w-full">
+            <Accordion type="multiple" defaultValue={['item-1']} className="w-full">
               
               <AccordionItem value="item-1">
                 <AccordionTrigger className="font-heading text-lg">Incident Details</AccordionTrigger>
@@ -345,8 +418,8 @@ export function CrimeReportForm() {
             </Accordion>
             
             <div className="flex justify-end pt-4">
-              <Button type="submit" size="lg" className="bg-primary hover:bg-primary/90" disabled={isSubmitting}>
-                {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              <Button type="submit" size="lg" className="bg-primary hover:bg-primary/90" disabled={submissionState !== 'idle'}>
+                {submissionState === 'submitting' && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Submit Report
               </Button>
             </div>

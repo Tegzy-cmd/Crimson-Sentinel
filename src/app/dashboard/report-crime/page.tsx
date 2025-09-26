@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { CrimeReportForm } from "@/components/report-crime/crime-report-form";
@@ -29,7 +30,7 @@ export default function ReportCrimePage() {
     }
 
     return (
-        <div className="py-12">
+        <div className="p-4 md:p-6 lg:p-8">
             <CrimeReportForm />
         </div>
     )

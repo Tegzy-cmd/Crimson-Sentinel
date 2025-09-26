@@ -67,7 +67,7 @@ export default function DashboardLayout({
         </Sidebar>
         <SidebarInset className="flex flex-col">
           <DashboardHeader />
-          <main className="flex-1 p-4 md:p-6 lg:p-8">
+          <main className="flex-1">
             {children}
           </main>
         </SidebarInset>
