@@ -1,4 +1,5 @@
 import type { SVGProps } from "react";
+import { Cpu, Server } from "lucide-react";
 
 export const Icons = {
   logo: (props: SVGProps<SVGSVGElement>) => (
@@ -18,4 +19,6 @@ export const Icons = {
       <path d="M12 12a6 6 0 0 1-6 6" />
     </svg>
   ),
+  cpu: Cpu,
+  server: Server,
 };
