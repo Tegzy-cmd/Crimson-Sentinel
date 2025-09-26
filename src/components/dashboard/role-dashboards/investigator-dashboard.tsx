@@ -1,18 +1,34 @@
 
+'use client';
+
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { PenSquare, Share2, KanbanSquare, BrainCircuit } from "lucide-react";
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 
-const DashboardWidget = ({ icon: Icon, title, description }: { icon: React.ElementType, title: string, description: string }) => (
-    <Card>
-        <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">{title}</CardTitle>
-            <Icon className="h-5 w-5 text-muted-foreground" />
-        </CardHeader>
-        <CardContent>
-            <p className="text-xs text-muted-foreground">{description}</p>
-        </CardContent>
-    </Card>
-);
+const DashboardWidget = ({ icon: Icon, title, description, href }: { icon: React.ElementType, title: string, description: string, href?: string }) => {
+    
+    const content = (
+        <Card className="h-full flex flex-col">
+            <CardHeader className="flex flex-row items-center justify-between pb-2">
+                <CardTitle className="text-sm font-medium">{title}</CardTitle>
+                <Icon className="h-5 w-5 text-muted-foreground" />
+            </CardHeader>
+            <CardContent className="flex-1 flex flex-col justify-between">
+                <p className="text-xs text-muted-foreground">{description}</p>
+                 {href && (
+                    <div className="mt-4">
+                        <Button asChild variant="secondary" size="sm">
+                            <Link href={href}>Go to Section</Link>
+                        </Button>
+                    </div>
+                )}
+            </CardContent>
+        </Card>
+    );
+    
+    return content;
+};
 
 export function InvestigatorDashboard() {
     return (
@@ -23,11 +39,12 @@ export function InvestigatorDashboard() {
                     <CardDescription>Frontline crime reporting and intelligence analysis.</CardDescription>
                 </CardHeader>
             </Card>
-             <div className="grid gap-6 mt-6 md:grid-cols-2 lg:grid-cols-3">
+             <div className="grid gap-6 mt-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 <DashboardWidget
                     icon={PenSquare}
                     title="Quick Report Creation"
                     description="File new crime reports and upload initial evidence."
+                    href="/dashboard/report-crime"
                 />
                 <DashboardWidget
                     icon={Share2}
@@ -43,6 +60,7 @@ export function InvestigatorDashboard() {
                     icon={BrainCircuit}
                     title="AI Insights Panel"
                     description="Get AI-suggested links, suspect profiles, and behavioral analysis."
+                    href="/dashboard/ai-analysis"
                 />
             </div>
         </div>
