@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle, Fingerprint, Shield, Users, MapPin, Calendar, GitNetwork, Loader2 } from 'lucide-react';
+import { CheckCircle, Fingerprint, Shield, Users, MapPin, Calendar, Network, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Badge } from '../ui/badge';
 import { Card } from '../ui/card';
@@ -122,7 +122,7 @@ export function AiSimulationClient() {
                                     initial={{ opacity: 0, scale: 0.8 }} 
                                     animate={{ opacity: 1, scale: 1, transition: { delay: 0.4 } }}
                                 >
-                                    <GitNetwork className="h-16 w-16 text-primary/30" />
+                                    <Network className="h-16 w-16 text-primary/30" />
                                     {[...Array(3)].map((_, i) => (
                                         <motion.div
                                             key={i}

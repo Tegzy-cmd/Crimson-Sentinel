@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { analyzeCrimeProfiles } from '@/ai/flows/analyze-crime-profiles-with-ai';
@@ -17,6 +17,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { Input } from '../ui/input';
 import { Separator } from '../ui/separator';
 import { Badge } from '../ui/badge';
+import { AiAnalysisSimulation } from './ai-analysis-simulation';
 
 export function AiAnalysisClient() {
   const [allCrimeReports, setAllCrimeReports] = useState<CrimeReport[]>([]);
@@ -104,10 +105,13 @@ export function AiAnalysisClient() {
         description: 'An error occurred while analyzing the data. Please try again.',
         variant: 'destructive',
       });
-    } finally {
-      setIsLoading(false);
     }
+    // Simulation will handle setting isLoading to false via the onComplete callback
   };
+
+  const onSimulationComplete = useCallback(() => {
+      setIsLoading(false);
+  }, []);
 
   const handleGenerateReport = async () => {
     if (!result) return;
@@ -175,6 +179,16 @@ export function AiAnalysisClient() {
             <Loader2 className="h-8 w-8 animate-spin text-primary" />
             <p className="ml-2 text-muted-foreground">Loading initial data from database...</p>
         </div>
+    );
+  }
+
+  if (isLoading) {
+    return (
+        <AiAnalysisSimulation
+            onComplete={onSimulationComplete}
+            crimeReportsCount={selectedCrimeReportIds.length}
+            citizenProfilesCount={selectedCitizenIds.length}
+        />
     );
   }
 
@@ -273,13 +287,6 @@ export function AiAnalysisClient() {
           Analyze with AI
         </Button>
       </div>
-
-      {isLoading && (
-        <div className="text-center p-8">
-            <Loader2 className="mx-auto h-8 w-8 animate-spin text-primary" />
-            <p className="mt-2 text-muted-foreground">AI is analyzing connections...</p>
-        </div>
-      )}
 
       {result && (
         <div className="space-y-6">
