@@ -17,7 +17,8 @@ import {
   PenSquare,
   BookCopy,
   BrainCircuit,
-  Users
+  Users,
+  UploadCloud,
 } from 'lucide-react';
 import { Icons } from '@/components/icons';
 import { useAuth } from '@/hooks/use-auth';
@@ -48,6 +49,12 @@ export function DashboardSidebar() {
         items: [
             { href: '/dashboard/ai-analysis', label: 'AI Analysis', icon: BrainCircuit, roles: ['Administrator', 'Investigator', 'Command'] },
         ]
+    },
+    {
+        group: 'Admin',
+        items: [
+             { href: '/upload-data', label: 'Upload Data', icon: UploadCloud, roles: ['Administrator'] },
+        ]
     }
 ];
 
@@ -63,28 +70,33 @@ export function DashboardSidebar() {
       </SidebarHeader>
       <SidebarContent>
         <SidebarMenu>
-            {menuItems.map((group) => (
-                <SidebarGroup key={group.group}>
-                    <SidebarGroupLabel>{group.group}</SidebarGroupLabel>
-                    {group.items.filter(item => checkRole(role, item.roles)).map((item) => (
-                        <SidebarMenuItem key={item.href}>
-                        <Link href={item.href} passHref>
-                            <SidebarMenuButton
-                            asChild
-                            isActive={pathname.startsWith(item.href) && (item.href !== '/dashboard' || pathname === '/dashboard')}
-                            tooltip={item.label}
-                            className="data-[active=true]:border-l-2 data-[active=true]:border-sidebar-primary data-[active=true]:pl-[calc(0.5rem-2px)]"
-                            >
-                            <div>
-                                <item.icon />
-                                <span>{item.label}</span>
-                            </div>
-                            </SidebarMenuButton>
-                        </Link>
-                        </SidebarMenuItem>
-                    ))}
-                </SidebarGroup>
-            ))}
+            {menuItems.map((group) => {
+                const filteredItems = group.items.filter(item => checkRole(role, item.roles));
+                if (filteredItems.length === 0) return null;
+
+                return (
+                    <SidebarGroup key={group.group}>
+                        <SidebarGroupLabel>{group.group}</SidebarGroupLabel>
+                        {filteredItems.map((item) => (
+                            <SidebarMenuItem key={item.href}>
+                            <Link href={item.href} passHref>
+                                <SidebarMenuButton
+                                asChild
+                                isActive={pathname.startsWith(item.href) && (item.href !== '/dashboard' || pathname === '/dashboard')}
+                                tooltip={item.label}
+                                className="data-[active=true]:border-l-2 data-[active=true]:border-sidebar-primary data-[active=true]:pl-[calc(0.5rem-2px)]"
+                                >
+                                <div>
+                                    <item.icon />
+                                    <span>{item.label}</span>
+                                </div>
+                                </SidebarMenuButton>
+                            </Link>
+                            </SidebarMenuItem>
+                        ))}
+                    </SidebarGroup>
+                )
+            })}
         </SidebarMenu>
       </SidebarContent>
     </>

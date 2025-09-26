@@ -1,3 +1,4 @@
+
 import { collection, getDocs, doc, setDoc, updateDoc } from 'firebase/firestore';
 import { firestore } from './config';
 import type { CrimeReport, CitizenProfile } from '@/lib/types';
@@ -22,6 +23,14 @@ export async function addCrimeReport(report: Omit<CrimeReport, 'crimeType'> & { 
     const reportRef = doc(reportCollection, report.caseId);
     await setDoc(reportRef, report);
 }
+
+// Add a new citizen profile
+export async function addCitizenProfile(profile: CitizenProfile) {
+    const profileCollection = collection(firestore, 'citizen-profiles');
+    const profileRef = doc(profileCollection, profile.profileId);
+    await setDoc(profileRef, profile);
+}
+
 
 // Update the status of a crime report
 export async function updateCrimeReportStatus(caseId: string, status: CrimeReport['status']) {
