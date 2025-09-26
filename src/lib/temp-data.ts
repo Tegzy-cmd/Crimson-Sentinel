@@ -45,7 +45,7 @@ export const citizenProfiles: CitizenProfile[] = Array.from({ length: 100 }, (_,
         biometrics: Math.random() > 0.5 ? {
             fingerprintHash: `fprint-${Buffer.from(profileId).toString('hex')}`,
             dnaSignature: `dna-sig-${Buffer.from(profileId).toString('hex')}`,
-        } : undefined,
+        } : null,
         previousOffenses: hasOffense ? [{
             offense: getRandom(crimeTypes),
             date: new Date(getRandomInt(2018, 2023), getRandomInt(0, 11), getRandomInt(1, 28)).toISOString(),

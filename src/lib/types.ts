@@ -31,7 +31,7 @@ export const CitizenProfileSchema = z.object({
     fingerprintHash: z.string().optional(),
     retinalScanHash: z.string().optional(),
     dnaSignature: z.string().optional()
-  }).optional(),
+  }).nullable().optional(),
   previousOffenses: z.array(z.object({
     offense: z.string(),
     date: z.string(),
