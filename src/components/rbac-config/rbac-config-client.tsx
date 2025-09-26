@@ -11,6 +11,7 @@ import type { UserRole } from '@/lib/types';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '../ui/alert-dialog';
 import { ScrollArea } from '../ui/scroll-area';
 import { BookCopy, BrainCircuit, FileClock, PenSquare, Server, SlidersHorizontal, UserCog, UserPlus } from 'lucide-react';
+import { CommittingPolicyAnimation } from './committing-policy-animation';
 
 type Permission = 'viewReports' | 'fileReports' | 'editReports' | 'manageEvidence' | 'viewProfiles' | 'editProfiles' | 'runAiAnalysis' | 'viewAuditLogs' | 'manageUsers' | 'viewSystemHealth' | 'configureRbac';
 
@@ -41,6 +42,7 @@ const initialPermissions: PermissionsConfig = {
 
 export function RbacConfigClient() {
     const [permissions, setPermissions] = useState<PermissionsConfig>(initialPermissions);
+    const [isCommitting, setIsCommitting] = useState(false);
     const { toast } = useToast();
 
     const handlePermissionChange = (role: UserRole, permission: Permission, checked: boolean) => {
@@ -54,17 +56,24 @@ export function RbacConfigClient() {
     };
 
     const handleSaveChanges = () => {
-        // In a real app, this would send the new permissions object to a secure backend endpoint.
-        // The endpoint would validate, save, and commit a hash of the new config to the blockchain.
-        console.log("Saving new RBAC policy and pushing hash to blockchain:", permissions);
-        toast({
-            title: 'Policy Saved and Committed',
-            description: 'New RBAC configuration has been saved and a record has been committed to the blockchain audit log.',
-        });
+        setIsCommitting(true);
+        // Simulate a delay for animation
+        setTimeout(() => {
+            console.log("Saving new RBAC policy and pushing hash to blockchain:", permissions);
+            toast({
+                title: 'Policy Saved and Committed',
+                description: 'New RBAC configuration has been saved and a record has been committed to the blockchain audit log.',
+            });
+            setIsCommitting(false);
+        }, 10000);
     };
 
     const roles: UserRole[] = Object.keys(permissions) as UserRole[];
     const jsonPreview = JSON.stringify(permissions, null, 2);
+
+    if (isCommitting) {
+        return <CommittingPolicyAnimation />;
+    }
 
     return (
         <div className="grid lg:grid-cols-3 gap-6">
