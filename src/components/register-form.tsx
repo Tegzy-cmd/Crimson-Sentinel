@@ -13,7 +13,7 @@ import { Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import type { UserRole } from '@/lib/types';
-import { addUserRole } from '@/firebase/users';
+import { onNewUserCreate } from '@/firebase/users';
 
 const roles: UserRole[] = ["Administrator", "Investigator", "Forensics Officer", "Command", "Clerk", "Auditor"];
 
@@ -48,8 +48,8 @@ export function RegisterForm() {
         await updateProfile(userCredential.user, {
           displayName: displayName,
         });
-        // Save the user's role to Firestore
-        await addUserRole(userCredential.user.uid, role);
+        // Save the user's role and other info to Firestore
+        await onNewUserCreate(userCredential.user.uid, email, displayName, role);
       }
 
       toast({

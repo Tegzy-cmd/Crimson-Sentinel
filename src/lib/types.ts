@@ -139,3 +139,11 @@ export type InvestigativeReport = z.infer<typeof InvestigativeReportSchema>;
 
 
 export type UserRole = 'Administrator' | 'Investigator' | 'Forensics Officer' | 'Command' | 'Clerk' | 'Auditor';
+
+export type AppUser = {
+  uid: string;
+  email: string | null;
+  displayName: string | null;
+  role: UserRole;
+  disabled: boolean;
+};

@@ -1,6 +1,6 @@
 
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { ShieldCheck, Users, SlidersHorizontal, FileClock, Share2, KanbanSquare } from "lucide-react";
+import { ShieldCheck, UserCog, SlidersHorizontal, FileClock, Share2, KanbanSquare } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
@@ -41,9 +41,10 @@ export function AdminDashboard() {
                     href="/dashboard/system-health"
                 />
                 <DashboardWidget
-                    icon={Users}
+                    icon={UserCog}
                     title="User Management Panel"
                     description="Create/disable accounts and assign user roles."
+                    href="/dashboard/user-management"
                 />
                 <DashboardWidget
                     icon={SlidersHorizontal}

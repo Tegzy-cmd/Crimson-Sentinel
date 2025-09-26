@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { DashboardSidebar } from "@/components/dashboard-sidebar";
@@ -20,27 +19,31 @@ export default function DashboardLayout({
 }) {
   const { auth: firebaseAuth } = useFirebase();
   const [authUser, loading, error] = useAuthState(firebaseAuth);
-  const { setUser, setRole } = useAuth();
+  const { user, setUser, setRole } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
     if (!loading && !authUser) {
       router.push('/');
     }
-    if (authUser) {
+    if (authUser && authUser.uid !== user?.uid) {
       setUser(authUser);
       // Fetch user role from Firestore
       const fetchRole = async () => {
         const role = await getUserRole(authUser.uid);
         if (role) {
           setRole(role);
+        } else {
+          // Handle case where user is disabled or has no role
+          firebaseAuth.signOut(); // Sign out the user
+          router.push('/');
         }
       };
       fetchRole();
     }
-  }, [authUser, loading, router, setUser, setRole]);
+  }, [authUser, loading, router, setUser, setRole, user, firebaseAuth]);
 
-  if (loading) {
+  if (loading || !user) {
     return (
       <div className="flex h-screen items-center justify-center">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />

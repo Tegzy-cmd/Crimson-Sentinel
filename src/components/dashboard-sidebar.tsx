@@ -22,6 +22,7 @@ import {
   Share2,
   KanbanSquare,
   Server,
+  UserCog,
 } from 'lucide-react';
 import { Icons } from '@/components/icons';
 import { useAuth } from '@/hooks/use-auth';
@@ -59,6 +60,7 @@ export function DashboardSidebar() {
         group: 'Admin',
         items: [
              { href: '/dashboard/system-health', label: 'System Health', icon: Server, roles: ['Administrator', 'Command'] },
+             { href: '/dashboard/user-management', label: 'User Management', icon: UserCog, roles: ['Administrator'] },
              { href: '/upload-data', label: 'Upload Data', icon: UploadCloud, roles: ['Administrator'] },
         ]
     }
