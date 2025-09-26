@@ -33,8 +33,12 @@ export default function CorrelationMapPage() {
                 setLoading(false);
             }
         }
-        fetchData();
-    }, []);
+        if (hasAccess) {
+            fetchData();
+        } else {
+            setLoading(false);
+        }
+    }, [hasAccess]);
 
     if (!hasAccess) {
         return (
