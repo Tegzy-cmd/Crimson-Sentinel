@@ -1,34 +1,15 @@
+
 'use server';
 /**
  * @fileOverview An AI agent to analyze crime reports and suspect profiles to identify connections and update profiles.
  *
  * - analyzeCrimeProfiles - A function that triggers the crime profile analysis flow.
- * - AnalyzeCrimeProfilesInput - The input type for the analyzeCrimeProfiles function.
- * - AnalyzeCrimeProfilesOutput - The return type for the analyzeCrimeProfiles function.
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import { AnalyzeCrimeProfilesInputSchema, AnalyzeCrimeProfilesOutputSchema } from '@/lib/types';
+import type { AnalyzeCrimeProfilesInput, AnalyzeCrimeProfilesOutput } from '@/lib/types';
 
-const AnalyzeCrimeProfilesInputSchema = z.object({
-  crimeReports: z
-    .string()
-    .describe('A collection of crime reports in JSON format.'),
-  suspectProfiles: z
-    .string()
-    .describe('A collection of suspect profiles in JSON format.'),
-});
-export type AnalyzeCrimeProfilesInput = z.infer<typeof AnalyzeCrimeProfilesInputSchema>;
-
-const AnalyzeCrimeProfilesOutputSchema = z.object({
-  updatedSuspectProfiles: z
-    .string()
-    .describe('Updated suspect profiles in JSON format with new connections and information.'),
-  potentialConnections: z
-    .string()
-    .describe('A summary of potential connections identified between crime reports and suspect profiles.'),
-});
-export type AnalyzeCrimeProfilesOutput = z.infer<typeof AnalyzeCrimeProfilesOutputSchema>;
 
 export async function analyzeCrimeProfiles(input: AnalyzeCrimeProfilesInput): Promise<AnalyzeCrimeProfilesOutput> {
   return analyzeCrimeProfilesFlow(input);

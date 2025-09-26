@@ -1,30 +1,15 @@
+
 'use server';
 /**
  * @fileOverview An AI agent to generate a detailed investigative report from crime analysis results.
  *
  * - generateAiAnalysisReport - A function that triggers the report generation flow.
- * - GenerateAiAnalysisReportInput - The input type for the generateAiAnalysisReport function.
- * - GenerateAiAnalysisReportOutput - The return type for the generateAiAnalysisReport function.
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import { GenerateAiAnalysisReportInputSchema, GenerateAiAnalysisReportOutputSchema } from '@/lib/types';
+import type { GenerateAiAnalysisReportInput, GenerateAiAnalysisReportOutput } from '@/lib/types';
 
-export const GenerateAiAnalysisReportInputSchema = z.object({
-    potentialConnections: z.string().describe('The summary of potential connections identified by a previous analysis.'),
-    updatedSuspectProfiles: z.string().describe('The JSON string of suspect profiles updated by a previous analysis.'),
-});
-export type GenerateAiAnalysisReportInput = z.infer<typeof GenerateAiAnalysisReportInputSchema>;
-
-export const GenerateAiAnalysisReportOutputSchema = z.object({
-  report: z.object({
-    title: z.string().describe('The title of the report.'),
-    summary: z.string().describe('A high-level summary of the findings.'),
-    keyFindings: z.array(z.string()).describe('A list of key findings and important connections.'),
-    recommendations: z.array(z.string()).describe('A list of recommended next steps for the investigation.'),
-  })
-});
-export type GenerateAiAnalysisReportOutput = z.infer<typeof GenerateAiAnalysisReportOutputSchema>;
 
 export async function generateAiAnalysisReport(input: GenerateAiAnalysisReportInput): Promise<GenerateAiAnalysisReportOutput> {
   return generateAiAnalysisReportFlow(input);

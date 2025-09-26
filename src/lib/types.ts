@@ -88,5 +88,42 @@ export type MatchingCitizensOutput = z.infer<
   typeof MatchingCitizensOutputSchema
 >;
 
+export const AnalyzeCrimeProfilesInputSchema = z.object({
+  crimeReports: z
+    .string()
+    .describe('A collection of crime reports in JSON format.'),
+  suspectProfiles: z
+    .string()
+    .describe('A collection of suspect profiles in JSON format.'),
+});
+export type AnalyzeCrimeProfilesInput = z.infer<typeof AnalyzeCrimeProfilesInputSchema>;
+
+export const AnalyzeCrimeProfilesOutputSchema = z.object({
+  updatedSuspectProfiles: z
+    .string()
+    .describe('Updated suspect profiles in JSON format with new connections and information.'),
+  potentialConnections: z
+    .string()
+    .describe('A summary of potential connections identified between crime reports and suspect profiles.'),
+});
+export type AnalyzeCrimeProfilesOutput = z.infer<typeof AnalyzeCrimeProfilesOutputSchema>;
+
+
+export const GenerateAiAnalysisReportInputSchema = z.object({
+    potentialConnections: z.string().describe('The summary of potential connections identified by a previous analysis.'),
+    updatedSuspectProfiles: z.string().describe('The JSON string of suspect profiles updated by a previous analysis.'),
+});
+export type GenerateAiAnalysisReportInput = z.infer<typeof GenerateAiAnalysisReportInputSchema>;
+
+export const GenerateAiAnalysisReportOutputSchema = z.object({
+  report: z.object({
+    title: z.string().describe('The title of the report.'),
+    summary: z.string().describe('A high-level summary of the findings.'),
+    keyFindings: z.array(z.string()).describe('A list of key findings and important connections.'),
+    recommendations: z.array(z.string()).describe('A list of recommended next steps for the investigation.'),
+  })
+});
+export type GenerateAiAnalysisReportOutput = z.infer<typeof GenerateAiAnalysisReportOutputSchema>;
+
 
 export type UserRole = 'Administrator' | 'Investigator' | 'Forensics Officer' | 'Command' | 'Clerk' | 'Auditor';
