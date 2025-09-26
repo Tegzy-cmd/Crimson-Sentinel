@@ -183,7 +183,10 @@ export function CitizenCard({ profile }: CitizenCardProps) {
             <DialogContent className={cn("sm:max-w-lg min-h-[400px] flex flex-col", isLoadingAnalysis && "bg-cyber-dark p-0 border-0")}>
                  <AnimatePresence>
                     {isLoadingAnalysis ? (
-                        <GeneratingAnalysisAnimation />
+                        <>
+                            <DialogTitle className="sr-only">Generating Analysis</DialogTitle>
+                            <GeneratingAnalysisAnimation />
+                        </>
                     ) : analysisResult ? (
                         <motion.div
                             initial={{ opacity: 0 }}
@@ -215,8 +218,11 @@ export function CitizenCard({ profile }: CitizenCardProps) {
                             </div>
                         </motion.div>
                     ) : (
-                         <div className="flex items-center justify-center h-full text-center text-muted-foreground">
-                            <p>No analysis available. Please try again.</p>
+                         <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground">
+                            <DialogHeader>
+                                <DialogTitle>Analysis Not Available</DialogTitle>
+                            </DialogHeader>
+                            <p className="mt-4">No analysis available. Please try again.</p>
                          </div>
                     )}
                  </AnimatePresence>
