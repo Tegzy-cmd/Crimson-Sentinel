@@ -84,7 +84,7 @@ function CrimeRecordsTableInternal() {
     setSelectedReport(report);
     setDialogLoading(true);
     // simulate data fetch delay
-    setTimeout(() => setDialogLoading(false), 3500);
+    setTimeout(() => setDialogLoading(false), 10000);
   }, []);
 
   React.useEffect(() => {

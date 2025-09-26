@@ -31,7 +31,7 @@ const generateAiAnalysisReportFlow = ai.defineFlow(
     const caseId = connections.match(/case (\S+)/)?.[1] || 'Multiple Cases';
     
     // Simulate network delay
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    await new Promise(resolve => setTimeout(resolve, 10000));
 
     return {
       report: {

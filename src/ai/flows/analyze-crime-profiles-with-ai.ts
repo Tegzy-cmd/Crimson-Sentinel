@@ -94,7 +94,7 @@ const analyzeCrimeProfilesFlow = ai.defineFlow(
 
 
     // Simulate network delay
-    await new Promise(resolve => setTimeout(resolve, 2500));
+    await new Promise(resolve => setTimeout(resolve, 10000));
 
     return {
       updatedSuspectProfiles: JSON.stringify(updatedProfiles, null, 2),

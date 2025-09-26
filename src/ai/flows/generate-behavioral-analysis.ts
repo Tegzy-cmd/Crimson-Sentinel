@@ -60,7 +60,7 @@ const generateBehavioralAnalysisFlow = ai.defineFlow(
     ];
     
     // Simulate network delay
-    await new Promise(resolve => setTimeout(resolve, 3000));
+    await new Promise(resolve => setTimeout(resolve, 10000));
     
     return {
       personalityTraits: personalityTraits[Math.floor(Math.random() * personalityTraits.length)],

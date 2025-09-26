@@ -24,11 +24,11 @@ export function GeneratingAnalysisAnimation() {
         }
         return prev + 1;
       });
-    }, 28); // Adjusted for a ~3s total duration
+    }, 95); // Adjusted for a ~10s total duration
 
     const messageInterval = setInterval(() => {
         setCurrentMessageIndex(prev => (prev + 1) % messages.length);
-    }, 600);
+    }, 2000);
 
 
     return () => {

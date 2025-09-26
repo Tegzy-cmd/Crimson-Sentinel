@@ -28,7 +28,7 @@ export function DecryptingAnimation() {
         }
         return prev + 1;
       });
-    }, 30);
+    }, 95);
 
     const textInterval = setInterval(() => {
         const targetText = 'DECRYPTING BLOCKCHAIN RECORD...';

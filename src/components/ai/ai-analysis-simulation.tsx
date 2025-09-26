@@ -56,8 +56,8 @@ export function AiAnalysisSimulation({ onComplete, crimeReportsCount, citizenPro
         }
 
         const progressInterval = setInterval(() => {
-            setProgress(prev => Math.min(prev + 0.8, 100));
-        }, 40); // Total duration ~5s
+            setProgress(prev => Math.min(prev + 0.5, 100));
+        }, 50); // Total duration ~10s
 
         return () => clearInterval(progressInterval);
     }, [progress, onComplete]);
@@ -65,7 +65,7 @@ export function AiAnalysisSimulation({ onComplete, crimeReportsCount, citizenPro
     useEffect(() => {
         const stageInterval = setInterval(() => {
             setStageIndex(prev => (prev + 1) % analysisStages.length);
-        }, 1200);
+        }, 1800);
         return () => clearInterval(stageInterval);
     }, []);
 

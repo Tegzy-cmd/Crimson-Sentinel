@@ -95,7 +95,7 @@ export function CorrelationMap({ reports, profiles }: CorrelationMapProps) {
                 setShowLabels(true);
                 fgRef.current?.zoomToFit(400, 100);
             }, 500);
-        }, 3500);
+        }, 10000);
 
         return () => clearTimeout(timer);
     }, [reports, profiles]);
