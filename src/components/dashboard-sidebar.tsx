@@ -20,6 +20,7 @@ import {
   Users,
   UploadCloud,
   Share2,
+  KanbanSquare,
 } from 'lucide-react';
 import { Icons } from '@/components/icons';
 import { useAuth } from '@/hooks/use-auth';
@@ -43,6 +44,7 @@ export function DashboardSidebar() {
             { href: '/dashboard/records', label: 'Crime Records', icon: BookCopy, roles: ['Administrator', 'Investigator', 'Forensics Officer', 'Command', 'Clerk', 'Auditor'] },
             { href: '/dashboard/citizens', label: 'Citizens', icon: Users, roles: ['Administrator', 'Investigator', 'Forensics Officer', 'Command', 'Clerk', 'Auditor'] },
             { href: '/dashboard/report-crime', label: 'File Report', icon: PenSquare, roles: ['Administrator', 'Investigator', 'Forensics Officer'] },
+            { href: '/dashboard/investigations', label: 'Investigations', icon: KanbanSquare, roles: ['Administrator', 'Investigator', 'Command'] },
         ]
     },
     {

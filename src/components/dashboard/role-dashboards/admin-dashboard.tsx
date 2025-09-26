@@ -1,15 +1,24 @@
 
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { ShieldCheck, Users, SlidersHorizontal, FileClock, Share2, KanbanSquare } from "lucide-react";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
-const DashboardWidget = ({ icon: Icon, title, description }: { icon: React.ElementType, title: string, description: string }) => (
-    <Card>
+const DashboardWidget = ({ icon: Icon, title, description, href }: { icon: React.ElementType, title: string, description: string, href?: string }) => (
+    <Card className="h-full flex flex-col">
         <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium">{title}</CardTitle>
             <Icon className="h-5 w-5 text-muted-foreground" />
         </CardHeader>
-        <CardContent>
+        <CardContent className="flex-1 flex flex-col justify-between">
             <p className="text-xs text-muted-foreground">{description}</p>
+            {href && (
+                <div className="mt-4">
+                    <Button asChild variant="secondary" size="sm">
+                        <Link href={href}>Go to Section</Link>
+                    </Button>
+                </div>
+            )}
         </CardContent>
     </Card>
 );
@@ -49,11 +58,13 @@ export function AdminDashboard() {
                     icon={Share2}
                     title="Case Correlation Map"
                     description="View network graphs linking related crimes, suspects, and locations."
+                    href="/dashboard/correlation-map"
                 />
                 <DashboardWidget
                     icon={KanbanSquare}
                     title="Active Investigations"
                     description="Track all cases on a Kanban-style board (Pending, Active, Solved)."
+                    href="/dashboard/investigations"
                 />
             </div>
         </div>

@@ -56,6 +56,7 @@ export function InvestigatorDashboard() {
                     icon={KanbanSquare}
                     title="Active Investigations"
                     description="Track your cases on a Kanban-style board (Pending, Active, Solved)."
+                    href="/dashboard/investigations"
                 />
                 <DashboardWidget
                     icon={BrainCircuit}
