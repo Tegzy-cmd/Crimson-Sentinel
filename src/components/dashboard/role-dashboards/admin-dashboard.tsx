@@ -1,6 +1,6 @@
 
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { ShieldCheck, Users, SlidersHorizontal, FileClock } from "lucide-react";
+import { ShieldCheck, Users, SlidersHorizontal, FileClock, Share2, KanbanSquare } from "lucide-react";
 
 const DashboardWidget = ({ icon: Icon, title, description }: { icon: React.ElementType, title: string, description: string }) => (
     <Card>
@@ -21,7 +21,7 @@ export function AdminDashboard() {
             <Card>
                 <CardHeader>
                     <CardTitle className="font-heading text-2xl">Administrator Control Panel</CardTitle>
-                    <CardDescription>System governance and configuration.</CardDescription>
+                    <CardDescription>System governance and high-level investigative oversight.</CardDescription>
                 </CardHeader>
             </Card>
             <div className="grid gap-6 mt-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -44,6 +44,16 @@ export function AdminDashboard() {
                     icon={FileClock}
                     title="Audit Trail Viewer"
                     description="Real-time log of every action taken within the system."
+                />
+                 <DashboardWidget
+                    icon={Share2}
+                    title="Case Correlation Map"
+                    description="View network graphs linking related crimes, suspects, and locations."
+                />
+                <DashboardWidget
+                    icon={KanbanSquare}
+                    title="Active Investigations"
+                    description="Track all cases on a Kanban-style board (Pending, Active, Solved)."
                 />
             </div>
         </div>
