@@ -11,6 +11,7 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { Loader2 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
+import { getUserRole } from "@/firebase/users";
 
 export default function DashboardLayout({
   children,
@@ -19,17 +20,25 @@ export default function DashboardLayout({
 }) {
   const { auth: firebaseAuth } = useFirebase();
   const [authUser, loading, error] = useAuthState(firebaseAuth);
-  const { setUser } = useAuth();
+  const { setUser, setRole } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
     if (!loading && !authUser) {
       router.push('/');
     }
-    if(authUser) {
+    if (authUser) {
       setUser(authUser);
+      // Fetch user role from Firestore
+      const fetchRole = async () => {
+        const role = await getUserRole(authUser.uid);
+        if (role) {
+          setRole(role);
+        }
+      };
+      fetchRole();
     }
-  }, [authUser, loading, router, setUser]);
+  }, [authUser, loading, router, setUser, setRole]);
 
   if (loading) {
     return (

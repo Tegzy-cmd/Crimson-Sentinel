@@ -11,6 +11,11 @@ import { useToast } from '@/hooks/use-toast';
 import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import Link from 'next/link';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
+import type { UserRole } from '@/lib/types';
+import { addUserRole } from '@/firebase/users';
+
+const roles: UserRole[] = ["Administrator", "Investigator", "Forensics Officer", "Command", "Clerk", "Auditor"];
 
 export function RegisterForm() {
   const router = useRouter();
@@ -20,6 +25,7 @@ export function RegisterForm() {
   const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [role, setRole] = useState<UserRole>('Investigator');
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -42,6 +48,8 @@ export function RegisterForm() {
         await updateProfile(userCredential.user, {
           displayName: displayName,
         });
+        // Save the user's role to Firestore
+        await addUserRole(userCredential.user.uid, role);
       }
 
       toast({
@@ -104,6 +112,21 @@ export function RegisterForm() {
           onChange={(e) => setPassword(e.target.value)}
           required 
         />
+      </div>
+       <div className="grid gap-2">
+        <Label htmlFor="role">Assign Role</Label>
+        <Select value={role} onValueChange={(value) => setRole(value as UserRole)}>
+            <SelectTrigger id="role">
+                <SelectValue placeholder="Select a role" />
+            </SelectTrigger>
+            <SelectContent>
+                {roles.map((r) => (
+                    <SelectItem key={r} value={r}>
+                        {r}
+                    </SelectItem>
+                ))}
+            </SelectContent>
+        </Select>
       </div>
       <Button type="submit" className="w-full bg-primary hover:bg-primary/90 mt-2" disabled={loading}>
         {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
