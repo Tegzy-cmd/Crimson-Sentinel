@@ -3,7 +3,7 @@
     {
       "id": "login-bg",
       "description": "Abstract background for login screen",
-      "imageUrl": "https://images.unsplash.com/photo-1544256718-3b62ff54b92c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxOZXR3b3JrJTIwRGFyaytCbHVlfGVufDB8fHx8MTc1ODY4NjQwOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1537287225810-c0a464c3be53?q=80&w=1335&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "dark network"
     }
   ]
