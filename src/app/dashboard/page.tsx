@@ -10,6 +10,7 @@ import { ForensicsDashboard } from '@/components/dashboard/role-dashboards/foren
 import { CommandDashboard } from '@/components/dashboard/role-dashboards/command-dashboard';
 import { ClerkDashboard } from '@/components/dashboard/role-dashboards/clerk-dashboard';
 import { AuditorDashboard } from '@/components/dashboard/role-dashboards/auditor-dashboard';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const dashboardComponents: Record<UserRole, React.ComponentType> = {
     'Administrator': AdminDashboard,
@@ -22,11 +23,20 @@ const dashboardComponents: Record<UserRole, React.ComponentType> = {
 
 export default function DashboardPage() {
   const { role } = useAuth();
-  const DashboardComponent = dashboardComponents[role] || InvestigatorDashboard; // Default to Investigator
+  const DashboardComponent = role ? dashboardComponents[role] : null;
 
   return (
     <div className="space-y-6">
-      <DashboardComponent />
+      {DashboardComponent ? <DashboardComponent /> : (
+        <div className="space-y-6">
+          <Skeleton className="h-32" />
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <Skeleton className="h-24" />
+            <Skeleton className="h-24" />
+            <Skeleton className="h-24" />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
