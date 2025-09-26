@@ -29,7 +29,7 @@ export default function ReportCrimePage() {
     }
 
     return (
-        <div className="container mx-auto max-w-3xl py-12">
+        <div className="py-12">
             <CrimeReportForm />
         </div>
     )

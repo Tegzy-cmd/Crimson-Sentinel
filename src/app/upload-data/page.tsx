@@ -64,7 +64,7 @@ export default function UploadDataPage() {
   };
 
   return (
-    <div className="container mx-auto max-w-2xl py-12">
+    <div className="py-12">
         <Card>
             <CardHeader>
                 <CardTitle className="font-heading text-2xl">Database Seeder</CardTitle>
