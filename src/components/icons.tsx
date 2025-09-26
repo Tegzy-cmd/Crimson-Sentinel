@@ -1,5 +1,6 @@
+
 import type { SVGProps } from "react";
-import { Cpu, Server } from "lucide-react";
+import { Cpu, Server, FileClock } from "lucide-react";
 
 export const Icons = {
   logo: (props: SVGProps<SVGSVGElement>) => (
@@ -21,4 +22,5 @@ export const Icons = {
   ),
   cpu: Cpu,
   server: Server,
+  fileClock: FileClock,
 };

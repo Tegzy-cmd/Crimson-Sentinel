@@ -147,3 +147,15 @@ export type AppUser = {
   role: UserRole;
   disabled: boolean;
 };
+
+export type AuditLog = {
+  id: string;
+  timestamp: string;
+  user: {
+    name: string;
+    role: UserRole;
+  };
+  action: 'CREATE' | 'UPDATE' | 'DELETE' | 'LOGIN' | 'SYSTEM';
+  context: string;
+  details: string;
+};

@@ -55,6 +55,7 @@ export function AdminDashboard() {
                     icon={FileClock}
                     title="Audit Trail Viewer"
                     description="Real-time log of every action taken within the system."
+                    href="/dashboard/audit-trail"
                 />
                  <DashboardWidget
                     icon={Share2}
