@@ -23,7 +23,7 @@ export function ForensicsDashboard() {
                     <CardDescription>Evidence management and verification.</CardDescription>
                 </CardHeader>
             </Card>
-            <div className="grid gap-6 mt-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-6 mt-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 <DashboardWidget
                     icon={Beaker}
                     title="Evidence Vault"

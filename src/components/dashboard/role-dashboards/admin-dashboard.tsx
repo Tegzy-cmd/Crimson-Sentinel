@@ -1,6 +1,6 @@
 
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { ShieldCheck, Users, SlidersHorizontal, ShieldAlert, FileClock } from "lucide-react";
+import { ShieldCheck, Users, SlidersHorizontal, FileClock } from "lucide-react";
 
 const DashboardWidget = ({ icon: Icon, title, description }: { icon: React.ElementType, title: string, description: string }) => (
     <Card>
@@ -24,7 +24,7 @@ export function AdminDashboard() {
                     <CardDescription>System governance and configuration.</CardDescription>
                 </CardHeader>
             </Card>
-            <div className="grid gap-6 mt-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-6 mt-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 <DashboardWidget
                     icon={ShieldCheck}
                     title="System Health Monitor"
@@ -44,11 +44,6 @@ export function AdminDashboard() {
                     icon={FileClock}
                     title="Audit Trail Viewer"
                     description="Real-time log of every action taken within the system."
-                />
-                 <DashboardWidget
-                    icon={ShieldAlert}
-                    title="Security Policies"
-                    description="Configure data retention policies and security settings."
                 />
             </div>
         </div>
