@@ -1,3 +1,4 @@
+
 'use client';
 
 import { CitizenProfile, BehavioralAnalysisOutput } from '@/lib/types';
@@ -14,6 +15,8 @@ import { useToast } from '@/hooks/use-toast';
 import { AnimatePresence, motion } from 'framer-motion';
 import { GeneratingAnalysisAnimation } from './generating-analysis-animation';
 import { cn } from '@/lib/utils';
+import { useAuth } from '@/hooks/use-auth';
+import { checkRole } from '@/lib/roles';
 
 type CitizenCardProps = {
     profile: CitizenProfile;
@@ -24,6 +27,9 @@ export function CitizenCard({ profile }: CitizenCardProps) {
     const [isLoadingAnalysis, setIsLoadingAnalysis] = useState(false);
     const [analysisResult, setAnalysisResult] = useState<BehavioralAnalysisOutput | null>(null);
     const { toast } = useToast();
+    const { role } = useAuth();
+    
+    const canAnalyze = checkRole(role, ['Administrator', 'Investigator', 'Command']);
     
     const formatCurrency = (value?: number) => {
         if (value === undefined) return 'N/A';
@@ -82,10 +88,12 @@ export function CitizenCard({ profile }: CitizenCardProps) {
                 )}
             </CardHeader>
             <CardContent className="space-y-4 text-sm flex-1 flex flex-col">
-                 <Button variant="outline" size="sm" onClick={handleAnalyzeBehavior}>
-                    <BrainCircuit className="mr-2 h-4 w-4" />
-                    Behavior Analysis
-                </Button>
+                 {canAnalyze && (
+                    <Button variant="outline" size="sm" onClick={handleAnalyzeBehavior}>
+                        <BrainCircuit className="mr-2 h-4 w-4" />
+                        Behavior Analysis
+                    </Button>
+                 )}
 
                 <div className="space-y-2">
                     <div>

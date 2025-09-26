@@ -20,32 +20,36 @@ import {
   Users
 } from 'lucide-react';
 import { Icons } from '@/components/icons';
+import { useAuth } from '@/hooks/use-auth';
+import { checkRole } from '@/lib/roles';
 
-const menuItems = [
+
+export function DashboardSidebar() {
+  const pathname = usePathname();
+  const { role } = useAuth();
+
+  const menuItems = [
     {
         group: 'Main',
         items: [
-            { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+            { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, roles: ['Administrator', 'Investigator', 'Forensics Officer', 'Command', 'Clerk', 'Auditor'] },
         ]
     },
     {
         group: 'Investigation',
         items: [
-            { href: '/dashboard/records', label: 'Crime Records', icon: BookCopy },
-            { href: '/dashboard/citizens', label: 'Citizens', icon: Users },
-            { href: '/dashboard/report-crime', label: 'File Report', icon: PenSquare },
+            { href: '/dashboard/records', label: 'Crime Records', icon: BookCopy, roles: ['Administrator', 'Investigator', 'Forensics Officer', 'Command', 'Clerk', 'Auditor'] },
+            { href: '/dashboard/citizens', label: 'Citizens', icon: Users, roles: ['Administrator', 'Investigator', 'Forensics Officer', 'Command', 'Clerk', 'Auditor'] },
+            { href: '/dashboard/report-crime', label: 'File Report', icon: PenSquare, roles: ['Administrator', 'Investigator', 'Forensics Officer'] },
         ]
     },
     {
         group: 'Analysis',
         items: [
-            { href: '/dashboard/ai-analysis', label: 'AI Analysis', icon: BrainCircuit },
+            { href: '/dashboard/ai-analysis', label: 'AI Analysis', icon: BrainCircuit, roles: ['Administrator', 'Investigator', 'Command'] },
         ]
     }
 ];
-
-export function DashboardSidebar() {
-  const pathname = usePathname();
 
   return (
     <>
@@ -62,7 +66,7 @@ export function DashboardSidebar() {
             {menuItems.map((group) => (
                 <SidebarGroup key={group.group}>
                     <SidebarGroupLabel>{group.group}</SidebarGroupLabel>
-                    {group.items.map((item) => (
+                    {group.items.filter(item => checkRole(role, item.roles)).map((item) => (
                         <SidebarMenuItem key={item.href}>
                         <Link href={item.href} passHref>
                             <SidebarMenuButton

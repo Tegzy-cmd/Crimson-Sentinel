@@ -1,6 +1,7 @@
+
 import { CrimeReport, CitizenProfile } from './types';
 
-export const crimeReports: (Omit<CrimeReport, 'crimeType'> & { crimeType: string })[] = [
+export const crimeReports: CrimeReport[] = [
   {
     caseId: 'CR-2024-001',
     transactionHash: '0xabc123def456ghi789jkl012mno345pqr678stu901vwx234yz567abc890def123',

@@ -1,3 +1,4 @@
+
 'use client';
 
 import * as React from 'react';
@@ -42,6 +43,8 @@ import { cva } from 'class-variance-authority';
 import { Skeleton } from '@/components/ui/skeleton';
 import { DecryptingAnimation } from './decrypting-animation';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useAuth } from '@/hooks/use-auth';
+import { checkRole } from '@/lib/roles';
 
 
 const statusVariants = cva('font-semibold', {
@@ -71,6 +74,9 @@ export function CrimeRecordsTable() {
   const [dialogLoading, setDialogLoading] = React.useState(false);
   const { toast } = useToast();
   const reportsPerPage = 7;
+  const { role } = useAuth();
+
+  const canUpdateStatus = checkRole(role, ['Administrator', 'Command', 'Investigator']);
 
   React.useEffect(() => {
     const fetchReports = async () => {
@@ -92,7 +98,7 @@ export function CrimeRecordsTable() {
   }, [toast]);
 
   const handleStatusChange = async (report: CrimeReport | null, newStatus: CrimeReport['status']) => {
-    if (!report) return;
+    if (!report || !canUpdateStatus) return;
 
     const originalStatus = report.status;
     const updatedReport = { ...report, status: newStatus };
@@ -329,24 +335,26 @@ export function CrimeRecordsTable() {
                                     {selectedReport.status}
                                 </Badge>
                                 </div>
-                                <div>
-                                    <p className="font-semibold mb-1">Update Status</p>
-                                    <Select
-                                    value={selectedReport.status}
-                                    onValueChange={(newStatus: CrimeReport['status']) => handleStatusChange(selectedReport, newStatus)}
-                                    >
-                                    <SelectTrigger className="w-[180px]">
-                                        <SelectValue placeholder="Change status..." />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                        {statuses.map((status) => (
-                                        <SelectItem key={status} value={status}>
-                                            {status}
-                                        </SelectItem>
-                                        ))}
-                                    </SelectContent>
-                                    </Select>
-                                </div>
+                                {canUpdateStatus && (
+                                    <div>
+                                        <p className="font-semibold mb-1">Update Status</p>
+                                        <Select
+                                        value={selectedReport.status}
+                                        onValueChange={(newStatus: CrimeReport['status']) => handleStatusChange(selectedReport, newStatus)}
+                                        >
+                                        <SelectTrigger className="w-[180px]">
+                                            <SelectValue placeholder="Change status..." />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            {statuses.map((status) => (
+                                            <SelectItem key={status} value={status}>
+                                                {status}
+                                            </SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                        </Select>
+                                    </div>
+                                )}
                             </div>
                             <div>
                                 <p className="font-semibold mt-2">Description:</p>

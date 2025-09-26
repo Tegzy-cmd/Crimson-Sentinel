@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { DashboardSidebar } from "@/components/dashboard-sidebar";
@@ -9,21 +10,26 @@ import { useAuthState } from 'react-firebase-hooks/auth';
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { Loader2 } from "lucide-react";
+import { useAuth } from "@/hooks/use-auth";
 
 export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const { auth } = useFirebase();
-  const [user, loading, error] = useAuthState(auth);
+  const { auth: firebaseAuth } = useFirebase();
+  const [authUser, loading, error] = useAuthState(firebaseAuth);
+  const { setUser } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
-    if (!loading && !user) {
+    if (!loading && !authUser) {
       router.push('/');
     }
-  }, [user, loading, router]);
+    if(authUser) {
+      setUser(authUser);
+    }
+  }, [authUser, loading, router, setUser]);
 
   if (loading) {
     return (
@@ -39,7 +45,7 @@ export default function DashboardLayout({
     return null;
   }
   
-  if (!user) {
+  if (!authUser) {
     // This is a fallback while redirecting
     return null;
   }

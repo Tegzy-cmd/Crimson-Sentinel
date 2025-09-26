@@ -1,3 +1,4 @@
+
 import { z } from 'zod';
 
 export type CrimeReport = {
@@ -33,7 +34,7 @@ export const CitizenProfileSchema = z.object({
   }).optional(),
   previousOffenses: z.array(z.object({
     offense: z.string(),
-    date: z.string().datetime(),
+    date: z.string(),
     caseId: z.string()
   })).optional(),
   knownAssociates: z.array(z.string()).optional(),
@@ -86,3 +87,6 @@ export const MatchingCitizensOutputSchema = z.object({
 export type MatchingCitizensOutput = z.infer<
   typeof MatchingCitizensOutputSchema
 >;
+
+
+export type UserRole = 'Administrator' | 'Investigator' | 'Forensics Officer' | 'Command' | 'Clerk' | 'Auditor';
