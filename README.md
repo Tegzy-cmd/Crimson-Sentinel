@@ -33,18 +33,28 @@ The system includes an AI-driven tool to generate in-depth behavioral profiles f
 - **Risk Assessment**: The tool provides an AI-generated assessment of an individual's potential risk to public safety and likelihood of re-offending.
 - **Modus Operandi (M.O.) Identification**: The system analyzes patterns in criminal history to describe a suspect's likely method of operation.
 
-### 3.4. Secure, Role-Based Access Control (RBAC)
-Crimson Sentinel implements a granular RBAC system to ensure data is accessed on a strict need-to-know basis, reflecting real-world law enforcement hierarchies.
+### 3.4. Secure, Role-Based Access Control (RBAC) & Tailored Dashboards
+Crimson Sentinel implements a granular RBAC system to ensure data is accessed on a strict need-to-know basis, reflecting real-world law enforcement hierarchies. All access is gated by a robust authentication system managed by Firebase Authentication, with user roles persisted in Firestore.
 
-- **Secure Authentication**: All access is gated by a robust authentication system managed by Firebase Authentication, requiring credentials for entry.
-- **Tiered Roles**: The platform defines distinct roles, each with specific permissions and a tailored dashboard experience:
-    - **Administrator**: System-wide configuration, user management, and policy setting.
-    - **Investigator**: Frontline access for filing reports, running AI analysis, and managing active cases.
-    - **Forensics Officer**: Specialized access for uploading and managing the chain of custody for digital evidence.
-    - **Command**: High-level oversight, case approval, and strategic analysis via a comprehensive dashboard.
-    - **Clerk**: Data-entry-focused role with restricted access to sensitive analysis tools.
-    - **Auditor**: Read-only access to blockchain logs and system activity for transparency and integrity checks.
-- **Role-Specific Dashboards**: Each role is presented with a unique dashboard containing only the tools and data necessary for their duties, minimizing cognitive load and enhancing security.
+The platform defines six distinct roles, each presented with a unique dashboard containing only the tools and data necessary for their duties:
+
+- **Administrator (System Control)**: The system overseer with full governance capabilities.
+    - *Dashboard Widgets*: System Health Monitor, User Management Panel, RBAC Policy Configurator, and an Audit Trail Viewer for real-time action logging.
+
+- **Investigator (Crime Reporting & Analysis)**: The frontline intelligence officer.
+    - *Dashboard Widgets*: Quick Report Creation, a Case Correlation Map for visualizing links, an Active Investigations Tracker, and an AI Insights Panel for advanced analysis.
+
+- **Forensics Officer (Evidence Specialist)**: Manages the integrity of all evidence.
+    - *Dashboard Widgets*: A secure Evidence Vault with hash verification, a Chain-of-Custody Timeline, a Forensics Tools Panel, and an Evidence Requests Queue.
+
+- **Command (Oversight & Approvals)**: Provides strategic oversight and final authority.
+    - *Dashboard Widgets*: High-Level Case Overview statistics, an Approval Center for key decisions, a Geospatial Heatmap of crime hotspots, and an Officer Performance Tracker.
+
+- **Clerk (Data Entry Only)**: A restricted role for inputting case metadata without access to sensitive analysis.
+    - *Dashboard Widgets*: A Simplified Crime Entry Form and a Submission History log of their own entries.
+
+- **Auditor (Transparency Watchdog)**: A read-only role for ensuring integrity and transparency.
+    - *Dashboard Widgets*: An Immutable Logs Viewer for blockchain records, an Activity Timeline, Anomaly Detection Alerts, and tools for generating non-editable compliance reports.
 
 ---
 
@@ -66,7 +76,7 @@ Crimson Sentinel is built on a modern, robust, and scalable technology stack, ch
 
 ### 4.3. Platform & Hosting
 - **Hosting**: The application is deployed on **Firebase App Hosting**, providing a secure, scalable, and fully managed environment with CI/CD integration.
-- **Authentication**: **Firebase Authentication** is used to manage user access and enforce the RBAC policies.
+- **Authentication**: **Firebase Authentication** is used to manage user access, with roles stored and retrieved from **Firestore** to enforce the RBAC policies.
 
 ---
 
