@@ -19,7 +19,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={cn("font-sans antialiased bg-background text-foreground min-h-screen", ptSans.variable, spaceGrotesk.variable)}>
+      <body className={cn("font-sans antialiased bg-background text-foreground min-h-screen", ptSans.variable, spaceGrotesk.variable)} suppressHydrationWarning>
         <FirebaseProvider>
           <AuthProvider>
             {children}
