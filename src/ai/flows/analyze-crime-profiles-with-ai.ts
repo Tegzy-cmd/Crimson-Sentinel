@@ -38,8 +38,7 @@ const analyzeCrimeProfilesFlow = ai.defineFlow(
     const suspectToUpdate = { ...suspectProfiles[suspectIndex] };
 
     // 2. Select a random crime report to link
-    const crimeReportIndex = Math.floor(Math.random() * crimeReports.length);
-    const crimeToLink = crimeReports[crimeReportIndex];
+    const crimeToLink = crimeReports[Math.floor(Math.random() * crimeReports.length)];
 
     // 3. Create a new offense to add
     const newOffense = {
@@ -60,28 +59,35 @@ const analyzeCrimeProfilesFlow = ai.defineFlow(
       suspectToUpdate.previousOffenses.push(newOffense);
     }
     
-    // Also, maybe add an associate
+    // 5. Also, maybe add an associate from the crime report's suspect list
     if (crimeToLink.suspects && crimeToLink.suspects.length > 0) {
-        const newAssociate = crimeToLink.suspects[0];
-        if (newAssociate !== suspectToUpdate.profileId && !suspectToUpdate.knownAssociates?.includes(newAssociate)) {
+        // Find a suspect from the crime report who is NOT the person we're updating
+        const newAssociateId = crimeToLink.suspects.find(s => s !== suspectToUpdate.profileId);
+        
+        // If we found a valid new associate and they aren't already a known associate
+        if (newAssociateId && !suspectToUpdate.knownAssociates?.includes(newAssociateId)) {
             if (!suspectToUpdate.knownAssociates) {
                 suspectToUpdate.knownAssociates = [];
             }
-            suspectToUpdate.knownAssociates.push(newAssociate);
+            suspectToUpdate.knownAssociates.push(newAssociateId);
         }
     }
 
 
-    // 5. Update the list of profiles
+    // 6. Update the list of profiles
     const updatedProfiles = [...suspectProfiles];
     updatedProfiles[suspectIndex] = suspectToUpdate;
 
-    // 6. Generate a mock connection summary
+    // 7. Generate a mock connection summary
+    const associateProfile = allCitizenProfiles.find(p => p.profileId === newAssociateId);
+    const associateName = associateProfile ? associateProfile.name : 'an unidentified individual';
+
     const connectionSummaries = [
         `Analysis of case ${crimeToLink.caseId} (${crimeToLink.crimeType}) reveals a possible link to ${suspectToUpdate.name}. Their profile has been updated with this new information based on shared location data.`,
         `A connection has been established between ${suspectToUpdate.name} and the ${crimeToLink.crimeType} incident at ${crimeToLink.location}. Cross-referencing witness descriptions places them in the vicinity.`,
         `Digital forensics from case ${crimeToLink.caseId} suggests communication between a known device of ${suspectToUpdate.name} and other persons of interest related to the ${crimeToLink.crimeType}.`,
-        `A pattern has been identified. The M.O. in the ${crimeToLink.crimeType} at ${crimeToLink.location} is consistent with ${suspectToLink.name}'s previous offenses. The profile has been updated to reflect this link.`,
+        `A pattern has been identified. The M.O. in the ${crimeToLink.crimeType} at ${crimeToLink.location} is consistent with ${suspectToUpdate.name}'s previous offenses. The profile has been updated to reflect this link.`,
+        `An association has been flagged between ${suspectToUpdate.name} and ${associateName}, who was also listed as a suspect in case ${crimeToLink.caseId}. ${suspectToUpdate.name}'s profile is now updated to reflect this connection.`
     ];
     const potentialConnections = connectionSummaries[Math.floor(Math.random() * connectionSummaries.length)];
 
@@ -95,3 +101,5 @@ const analyzeCrimeProfilesFlow = ai.defineFlow(
     };
   }
 );
+
+    

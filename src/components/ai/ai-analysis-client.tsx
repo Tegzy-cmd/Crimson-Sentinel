@@ -4,11 +4,10 @@
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Textarea } from '@/components/ui/textarea';
 import { analyzeCrimeProfiles } from '@/ai/flows/analyze-crime-profiles-with-ai';
 import { generateAiAnalysisReport } from '@/ai/flows/generate-ai-analysis-report';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Sparkles, User, Search, FileText } from 'lucide-react';
+import { Loader2, Sparkles, User, Search, FileText, File as FileIcon } from 'lucide-react';
 import { getCitizenProfiles, getCrimeReports } from '@/firebase/service';
 import type { CitizenProfile, CrimeReport, AnalyzeCrimeProfilesOutput, GenerateAiAnalysisReportOutput } from '@/lib/types';
 import { CitizenCard } from '../citizens/citizen-card';
@@ -17,15 +16,18 @@ import { Checkbox } from '../ui/checkbox';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { Input } from '../ui/input';
 import { Separator } from '../ui/separator';
+import { Badge } from '../ui/badge';
 
 export function AiAnalysisClient() {
   const [allCrimeReports, setAllCrimeReports] = useState<CrimeReport[]>([]);
   const [allCitizenProfiles, setAllCitizenProfiles] = useState<CitizenProfile[]>([]);
   const [initialDataLoading, setInitialDataLoading] = useState(true);
 
-  const [crimeReportsInput, setCrimeReportsInput] = useState('');
+  const [selectedCrimeReportIds, setSelectedCrimeReportIds] = useState<string[]>(['CR-2024-001', 'CR-2024-006']);
+  const [crimeReportSearchTerm, setCrimeReportSearchTerm] = useState('');
   const [selectedCitizenIds, setSelectedCitizenIds] = useState<string[]>(['CP-001']);
   const [citizenSearchTerm, setCitizenSearchTerm] = useState('');
+
   const [isLoading, setIsLoading] = useState(false);
   const [isGeneratingReport, setIsGeneratingReport] = useState(false);
   const [result, setResult] = useState<AnalyzeCrimeProfilesOutput | null>(null);
@@ -42,10 +44,6 @@ export function AiAnalysisClient() {
         setAllCrimeReports(reports);
         setAllCitizenProfiles(profiles);
 
-        // Set initial state for the textarea
-        const initialReports = reports.filter(r => r.caseId === 'CR-2024-001' || r.caseId === 'CR-2024-006');
-        setCrimeReportsInput(JSON.stringify(initialReports, null, 2));
-
       } catch (error) {
         toast({
           title: "Failed to load data",
@@ -58,6 +56,14 @@ export function AiAnalysisClient() {
     }
     fetchData();
   }, [toast]);
+
+  const handleCrimeReportSelection = (caseId: string) => {
+    setSelectedCrimeReportIds(prev =>
+      prev.includes(caseId)
+        ? prev.filter(id => id !== caseId)
+        : [...prev, caseId]
+    );
+  };
 
   const handleCitizenSelection = (profileId: string) => {
     setSelectedCitizenIds(prev =>
@@ -73,11 +79,12 @@ export function AiAnalysisClient() {
     setGeneratedReport(null);
 
     const selectedProfiles = allCitizenProfiles.filter(p => selectedCitizenIds.includes(p.profileId));
+    const selectedReports = allCrimeReports.filter(r => selectedCrimeReportIds.includes(r.caseId));
     
-    if (selectedProfiles.length === 0) {
+    if (selectedProfiles.length === 0 || selectedReports.length === 0) {
         toast({
-            title: 'No Citizens Selected',
-            description: 'Please select at least one citizen profile to analyze.',
+            title: 'Insufficient Input',
+            description: 'Please select at least one crime report and one citizen profile to analyze.',
             variant: 'destructive',
         });
         setIsLoading(false);
@@ -86,7 +93,7 @@ export function AiAnalysisClient() {
 
     try {
       const output = await analyzeCrimeProfiles({
-        crimeReports: crimeReportsInput,
+        crimeReports: JSON.stringify(selectedReports, null, 2),
         suspectProfiles: JSON.stringify(selectedProfiles, null, 2),
       });
       setResult(output);
@@ -130,6 +137,12 @@ export function AiAnalysisClient() {
       console.error("Failed to parse updated citizen profiles", error);
   }
 
+  const filteredCrimeReports = allCrimeReports.filter(report =>
+    report.caseId.toLowerCase().includes(crimeReportSearchTerm.toLowerCase()) ||
+    report.crimeType.toLowerCase().includes(crimeReportSearchTerm.toLowerCase()) ||
+    report.location.toLowerCase().includes(crimeReportSearchTerm.toLowerCase())
+  );
+
   const filteredCitizens = allCitizenProfiles.filter(profile =>
     profile.name.toLowerCase().includes(citizenSearchTerm.toLowerCase())
   );
@@ -150,16 +163,40 @@ export function AiAnalysisClient() {
       <div className="grid lg:grid-cols-2 gap-6 items-start">
         <Card>
           <CardHeader>
-            <CardTitle>Crime Reports (JSON)</CardTitle>
-            <CardDescription>Input the crime reports you want to analyze.</CardDescription>
+            <CardTitle>Select Crime Reports</CardTitle>
+            <CardDescription>Choose the reports for the AI to analyze.</CardDescription>
           </CardHeader>
           <CardContent>
-            <Textarea
-              value={crimeReportsInput}
-              onChange={(e) => setCrimeReportsInput(e.target.value)}
-              className="min-h-[400px] font-mono text-xs"
-              placeholder="Paste crime reports JSON here..."
-            />
+            <div className="relative mb-4">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input
+                    placeholder="Search by case ID, type, location..."
+                    className="pl-10"
+                    value={crimeReportSearchTerm}
+                    onChange={(e) => setCrimeReportSearchTerm(e.target.value)}
+                />
+            </div>
+            <ScrollArea className="h-[340px] pr-4">
+                <div className="space-y-4">
+                    {filteredCrimeReports.map(report => (
+                        <div key={report.caseId} className="flex items-center space-x-4 p-3 rounded-md border has-[:checked]:bg-muted/50 has-[:checked]:border-primary/50 transition-colors">
+                            <Checkbox
+                                id={report.caseId}
+                                checked={selectedCrimeReportIds.includes(report.caseId)}
+                                onCheckedChange={() => handleCrimeReportSelection(report.caseId)}
+                            />
+                            <label htmlFor={report.caseId} className="flex items-center gap-3 cursor-pointer flex-1">
+                                <FileIcon className="w-8 h-8 text-muted-foreground"/>
+                                <div>
+                                    <p className="font-semibold">{report.caseId} - <span className="font-normal">{report.crimeType}</span></p>
+                                    <p className="text-xs text-muted-foreground">{report.location}</p>
+                                </div>
+                                <Badge variant="secondary" className="ml-auto">{report.status}</Badge>
+                            </label>
+                        </div>
+                    ))}
+                </div>
+            </ScrollArea>
           </CardContent>
         </Card>
         <Card>
@@ -298,3 +335,5 @@ export function AiAnalysisClient() {
     </div>
   );
 }
+
+    
