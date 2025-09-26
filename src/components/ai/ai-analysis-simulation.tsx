@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle, Fingerprint, Shield, Users, Network } from 'lucide-react';
 import { Card } from '../ui/card';
+import type { CitizenProfile } from '@/lib/types';
 
 const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>!@#$%^&*()_+-=[]{}|;:,./';
 const generateRandomString = (length: number) => {
@@ -14,14 +15,6 @@ const generateRandomString = (length: number) => {
   }
   return result;
 };
-
-const mockProfiles = [
-    { id: 'CP-017', name: 'John Doe', match: true },
-    { id: 'CP-082', name: 'Jane Smith', match: false },
-    { id: 'Unknown ID: #X93', name: 'Unknown', match: false },
-    { id: 'CP-101', name: 'Adekunle Gold', match: true },
-    { id: 'CP-045', name: 'Fatima Aliyu', match: false },
-];
 
 const analysisStages = [
     'Initializing quantum analysis matrix...',
@@ -36,14 +29,17 @@ type AiAnalysisSimulationProps = {
     onComplete: () => void;
     crimeReportsCount: number;
     citizenProfilesCount: number;
+    selectedProfiles: CitizenProfile[];
 }
 
-export function AiAnalysisSimulation({ onComplete, crimeReportsCount, citizenProfilesCount }: AiAnalysisSimulationProps) {
+export function AiAnalysisSimulation({ onComplete, crimeReportsCount, citizenProfilesCount, selectedProfiles }: AiAnalysisSimulationProps) {
     const [progress, setProgress] = useState(0);
     const [stageIndex, setStageIndex] = useState(0);
     const [scannedProfileIndex, setScannedProfileIndex] = useState(0);
     const [isComplete, setIsComplete] = useState(false);
     const [matrixCode, setMatrixCode] = useState<string[]>([]);
+
+    const profilesToScan = selectedProfiles.length > 0 ? selectedProfiles : [{ profileId: 'N/A', name: 'No profiles selected' }];
 
     useEffect(() => {
         const lines = Array.from({ length: 30 }, () => generateRandomString(100));
@@ -60,8 +56,8 @@ export function AiAnalysisSimulation({ onComplete, crimeReportsCount, citizenPro
         }
 
         const progressInterval = setInterval(() => {
-            setProgress(prev => Math.min(prev + 0.5, 100));
-        }, 40); // Total duration ~8s
+            setProgress(prev => Math.min(prev + 0.8, 100));
+        }, 40); // Total duration ~5s
 
         return () => clearInterval(progressInterval);
     }, [progress, onComplete]);
@@ -69,16 +65,17 @@ export function AiAnalysisSimulation({ onComplete, crimeReportsCount, citizenPro
     useEffect(() => {
         const stageInterval = setInterval(() => {
             setStageIndex(prev => (prev + 1) % analysisStages.length);
-        }, 2000);
+        }, 1200);
         return () => clearInterval(stageInterval);
     }, []);
 
      useEffect(() => {
+        if (profilesToScan.length === 0) return;
         const profileScanInterval = setInterval(() => {
-            setScannedProfileIndex(prev => (prev + 1) % mockProfiles.length);
+            setScannedProfileIndex(prev => (prev + 1) % profilesToScan.length);
         }, 1500);
         return () => clearInterval(profileScanInterval);
-    }, []);
+    }, [profilesToScan.length]);
 
 
     return (
@@ -154,8 +151,8 @@ export function AiAnalysisSimulation({ onComplete, crimeReportsCount, citizenPro
                                             transition={{ duration: 0.3 }}
                                         >
                                             <Users className="h-12 w-12 mb-2" />
-                                            <h4 className="font-bold">{mockProfiles[scannedProfileIndex].name}</h4>
-                                            <p className="text-xs text-primary/70">{mockProfiles[scannedProfileIndex].id}</p>
+                                            <h4 className="font-bold">{profilesToScan[scannedProfileIndex]?.name}</h4>
+                                            <p className="text-xs text-primary/70">{profilesToScan[scannedProfileIndex]?.profileId}</p>
                                         </motion.div>
                                     </AnimatePresence>
                                </motion.div>
@@ -172,8 +169,8 @@ export function AiAnalysisSimulation({ onComplete, crimeReportsCount, citizenPro
                                             exit={{ opacity: 0, y: -10 }}
                                             transition={{ duration: 0.5 }}
                                         >
-                                            <p className="text-lg font-semibold">{mockProfiles[scannedProfileIndex].name}</p>
-                                            <p className="text-sm"><span className="text-primary/70">ID:</span> {mockProfiles[scannedProfileIndex].id}</p>
+                                            <p className="text-lg font-semibold">{profilesToScan[scannedProfileIndex]?.name}</p>
+                                            <p className="text-sm"><span className="text-primary/70">ID:</span> {profilesToScan[scannedProfileIndex]?.profileId}</p>
                                             <div className="text-xs space-y-1 mt-2 text-muted-foreground">
                                                 <p className="flex items-center gap-2"><Fingerprint className="h-3 w-3"/> Biometric Hash: ...{generateRandomString(12)}</p>
                                             </div>
@@ -241,3 +238,5 @@ export function AiAnalysisSimulation({ onComplete, crimeReportsCount, citizenPro
         </div>
     );
 }
+
+    

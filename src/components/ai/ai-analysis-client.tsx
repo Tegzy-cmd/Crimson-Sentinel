@@ -74,15 +74,15 @@ export function AiAnalysisClient() {
     );
   };
 
+  const selectedProfilesForAnalysis = allCitizenProfiles.filter(p => selectedCitizenIds.includes(p.profileId));
+  const selectedReportsForAnalysis = allCrimeReports.filter(r => selectedCrimeReportIds.includes(r.caseId));
+
   const handleAnalysis = async () => {
     setIsLoading(true);
     setResult(null);
     setGeneratedReport(null);
 
-    const selectedProfiles = allCitizenProfiles.filter(p => selectedCitizenIds.includes(p.profileId));
-    const selectedReports = allCrimeReports.filter(r => selectedCrimeReportIds.includes(r.caseId));
-    
-    if (selectedProfiles.length === 0 || selectedReports.length === 0) {
+    if (selectedProfilesForAnalysis.length === 0 || selectedReportsForAnalysis.length === 0) {
         toast({
             title: 'Insufficient Input',
             description: 'Please select at least one crime report and one citizen profile to analyze.',
@@ -94,8 +94,8 @@ export function AiAnalysisClient() {
 
     try {
       const output = await analyzeCrimeProfiles({
-        crimeReports: JSON.stringify(selectedReports, null, 2),
-        suspectProfiles: JSON.stringify(selectedProfiles, null, 2),
+        crimeReports: JSON.stringify(selectedReportsForAnalysis, null, 2),
+        suspectProfiles: JSON.stringify(selectedProfilesForAnalysis, null, 2),
       });
       setResult(output);
     } catch (error) {
@@ -188,6 +188,7 @@ export function AiAnalysisClient() {
             onComplete={onSimulationComplete}
             crimeReportsCount={selectedCrimeReportIds.length}
             citizenProfilesCount={selectedCitizenIds.length}
+            selectedProfiles={selectedProfilesForAnalysis}
         />
     );
   }
@@ -362,5 +363,7 @@ export function AiAnalysisClient() {
     </div>
   );
 }
+
+    
 
     
