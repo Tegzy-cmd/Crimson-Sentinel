@@ -4,6 +4,7 @@ import { LoginForm } from '@/components/login-form';
 import { Icons } from '@/components/icons';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 
 export default function LoginPage() {
   const loginBg = PlaceHolderImages.find((img) => img.id === 'login-bg');
@@ -36,6 +37,16 @@ export default function LoginPage() {
           <LoginForm />
         </CardContent>
       </Card>
+      
+      <div className="mt-4 text-center text-sm">
+        <p className="text-gray-400">
+            Need to provision a new officer account?
+            <Button variant="link" asChild className="text-primary/90">
+                <Link href="/register">Register Here</Link>
+            </Button>
+        </p>
+      </div>
+
     </main>
   );
 }
