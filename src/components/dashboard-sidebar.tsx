@@ -19,6 +19,7 @@ import {
   BrainCircuit,
   Users,
   UploadCloud,
+  Share2,
 } from 'lucide-react';
 import { Icons } from '@/components/icons';
 import { useAuth } from '@/hooks/use-auth';
@@ -48,6 +49,7 @@ export function DashboardSidebar() {
         group: 'Analysis',
         items: [
             { href: '/dashboard/ai-analysis', label: 'AI Analysis', icon: BrainCircuit, roles: ['Administrator', 'Investigator', 'Command'] },
+            { href: '/dashboard/correlation-map', label: 'Correlation Map', icon: Share2, roles: ['Administrator', 'Investigator', 'Command'] },
         ]
     },
     {

@@ -50,6 +50,7 @@ export function InvestigatorDashboard() {
                     icon={Share2}
                     title="Case Correlation Map"
                     description="View network graphs linking related crimes, suspects, and locations."
+                    href="/dashboard/correlation-map"
                 />
                 <DashboardWidget
                     icon={KanbanSquare}
