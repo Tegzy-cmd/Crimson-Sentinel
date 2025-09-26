@@ -21,6 +21,7 @@ import {
   UploadCloud,
   Share2,
   KanbanSquare,
+  Shield,
 } from 'lucide-react';
 import { Icons } from '@/components/icons';
 import { useAuth } from '@/hooks/use-auth';
@@ -52,6 +53,7 @@ export function DashboardSidebar() {
         items: [
             { href: '/dashboard/ai-analysis', label: 'AI Analysis', icon: BrainCircuit, roles: ['Administrator', 'Investigator', 'Command'] },
             { href: '/dashboard/correlation-map', label: 'Correlation Map', icon: Share2, roles: ['Administrator', 'Investigator', 'Command'] },
+            { href: '/dashboard/ai-simulation', label: 'AI Simulation', icon: Shield, roles: ['Administrator', 'Investigator', 'Command'] },
         ]
     },
     {
