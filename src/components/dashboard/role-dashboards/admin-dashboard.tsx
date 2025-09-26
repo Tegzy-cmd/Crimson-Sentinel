@@ -38,6 +38,7 @@ export function AdminDashboard() {
                     icon={ShieldCheck}
                     title="System Health Monitor"
                     description="Node sync status, blockchain integrity, and AI model uptime."
+                    href="/dashboard/system-health"
                 />
                 <DashboardWidget
                     icon={Users}
