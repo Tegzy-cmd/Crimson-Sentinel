@@ -1,4 +1,4 @@
-# LawChain: A Blockchain-Powered Platform for Next-Generation Crime Profiling and Analysis
+# Crimson Sentinel: A Blockchain-Powered Platform for Next-Generation Crime Profiling and Analysis
 
 ## 1. Vision Statement
 
@@ -6,21 +6,21 @@ To revolutionize law enforcement by providing a secure, transparent, and intelli
 
 ## 2. Abstract
 
-LawChain is a sophisticated, full-stack web application architected to address critical challenges in modern policing, including data tampering, information silos, and inefficient analysis. By integrating a permissioned blockchain with advanced Generative AI, this project introduces a robust system for immutable crime reporting, comprehensive evidence management, and AI-driven suspect profiling. The platform operates on a secure, scalable infrastructure, providing law enforcement officers with a cryptographically guaranteed single source of truth and powerful analytical capabilities to accelerate investigations, identify complex criminal patterns, and ensure the unimpeachable integrity of judicial evidence. This paper documents the architecture, implementation, and innovative features of LawChain as a forward-thinking solution for digital transformation in law enforcement.
+Crimson Sentinel is a sophisticated, full-stack web application architected to address critical challenges in modern policing, including data tampering, information silos, and inefficient analysis. By integrating a permissioned blockchain with advanced Generative AI, this project introduces a robust system for immutable crime reporting, comprehensive evidence management, and AI-driven suspect profiling. The platform operates on a secure, scalable infrastructure, providing law enforcement officers with a cryptographically guaranteed single source of truth and powerful analytical capabilities to accelerate investigations, identify complex criminal patterns, and ensure the unimpeachable integrity of judicial evidence. This paper documents the architecture, implementation, and innovative features of Crimson Sentinel as a forward-thinking solution for digital transformation in law enforcement.
 
 ---
 
 ## 3. Core Features
 
 ### 3.1. Immutable Crime Reporting & Evidence Hashing
-At the core of LawChain is a blockchain-based distributed ledger. Every crime report and piece of digital evidence is cryptographically hashed and recorded as a transaction on the chain. This process creates a unique, tamper-proof digital fingerprint for each record, anchoring it within an immutable chain of custody.
+At the core of Crimson Sentinel is a blockchain-based distributed ledger. Every crime report and piece of digital evidence is cryptographically hashed and recorded as a transaction on the chain. This process creates a unique, tamper-proof digital fingerprint for each record, anchoring it within an immutable chain of custody.
 
 - **Immutability**: Once a record is committed to the blockchain, it cannot be altered or deleted without invalidating subsequent blocks, ensuring the permanent integrity of all data from the point of entry.
 - **Data Integrity**: The system guarantees that evidence and reports remain unchanged, providing an unassailable foundation for legal and investigative proceedings.
 - **Secure Timestamping**: Each transaction is automatically and securely timestamped by the blockchain network, establishing a clear and verifiable chronological record.
 
 ### 3.2. AI-Powered Investigative Analysis
-LawChain leverages the power of large language models (LLMs) through Google's Genkit framework to provide cutting-edge analytical tools that move beyond simple data retrieval.
+Crimson Sentinel leverages the power of large language models (LLMs) through Google's Genkit framework to provide cutting-edge analytical tools that move beyond simple data retrieval.
 
 - **Multi-Report Correlation**: The AI analyst tool ingests multiple, disparate crime reports and identifies subtle connections, shared modus operandi, and potential links between cases that a human analyst might miss.
 - **Dynamic Profile Updates**: The AI automatically suggests updates to suspect profiles based on new information from incoming crime reports, enriching the database in real-time.
@@ -33,18 +33,24 @@ The system includes an AI-driven tool to generate in-depth behavioral profiles f
 - **Risk Assessment**: The tool provides an AI-generated assessment of an individual's potential risk to public safety and likelihood of re-offending.
 - **Modus Operandi (M.O.) Identification**: The system analyzes patterns in criminal history to describe a suspect's likely method of operation.
 
-### 3.4. Centralized and Comprehensive Data Management
-LawChain provides a unified and intuitive interface for managing all aspects of criminal data, drawn directly from the blockchain ledger and associated databases.
+### 3.4. Secure, Role-Based Access Control (RBAC)
+Crimson Sentinel implements a granular RBAC system to ensure data is accessed on a strict need-to-know basis, reflecting real-world law enforcement hierarchies.
 
-- **Crime Records Dashboard**: A comprehensive table for searching, filtering, and reviewing all crime reports, with at-a-glance status indicators.
-- **Citizen & Suspect Database**: A detailed repository of all citizen profiles, including biographical data, biometric hashes, known associates, and financial information.
-- **Secure User Authentication**: Role-based access control ensures that only authorized personnel can access and manage sensitive data.
+- **Secure Authentication**: All access is gated by a robust authentication system managed by Firebase Authentication, requiring credentials for entry.
+- **Tiered Roles**: The platform defines distinct roles, each with specific permissions and a tailored dashboard experience:
+    - **Administrator**: System-wide configuration, user management, and policy setting.
+    - **Investigator**: Frontline access for filing reports, running AI analysis, and managing active cases.
+    - **Forensics Officer**: Specialized access for uploading and managing the chain of custody for digital evidence.
+    - **Command**: High-level oversight, case approval, and strategic analysis via a comprehensive dashboard.
+    - **Clerk**: Data-entry-focused role with restricted access to sensitive analysis tools.
+    - **Auditor**: Read-only access to blockchain logs and system activity for transparency and integrity checks.
+- **Role-Specific Dashboards**: Each role is presented with a unique dashboard containing only the tools and data necessary for their duties, minimizing cognitive load and enhancing security.
 
 ---
 
 ## 4. System Architecture & Technical Stack
 
-LawChain is built on a modern, robust, and scalable technology stack, chosen to deliver high performance, security, and a seamless user experience.
+Crimson Sentinel is built on a modern, robust, and scalable technology stack, chosen to deliver high performance, security, and a seamless user experience.
 
 ### 4.1. Frontend
 - **Framework**: **Next.js (React)** with the App Router for a fast, server-rendered user interface.
@@ -60,10 +66,10 @@ LawChain is built on a modern, robust, and scalable technology stack, chosen to 
 
 ### 4.3. Platform & Hosting
 - **Hosting**: The application is deployed on **Firebase App Hosting**, providing a secure, scalable, and fully managed environment with CI/CD integration.
-- **Authentication**: **Firebase Authentication** is used to manage user access, with the flexibility to integrate multiple authentication providers.
+- **Authentication**: **Firebase Authentication** is used to manage user access and enforce the RBAC policies.
 
 ---
 
 ## 5. Conclusion
 
-LawChain represents a significant step forward in the digital transformation of law enforcement. By combining the cryptographic guarantees of data integrity from blockchain technology with the analytical power of modern AI, it provides a comprehensive solution that is both powerful and practical. As an academic project, it successfully demonstrates the feasibility and potential of integrating these cutting-edge technologies to create a more efficient, transparent, and effective justice system.
+Crimson Sentinel represents a significant step forward in the digital transformation of law enforcement. By combining the cryptographic guarantees of data integrity from blockchain technology with the analytical power of modern AI, it provides a comprehensive solution that is both powerful and practical. Its sophisticated Role-Based Access Control system and tailored operational dashboards demonstrate a deep understanding of the security and workflow requirements of modern investigative agencies. As an academic project, it successfully demonstrates the feasibility and potential of integrating these cutting-edge technologies to create a more efficient, transparent, and effective justice system.
