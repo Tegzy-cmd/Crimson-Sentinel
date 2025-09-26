@@ -59,10 +59,11 @@ const analyzeCrimeProfilesFlow = ai.defineFlow(
       suspectToUpdate.previousOffenses.push(newOffense);
     }
     
+    let newAssociateId: string | undefined;
     // 5. Also, maybe add an associate from the crime report's suspect list
     if (crimeToLink.suspects && crimeToLink.suspects.length > 0) {
         // Find a suspect from the crime report who is NOT the person we're updating
-        const newAssociateId = crimeToLink.suspects.find(s => s !== suspectToUpdate.profileId);
+        newAssociateId = crimeToLink.suspects.find(s => s !== suspectToUpdate.profileId);
         
         // If we found a valid new associate and they aren't already a known associate
         if (newAssociateId && !suspectToUpdate.knownAssociates?.includes(newAssociateId)) {
@@ -79,8 +80,7 @@ const analyzeCrimeProfilesFlow = ai.defineFlow(
     updatedProfiles[suspectIndex] = suspectToUpdate;
 
     // 7. Generate a mock connection summary
-    const associateProfile = allCitizenProfiles.find(p => p.profileId === newAssociateId);
-    const associateName = associateProfile ? associateProfile.name : 'an unidentified individual';
+    const associateName = newAssociateId ? `profile ${newAssociateId}` : 'an unidentified individual';
 
     const connectionSummaries = [
         `Analysis of case ${crimeToLink.caseId} (${crimeToLink.crimeType}) reveals a possible link to ${suspectToUpdate.name}. Their profile has been updated with this new information based on shared location data.`,
@@ -101,5 +101,3 @@ const analyzeCrimeProfilesFlow = ai.defineFlow(
     };
   }
 );
-
-    
