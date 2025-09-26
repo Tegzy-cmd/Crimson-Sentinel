@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview An AI agent to generate a behavioral analysis of a citizen based on their profile.
@@ -14,37 +15,6 @@ export async function generateBehavioralAnalysis(input: CitizenProfile): Promise
   return generateBehavioralAnalysisFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'generateBehavioralAnalysisPrompt',
-  model: 'gemini-1.5-flash',
-  input: {schema: CitizenProfileSchema},
-  output: {schema: BehavioralAnalysisOutputSchema},
-  prompt: `You are an expert criminal psychologist and behavioral analyst. Your task is to create a detailed behavioral profile for the following individual based on their provided data.
-
-Analyze all aspects of the citizen's profile: personal details, criminal history, known associates, and financial information. Synthesize this information to form a coherent and insightful analysis.
-
-Citizen Profile:
-- Name: {{{name}}}
-- Age: {{{age}}}
-- Gender: {{{gender}}}
-- Physical Description: Height {{{height}}}cm, Weight {{{weight}}}kg, {{{skinTone}}} skin tone.
-- Distinguishing Features: {{{distinguishingFeatures}}}
-- Last Known Residence: {{{lastKnownResidence}}}
-- Known Associates: {{#if knownAssociates}}{{#each knownAssociates}}- {{{this}}}\n{{/each}}{{else}}None listed.{{/if}}
-- Previous Offenses: {{#if previousOffenses}}{{#each previousOffenses}}- {{{offense}}} ({{{caseId}}}) on {{{date}}}\n{{/each}}{{else}}No previous offenses recorded.{{/if}}
-- Estimated Net Worth: {{{estimatedNetWorth}}}
-- Known Assets: {{#if knownAssets}}{{#each knownAssets}}- {{{this}}}\n{{/each}}{{else}}None listed.{{/if}}
-
-Based on this data, generate a behavioral analysis that includes:
-1.  **Personality Traits**: A summary of the individual's likely personality characteristics (e.g., impulsive, meticulous, charismatic, aggressive, risk-averse).
-2.  **Modus Operandi (M.O.)**: If a criminal history exists, describe their likely method of operation. What are the patterns in their behavior?
-3.  **Potential Risk Assessment**: Evaluate the individual's potential risk to public safety. Are they likely to re-offend? What kind of threat might they pose?
-4.  **Social Network Analysis**: Briefly analyze their social connections. Are they a lone wolf or do they operate in a group? What does their network (or lack thereof) imply?
-
-Generate the output in the required JSON format.
-`,
-});
-
 const generateBehavioralAnalysisFlow = ai.defineFlow(
   {
     name: 'generateBehavioralAnalysisFlow',
@@ -52,7 +22,51 @@ const generateBehavioralAnalysisFlow = ai.defineFlow(
     outputSchema: BehavioralAnalysisOutputSchema,
   },
   async (profile) => {
-    const {output} = await prompt(profile);
-    return output!;
+    // MOCK IMPLEMENTATION
+    const personalityTraits = [
+        "Displays signs of impulsivity and has a tendency for high-risk behavior, often acting without considering long-term consequences.",
+        "Exhibits meticulous planning and patience, suggesting a methodical and disciplined individual who avoids unnecessary risks.",
+        "Charismatic and manipulative, capable of gaining trust easily, which could be leveraged for social engineering or fraud.",
+        "Shows aggressive tendencies and a low tolerance for frustration, potentially leading to violent confrontations when challenged.",
+        "Appears to be a lone wolf, with few close associates, indicating a preference for operating independently and avoiding complex social ties."
+    ];
+
+    const modusOperandi = [
+        profile.previousOffenses && profile.previousOffenses.length > 0
+            ? `The subject's M.O. consistently involves targeting residential areas during daytime hours, suggesting they exploit periods of low occupancy. Offenses like ${profile.previousOffenses[0].offense} show a pattern.`
+            : "No established M.O. due to a lack of prior offenses. The subject is an unknown quantity in terms of criminal methodology.",
+        "Tends to use distraction techniques and social engineering to commit financial crimes, avoiding direct confrontation.",
+        "Pattern of escalating violence observed across previous offenses, starting with minor altercations and progressing to more serious assaults.",
+        "Prefers to operate at night, using stealth to bypass security systems. Shows a preference for high-value, low-risk targets.",
+        "Utilizes digital tools and identity theft to execute complex fraud schemes, indicating a high level of technical proficiency."
+    ];
+    
+    const riskAssessments = [
+        "High risk of re-offending, especially in financially motivated crimes. Their network of associates could facilitate further criminal activity.",
+        "Moderate risk to public safety. While not typically violent, their history of fraud indicates a significant threat of economic crime.",
+        "Low immediate risk, but should be monitored. The subject appears to be an opportunistic offender rather than a habitual one.",
+        "Significant public safety risk due to a history of violent behavior and aggression. Likely to react unpredictably if cornered.",
+        "The subject poses a calculated risk. Their planning abilities mean any future offenses are likely to be well-organized and difficult to trace."
+    ];
+
+    const socialAnalyses = [
+        profile.knownAssociates && profile.knownAssociates.length > 0
+            ? `Operates within a small, trusted cell. The connection to ${profile.knownAssociates[0]} is particularly strong and warrants further investigation.`
+            : "Appears to be a solitary operator. Lack of known associates suggests they either cut ties effectively or work completely alone.",
+        "Maintains a wide network of casual contacts, which are likely used for information gathering and creating alibis.",
+        "The subject's family connections, particularly with [fictional relative], appear to be central to their operations, providing both support and a command structure.",
+        "Socially isolated, with no significant relationships detected. This isolation may contribute to their erratic behavior and lack of empathy.",
+        "Seems to be a leader within a loosely organized group, directing others while minimizing their own direct involvement."
+    ];
+    
+    // Simulate network delay
+    await new Promise(resolve => setTimeout(resolve, 3000));
+    
+    return {
+      personalityTraits: personalityTraits[Math.floor(Math.random() * personalityTraits.length)],
+      modusOperandi: modusOperandi[Math.floor(Math.random() * modusOperandi.length)],
+      potentialRiskAssessment: riskAssessments[Math.floor(Math.random() * riskAssessments.length)],
+      socialNetworkAnalysis: socialAnalyses[Math.floor(Math.random() * socialAnalyses.length)],
+    };
   }
 );

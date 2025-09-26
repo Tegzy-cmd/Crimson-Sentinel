@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { CitizenProfile, BehavioralAnalysisOutput } from '@/lib/types';
@@ -41,22 +42,20 @@ export function CitizenCard({ profile }: CitizenCardProps) {
         if (analysisResult) return; // Don't re-fetch if we already have it
 
         setIsLoadingAnalysis(true);
-        setTimeout(async () => {
-            try {
-                const result = await generateBehavioralAnalysis(profile);
-                setAnalysisResult(result);
-            } catch (error) {
-                console.error("Behavioral analysis failed:", error);
-                toast({
-                    title: 'Analysis Failed',
-                    description: 'Could not generate behavioral analysis for this citizen.',
-                    variant: 'destructive'
-                });
-                setIsAnalysisOpen(false); // Close dialog on error
-            } finally {
-                setIsLoadingAnalysis(false);
-            }
-        }, 3000); // Simulate analysis time
+        try {
+            const result = await generateBehavioralAnalysis(profile);
+            setAnalysisResult(result);
+        } catch (error) {
+            console.error("Behavioral analysis failed:", error);
+            toast({
+                title: 'Analysis Failed',
+                description: 'Could not generate behavioral analysis for this citizen.',
+                variant: 'destructive'
+            });
+            setIsAnalysisOpen(false); // Close dialog on error
+        } finally {
+            setIsLoadingAnalysis(false);
+        }
     }
 
     return (
