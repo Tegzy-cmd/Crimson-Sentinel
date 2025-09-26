@@ -7,7 +7,7 @@ export default function CitizensPage() {
         <div className="space-y-6">
             <Card>
                 <CardHeader>
-                    <CardTitle className="font-headline text-2xl">Citizen Profiles</CardTitle>
+                    <CardTitle className="font-heading text-2xl">Citizen Profiles</CardTitle>
                     <CardDescription>
                         A comprehensive database of all known citizen profiles.
                     </CardDescription>

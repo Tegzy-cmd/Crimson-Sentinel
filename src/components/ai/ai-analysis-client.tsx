@@ -197,7 +197,7 @@ export function AiAnalysisClient() {
         <div className="space-y-6">
             <Card>
                 <CardHeader>
-                    <CardTitle className="font-headline">AI Analysis Results</CardTitle>
+                    <CardTitle className="font-heading">AI Analysis Results</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                     <div>
@@ -228,7 +228,7 @@ export function AiAnalysisClient() {
             {report && (
                 <Card>
                     <CardHeader>
-                        <CardTitle className="font-headline text-xl">{report.title}</CardTitle>
+                        <CardTitle className="font-heading text-xl">{report.title}</CardTitle>
                         <CardDescription>Generated on {new Date().toLocaleString()}</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-6">

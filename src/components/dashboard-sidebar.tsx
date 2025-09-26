@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -51,7 +52,7 @@ export function DashboardSidebar() {
       <SidebarHeader>
         <div className="flex items-center gap-2">
           <Icons.logo className="size-8 text-sidebar-primary" />
-          <span className="text-xl font-bold font-headline text-sidebar-foreground">
+          <span className="text-xl font-bold font-heading text-sidebar-foreground">
             Crimson Sentinel
           </span>
         </div>

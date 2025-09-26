@@ -64,7 +64,7 @@ export function CitizenCard({ profile }: CitizenCardProps) {
                     </AvatarFallback>
                 </Avatar>
                 <div className="flex-1">
-                    <CardTitle className="text-xl font-headline">{profile.name}</CardTitle>
+                    <CardTitle className="text-xl font-heading">{profile.name}</CardTitle>
                     <CardDescription>Profile ID: {profile.profileId}</CardDescription>
                     <div className="mt-2 text-xs text-muted-foreground flex flex-wrap gap-x-4 gap-y-1">
                         <span>{profile.age} years</span>
@@ -184,7 +184,7 @@ export function CitizenCard({ profile }: CitizenCardProps) {
                             className="flex flex-col h-full"
                         >
                             <DialogHeader className="px-6 pt-6">
-                                <DialogTitle className="font-headline text-xl">Behavioral Analysis: {profile.name}</DialogTitle>
+                                <DialogTitle className="font-heading text-xl">Behavioral Analysis: {profile.name}</DialogTitle>
                                 <DialogDescription>AI-generated psychological and behavioral profile.</DialogDescription>
                             </DialogHeader>
                             <div className="py-4 space-y-6 max-h-[60vh] overflow-y-auto pr-4 pl-6">

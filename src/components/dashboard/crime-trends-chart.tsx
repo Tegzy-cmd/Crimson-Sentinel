@@ -20,7 +20,7 @@ const chartData = crimeReports.reduce((acc, report) => {
 const chartConfig = {
   total: {
     label: "Total",
-    color: "hsl(var(--primary))",
+    color: "hsl(var(--chart-1))",
   },
 } satisfies ChartConfig;
 
@@ -29,7 +29,7 @@ export function CrimeTrendsChart() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-headline">Crime Trends</CardTitle>
+        <CardTitle className="font-heading">Crime Trends</CardTitle>
         <CardDescription>Number of reported crimes per month</CardDescription>
       </CardHeader>
       <CardContent>
@@ -50,7 +50,7 @@ export function CrimeTrendsChart() {
               tickFormatter={(value) => `${value}`}
             />
              <Tooltip cursor={{ fill: 'hsl(var(--muted))' }} content={<ChartTooltipContent />} />
-            <Bar dataKey="total" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="total" fill="var(--color-total)" radius={[4, 4, 0, 0]} />
           </BarChart>
         </ChartContainer>
       </CardContent>

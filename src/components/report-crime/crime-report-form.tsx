@@ -110,7 +110,7 @@ export function CrimeReportForm() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-headline">File a New Crime Report</CardTitle>
+        <CardTitle className="font-heading">File a New Crime Report</CardTitle>
         <CardDescription>
           Provide detailed information about the incident. All records are immutably stored on the blockchain.
         </CardDescription>
@@ -121,7 +121,7 @@ export function CrimeReportForm() {
             <Accordion type="multiple" defaultValue={['item-1', 'item-2', 'item-3']} className="w-full">
               
               <AccordionItem value="item-1">
-                <AccordionTrigger className="font-headline text-lg">Incident Details</AccordionTrigger>
+                <AccordionTrigger className="font-heading text-lg">Incident Details</AccordionTrigger>
                 <AccordionContent className="pt-4 space-y-6">
                   <div className="grid sm:grid-cols-2 gap-6 items-start">
                     <FormField
@@ -240,7 +240,7 @@ export function CrimeReportForm() {
               </AccordionItem>
 
               <AccordionItem value="item-2">
-                <AccordionTrigger className="font-headline text-lg">Parties Involved</AccordionTrigger>
+                <AccordionTrigger className="font-heading text-lg">Parties Involved</AccordionTrigger>
                 <AccordionContent className="pt-4 grid sm:grid-cols-2 gap-6">
                   <FormField
                     control={form.control}
@@ -272,7 +272,7 @@ export function CrimeReportForm() {
               </AccordionItem>
 
               <AccordionItem value="item-3">
-                 <AccordionTrigger className="font-headline text-lg">Evidence Management</AccordionTrigger>
+                 <AccordionTrigger className="font-heading text-lg">Evidence Management</AccordionTrigger>
                  <AccordionContent className="pt-4 space-y-4">
                    <div className="relative border-2 border-dashed border-muted-foreground/50 rounded-lg p-8 text-center hover:border-primary transition-colors">
                       <FileUp className="mx-auto h-12 w-12 text-muted-foreground" />

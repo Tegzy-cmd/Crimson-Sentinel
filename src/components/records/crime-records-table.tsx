@@ -48,8 +48,8 @@ const statusVariants = cva('font-semibold', {
   variants: {
     status: {
       Open: 'bg-destructive/20 text-destructive border-destructive/30',
-      'Under Investigation': 'bg-accent/20 text-accent-foreground border-accent/30',
-      Closed: 'bg-secondary text-secondary-foreground border-secondary/30',
+      'Under Investigation': 'bg-yellow-400/20 text-yellow-400 border-yellow-400/30',
+      Closed: 'bg-green-400/20 text-green-400 border-green-400/30',
     },
   },
 });
@@ -131,7 +131,7 @@ export function CrimeRecordsTable() {
     <>
       <Card>
         <CardHeader>
-          <CardTitle className="font-headline">Crime Records</CardTitle>
+          <CardTitle className="font-heading">Crime Records</CardTitle>
           <CardDescription>
             Search, filter, and review all crime reports.
           </CardDescription>
@@ -280,7 +280,7 @@ export function CrimeRecordsTable() {
                         className="flex flex-col h-full"
                     >
                         <DialogHeader className="px-6 pt-6">
-                        <DialogTitle className="font-headline text-2xl">
+                        <DialogTitle className="font-heading text-2xl">
                             Case Details: {selectedReport.caseId}
                         </DialogTitle>
                         <DialogDescription>

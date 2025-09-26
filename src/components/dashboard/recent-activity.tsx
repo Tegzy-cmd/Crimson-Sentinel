@@ -28,7 +28,7 @@ export function RecentActivity() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-headline">Recent Activity</CardTitle>
+        <CardTitle className="font-heading">Recent Activity</CardTitle>
         <CardDescription>
           Overview of the latest crime reports filed.
         </CardDescription>

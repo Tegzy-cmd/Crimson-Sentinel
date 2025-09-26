@@ -27,7 +27,7 @@ export default function LoginPage() {
         </Link>
       </div>
       
-      <Card className="w-full max-w-sm bg-card/80 backdrop-blur-sm border-border/50">
+      <Card className="w-full max-w-sm bg-card/80 backdrop-blur-sm border-primary/50">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl font-headline">Officer Access</CardTitle>
           <CardDescription>Enter your credentials to access the dashboard</CardDescription>
