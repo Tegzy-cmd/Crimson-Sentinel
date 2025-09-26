@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { CitizenProfile, BehavioralAnalysisOutput } from '@/lib/types';
@@ -179,7 +178,7 @@ export function CitizenCard({ profile }: CitizenCardProps) {
         </Card>
 
         <Dialog open={isAnalysisOpen} onOpenChange={setIsAnalysisOpen}>
-            <DialogContent className={cn("sm:max-w-lg min-h-[400px] flex flex-col", isLoadingAnalysis && "bg-cyber-dark p-0 border-0")}>
+            <DialogContent className={cn("sm:max-w-lg min-h-[400px] flex flex-col", isLoadingAnalysis && "bg-background p-0 border-0")}>
                  <AnimatePresence>
                     {isLoadingAnalysis ? (
                         <>

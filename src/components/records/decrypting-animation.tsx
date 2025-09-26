@@ -62,7 +62,7 @@ export function DecryptingAnimation() {
   }, [progress]);
 
   return (
-    <div className="w-full h-full bg-cyber-dark text-cyber-green font-mono flex flex-col items-center justify-center p-8 select-none">
+    <div className="w-full h-full bg-background text-primary font-mono flex flex-col items-center justify-center p-8 select-none">
       <div className="w-full max-w-md space-y-6">
         
         <div className="font-bold text-lg tracking-widest text-center h-6 overflow-hidden">
@@ -80,10 +80,10 @@ export function DecryptingAnimation() {
           </AnimatePresence>
         </div>
 
-        <div className="relative w-full h-2 bg-cyber-green/10 border border-cyber-green/20 overflow-hidden">
+        <div className="relative w-full h-2 bg-primary/10 border border-primary/20 overflow-hidden">
           <motion.div
-            className="absolute top-0 left-0 h-full bg-cyber-green"
-            style={{ boxShadow: '0 0 5px #00FF9C, 0 0 10px #00FF9C' }}
+            className="absolute top-0 left-0 h-full bg-primary"
+            style={{ boxShadow: '0 0 5px hsl(var(--primary)), 0 0 10px hsl(var(--primary))' }}
             initial={{ width: '0%' }}
             animate={{ width: `${progress}%` }}
             transition={{ duration: 0.1, ease: 'linear' }}
@@ -95,24 +95,24 @@ export function DecryptingAnimation() {
             <span className="text-shadow">{progress}%</span>
         </div>
 
-        <div className="relative h-40 w-full border-2 border-cyber-green/30 p-2 overflow-hidden bg-cyber-dark/50">
+        <div className="relative h-40 w-full border-2 border-primary/30 p-2 overflow-hidden bg-background/50">
             <div 
-                className="absolute inset-0 bg-gradient-to-t from-cyber-dark via-transparent to-cyber-dark z-10"
+                className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background z-10"
             />
             <motion.div
-                className="absolute top-0 left-0 w-full h-1 bg-cyber-green/70"
-                style={{ boxShadow: '0 0 8px 2px #00FF9C' }}
+                className="absolute top-0 left-0 w-full h-1 bg-primary/70"
+                style={{ boxShadow: '0 0 8px 2px hsl(var(--primary))' }}
                 animate={{ top: ['0%', '100%'] }}
                 transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
             />
-            <div className="text-xs text-cyber-green/50 break-all leading-relaxed h-full overflow-hidden">
+            <div className="text-xs text-primary/50 break-all leading-relaxed h-full overflow-hidden">
                 {generateRandomString(2000)}
             </div>
         </div>
 
         <style jsx>{`
             .text-shadow {
-                text-shadow: 0 0 3px #00FF9C, 0 0 5px #00FF9C;
+                text-shadow: 0 0 3px hsl(var(--primary)), 0 0 5px hsl(var(--primary));
             }
         `}</style>
       </div>

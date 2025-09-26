@@ -311,7 +311,7 @@ function CrimeRecordsTableInternal() {
       {/* Case Details Dialog */}
       {selectedReport && (
         <Dialog open={!!selectedReport} onOpenChange={(open) => !open && setSelectedReport(null)}>
-          <DialogContent className={cn("sm:max-w-3xl min-h-[400px] flex flex-col", dialogLoading && "bg-cyber-dark p-0 border-0")}>
+          <DialogContent className={cn("sm:max-w-3xl min-h-[400px] flex flex-col", dialogLoading && "bg-background p-0 border-0")}>
             <AnimatePresence>
                 {dialogLoading ? (
                     <DecryptingAnimation />

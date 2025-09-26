@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -39,7 +38,7 @@ export function GeneratingAnalysisAnimation() {
   }, []);
 
   return (
-    <div className="w-full h-full bg-cyber-dark text-cyber-green font-mono flex flex-col items-center justify-center p-8 select-none">
+    <div className="w-full h-full bg-background text-primary font-mono flex flex-col items-center justify-center p-8 select-none">
       <div className="w-full max-w-md space-y-6">
         
         <div className="font-bold text-lg tracking-wider text-center h-6 overflow-hidden">
@@ -57,10 +56,10 @@ export function GeneratingAnalysisAnimation() {
           </AnimatePresence>
         </div>
 
-        <div className="relative w-full h-2 bg-cyber-green/10 border border-cyber-green/20 overflow-hidden">
+        <div className="relative w-full h-2 bg-primary/10 border border-primary/20 overflow-hidden">
           <motion.div
-            className="absolute top-0 left-0 h-full bg-cyber-green"
-            style={{ boxShadow: '0 0 5px #00FF9C, 0 0 10px #00FF9C' }}
+            className="absolute top-0 left-0 h-full bg-primary"
+            style={{ boxShadow: '0 0 5px hsl(var(--primary)), 0 0 10px hsl(var(--primary))' }}
             initial={{ width: '0%' }}
             animate={{ width: `${progress}%` }}
             transition={{ duration: 0.1, ease: 'linear' }}
@@ -74,7 +73,7 @@ export function GeneratingAnalysisAnimation() {
 
         <style jsx>{`
             .text-shadow {
-                text-shadow: 0 0 3px #00FF9C, 0 0 5px #00FF9C;
+                text-shadow: 0 0 3px hsl(var(--primary)), 0 0 5px hsl(var(--primary));
             }
         `}</style>
       </div>

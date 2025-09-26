@@ -134,11 +134,11 @@ export function CorrelationMap({ reports, profiles }: CorrelationMapProps) {
         ctx.beginPath();
         switch (node.type) {
             case 'crime':
-                ctx.fillStyle = isHighlighted ? 'rgba(255, 50, 50, 1)' : 'rgba(220, 38, 38, 0.8)';
+                ctx.fillStyle = isHighlighted ? 'rgba(220, 38, 38, 1)' : 'rgba(220, 38, 38, 0.8)'; // Red
                 ctx.arc(node.x!, node.y!, size, 0, 2 * Math.PI, false);
                 break;
             case 'suspect':
-                ctx.fillStyle = isHighlighted ? 'rgba(59, 130, 246, 1)' : 'rgba(59, 130, 246, 0.8)';
+                ctx.fillStyle = isHighlighted ? 'rgba(59, 130, 246, 1)' : 'rgba(59, 130, 246, 0.8)'; // Blue
                 // Draw hexagon
                 for (let i = 0; i < 6; i++) {
                     ctx.lineTo(node.x! + size * Math.cos(i * Math.PI / 3), node.y! + size * Math.sin(i * Math.PI / 3));
@@ -146,11 +146,11 @@ export function CorrelationMap({ reports, profiles }: CorrelationMapProps) {
                 ctx.closePath();
                 break;
             case 'location':
-                ctx.fillStyle = isHighlighted ? 'rgba(34, 197, 94, 1)' : 'rgba(34, 197, 94, 0.8)';
+                ctx.fillStyle = isHighlighted ? 'rgba(34, 197, 94, 1)' : 'rgba(34, 197, 94, 0.8)'; // Green
                 ctx.rect(node.x! - size / 2, node.y! - size / 2, size, size);
                 break;
             case 'evidence':
-                ctx.fillStyle = isHighlighted ? 'rgba(234, 179, 8, 1)' : 'rgba(234, 179, 8, 0.8)';
+                ctx.fillStyle = isHighlighted ? 'rgba(234, 179, 8, 1)' : 'rgba(234, 179, 8, 0.8)'; // Yellow
                 // Draw diamond
                 ctx.moveTo(node.x!, node.y! - size);
                 ctx.lineTo(node.x! + size, node.y!);
@@ -188,22 +188,22 @@ export function CorrelationMap({ reports, profiles }: CorrelationMapProps) {
         
         switch (link.type) {
             case 'suspect_of':
-                ctx.strokeStyle = isHighlighted ? 'rgba(255, 50, 50, 1)' : 'rgba(220, 38, 38, 0.6)';
+                ctx.strokeStyle = isHighlighted ? 'rgba(220, 38, 38, 1)' : 'rgba(220, 38, 38, 0.6)'; // Red
                 ctx.setLineDash([]);
                 break;
             case 'located_at':
-                ctx.strokeStyle = isHighlighted ? 'rgba(34, 197, 94, 1)' : 'rgba(34, 197, 94, 0.6)';
+                ctx.strokeStyle = isHighlighted ? 'rgba(34, 197, 94, 1)' : 'rgba(34, 197, 94, 0.6)'; // Green
                 ctx.setLineDash([2, 2]);
                 break;
             case 'evidence_for':
-                ctx.strokeStyle = isHighlighted ? 'rgba(234, 179, 8, 1)' : 'rgba(234, 179, 8, 0.6)';
+                ctx.strokeStyle = isHighlighted ? 'rgba(234, 179, 8, 1)' : 'rgba(234, 179, 8, 0.6)'; // Yellow
                 ctx.setLineDash([]); // curved line is handled by the graph engine
                 break;
         }
     }, [highlightLinks]);
 
     return (
-        <div className="relative w-full h-full bg-cyber-dark rounded-lg border border-border overflow-hidden">
+        <div className="relative w-full h-full bg-background rounded-lg border border-border overflow-hidden">
             <AnimatePresence>
                 {isLoading && (
                     <motion.div

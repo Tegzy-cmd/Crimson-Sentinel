@@ -82,7 +82,7 @@ export function AiAnalysisSimulation({ onComplete, crimeReportsCount, citizenPro
 
 
     return (
-        <div className="relative w-full h-[85vh] bg-cyber-dark text-cyber-green font-mono flex flex-col items-center justify-center p-4 sm:p-8 select-none overflow-hidden rounded-lg border border-primary/20">
+        <div className="relative w-full h-[85vh] bg-background text-primary font-mono flex flex-col items-center justify-center p-4 sm:p-8 select-none overflow-hidden rounded-lg border border-primary/20">
             <div className="absolute inset-0 opacity-10 overflow-hidden">
                 {matrixCode.map((line, i) => (
                     <p key={i} className="text-xs whitespace-nowrap">{line}</p>
@@ -90,7 +90,7 @@ export function AiAnalysisSimulation({ onComplete, crimeReportsCount, citizenPro
             </div>
             
             <motion.div 
-                className="absolute inset-0 bg-gradient-to-t from-cyber-dark via-cyber-dark/50 to-cyber-dark z-0"
+                className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-background z-0"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 1 }}
@@ -196,10 +196,10 @@ export function AiAnalysisSimulation({ onComplete, crimeReportsCount, citizenPro
                                     {analysisStages[stageIndex]}
                                 </motion.p>
                             </AnimatePresence>
-                            <div className="relative w-full h-2 bg-cyber-green/10 border border-cyber-green/20 overflow-hidden">
+                            <div className="relative w-full h-2 bg-primary/10 border border-primary/20 overflow-hidden">
                                 <motion.div
-                                    className="absolute top-0 left-0 h-full bg-cyber-green"
-                                    style={{ boxShadow: '0 0 5px #00FF9C, 0 0 10px #00FF9C' }}
+                                    className="absolute top-0 left-0 h-full bg-primary"
+                                    style={{ boxShadow: '0 0 5px hsl(var(--primary)), 0 0 10px hsl(var(--primary))' }}
                                     initial={{ width: '0%' }}
                                     animate={{ width: `${progress}%` }}
                                     transition={{ duration: 0.1, ease: 'linear' }}
@@ -220,13 +220,13 @@ export function AiAnalysisSimulation({ onComplete, crimeReportsCount, citizenPro
                         animate={{ opacity: 1, scale: 1, transition: { type: 'spring', stiffness: 100, delay: 0.2 } }}
                     >
                         <motion.div
-                            className="p-8 rounded-lg border-2 border-cyber-green bg-cyber-green/10"
+                            className="p-8 rounded-lg border-2 border-primary bg-primary/10"
                             animate={{
                                 boxShadow: ['0 0 0px hsl(var(--primary))', '0 0 30px hsl(var(--primary))', '0 0 5px hsl(var(--primary))'],
                             }}
                             transition={{ duration: 1, repeat: Infinity, repeatType: 'reverse' }}
                         >
-                            <CheckCircle className="h-16 w-16 mx-auto text-cyber-green mb-4" />
+                            <CheckCircle className="h-16 w-16 mx-auto text-primary mb-4" />
                             <h2 className="text-3xl font-bold tracking-widest text-shadow mb-2">ANALYSIS COMPLETE</h2>
                         </motion.div>
                     </motion.div>
@@ -235,11 +235,9 @@ export function AiAnalysisSimulation({ onComplete, crimeReportsCount, citizenPro
 
              <style jsx>{`
                 .text-shadow {
-                    text-shadow: 0 0 3px #00FF9C, 0 0 5px #00FF9C;
+                    text-shadow: 0 0 3px hsl(var(--primary)), 0 0 5px hsl(var(--primary));
                 }
             `}</style>
         </div>
     );
 }
-
-    
