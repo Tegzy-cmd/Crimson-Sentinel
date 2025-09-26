@@ -56,7 +56,7 @@ export function RbacConfigClient() {
     const handleSaveChanges = () => {
         // In a real app, this would send the new permissions object to a secure backend endpoint.
         // The endpoint would validate, save, and commit a hash of the new config to the blockchain.
-        console.log("Saving new RBAC policy:", permissions);
+        console.log("Saving new RBAC policy and pushing hash to blockchain:", permissions);
         toast({
             title: 'Policy Saved and Committed',
             description: 'New RBAC configuration has been saved and a record has been committed to the blockchain audit log.',
@@ -141,7 +141,6 @@ export function RbacConfigClient() {
                 </CardContent>
                  <CardFooter className="flex flex-col items-stretch gap-2 pt-4 border-t">
                     <Button variant="secondary">Download JSON</Button>
-                    <Button variant="outline">Push Hash to Blockchain</Button>
                 </CardFooter>
             </Card>
         </div>
