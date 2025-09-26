@@ -2,6 +2,7 @@
 'use client';
 
 import * as React from 'react';
+import { useSearchParams } from 'next/navigation';
 import {
   Table,
   TableBody,
@@ -63,7 +64,8 @@ const statuses: CrimeReport['status'][] = [
   'Closed',
 ];
 
-export function CrimeRecordsTable() {
+function CrimeRecordsTableInternal() {
+  const searchParams = useSearchParams();
   const [allCrimeReports, setAllCrimeReports] = React.useState<CrimeReport[]>([]);
   const [loading, setLoading] = React.useState(true);
   const [searchTerm, setSearchTerm] = React.useState('');
@@ -78,11 +80,27 @@ export function CrimeRecordsTable() {
 
   const canUpdateStatus = checkRole(role, ['Administrator', 'Command', 'Investigator']);
 
+  const openDialog = React.useCallback((report: CrimeReport) => {
+    setSelectedReport(report);
+    setDialogLoading(true);
+    // simulate data fetch delay
+    setTimeout(() => setDialogLoading(false), 3500);
+  }, []);
+
   React.useEffect(() => {
     const fetchReports = async () => {
         try {
             const reports = await getCrimeReports();
             setAllCrimeReports(reports);
+
+            // Check for query param to auto-open a report
+            const viewCaseId = searchParams.get('view');
+            if (viewCaseId) {
+                const reportToView = reports.find(r => r.caseId === viewCaseId);
+                if (reportToView) {
+                    openDialog(reportToView);
+                }
+            }
         } catch (error) {
             toast({
                 title: 'Error Fetching Reports',
@@ -95,7 +113,7 @@ export function CrimeRecordsTable() {
     };
 
     fetchReports();
-  }, [toast]);
+  }, [toast, searchParams, openDialog]);
 
   const handleStatusChange = async (report: CrimeReport | null, newStatus: CrimeReport['status']) => {
     if (!report || !canUpdateStatus) return;
@@ -130,7 +148,7 @@ export function CrimeRecordsTable() {
     }
   };
 
-  const crimeTypes = Array.from(new Set(allCrimeReports.map(r => r.crimeType)));
+  const crimeTypes = Array.from(new Set(allCrimeReports.map(r => r.crimeType as string)));
 
   const filteredReports = allCrimeReports.filter((report) => {
     const searchMatch =
@@ -151,12 +169,6 @@ export function CrimeRecordsTable() {
 
   const totalPages = Math.ceil(filteredReports.length / reportsPerPage);
 
-  const openDialog = (report: CrimeReport) => {
-    setSelectedReport(report);
-    setDialogLoading(true);
-    // simulate data fetch delay
-    setTimeout(() => setDialogLoading(false), 3500);
-  };
 
   return (
     <>
@@ -369,4 +381,13 @@ export function CrimeRecordsTable() {
       )}
     </>
   );
+}
+
+
+export function CrimeRecordsTable() {
+    return (
+        <React.Suspense fallback={<div>Loading...</div>}>
+            <CrimeRecordsTableInternal />
+        </React.Suspense>
+    )
 }
