@@ -3,7 +3,7 @@
 import { CitizenProfile, BehavioralAnalysisOutput } from '@/lib/types';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
-import { User, Fingerprint, BrainCircuit, Loader2 } from 'lucide-react';
+import { User, Fingerprint, BrainCircuit } from 'lucide-react';
 import { Badge } from '../ui/badge';
 import { Separator } from '../ui/separator';
 import { Button } from '../ui/button';
@@ -11,7 +11,9 @@ import { useState } from 'react';
 import { generateBehavioralAnalysis } from '@/ai/flows/generate-behavioral-analysis';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../ui/dialog';
 import { useToast } from '@/hooks/use-toast';
-import { Skeleton } from '../ui/skeleton';
+import { AnimatePresence, motion } from 'framer-motion';
+import { GeneratingAnalysisAnimation } from './generating-analysis-animation';
+import { cn } from '@/lib/utils';
 
 type CitizenCardProps = {
     profile: CitizenProfile;
@@ -33,20 +35,22 @@ export function CitizenCard({ profile }: CitizenCardProps) {
         if (analysisResult) return; // Don't re-fetch if we already have it
 
         setIsLoadingAnalysis(true);
-        try {
-            const result = await generateBehavioralAnalysis(profile);
-            setAnalysisResult(result);
-        } catch (error) {
-            console.error("Behavioral analysis failed:", error);
-            toast({
-                title: 'Analysis Failed',
-                description: 'Could not generate behavioral analysis for this citizen.',
-                variant: 'destructive'
-            });
-            setIsAnalysisOpen(false); // Close dialog on error
-        } finally {
-            setIsLoadingAnalysis(false);
-        }
+        setTimeout(async () => {
+            try {
+                const result = await generateBehavioralAnalysis(profile);
+                setAnalysisResult(result);
+            } catch (error) {
+                console.error("Behavioral analysis failed:", error);
+                toast({
+                    title: 'Analysis Failed',
+                    description: 'Could not generate behavioral analysis for this citizen.',
+                    variant: 'destructive'
+                });
+                setIsAnalysisOpen(false); // Close dialog on error
+            } finally {
+                setIsLoadingAnalysis(false);
+            }
+        }, 3000); // Simulate analysis time
     }
 
     return (
@@ -78,12 +82,8 @@ export function CitizenCard({ profile }: CitizenCardProps) {
                 )}
             </CardHeader>
             <CardContent className="space-y-4 text-sm flex-1 flex flex-col">
-                 <Button variant="outline" size="sm" onClick={handleAnalyzeBehavior} disabled={isLoadingAnalysis}>
-                    {isLoadingAnalysis ? (
-                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    ) : (
-                        <BrainCircuit className="mr-2 h-4 w-4" />
-                    )}
+                 <Button variant="outline" size="sm" onClick={handleAnalyzeBehavior}>
+                    <BrainCircuit className="mr-2 h-4 w-4" />
                     Behavior Analysis
                 </Button>
 
@@ -172,46 +172,46 @@ export function CitizenCard({ profile }: CitizenCardProps) {
         </Card>
 
         <Dialog open={isAnalysisOpen} onOpenChange={setIsAnalysisOpen}>
-            <DialogContent className="sm:max-w-lg">
-                <DialogHeader>
-                    <DialogTitle className="font-headline text-xl">Behavioral Analysis: {profile.name}</DialogTitle>
-                    <DialogDescription>AI-generated psychological and behavioral profile.</DialogDescription>
-                </DialogHeader>
-                <div className="py-4 space-y-6 max-h-[60vh] overflow-y-auto pr-4">
+            <DialogContent className={cn("sm:max-w-lg min-h-[400px] flex flex-col", isLoadingAnalysis && "bg-cyber-dark p-0 border-0")}>
+                 <AnimatePresence>
                     {isLoadingAnalysis ? (
-                        <div className="space-y-4">
-                            <Skeleton className="h-4 w-1/3" />
-                            <Skeleton className="h-16 w-full" />
-                            <Skeleton className="h-4 w-1/3" />
-                            <Skeleton className="h-12 w-full" />
-                            <Skeleton className="h-4 w-1/3" />
-                            <Skeleton className="h-12 w-full" />
-                        </div>
+                        <GeneratingAnalysisAnimation />
                     ) : analysisResult ? (
-                        <>
-                            <div>
-                                <h4 className="font-semibold mb-2">Personality Traits</h4>
-                                <p className="text-sm text-muted-foreground">{analysisResult.personalityTraits}</p>
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ duration: 0.5 }}
+                            className="flex flex-col h-full"
+                        >
+                            <DialogHeader className="px-6 pt-6">
+                                <DialogTitle className="font-headline text-xl">Behavioral Analysis: {profile.name}</DialogTitle>
+                                <DialogDescription>AI-generated psychological and behavioral profile.</DialogDescription>
+                            </DialogHeader>
+                            <div className="py-4 space-y-6 max-h-[60vh] overflow-y-auto pr-4 pl-6">
+                                <div>
+                                    <h4 className="font-semibold mb-2">Personality Traits</h4>
+                                    <p className="text-sm text-muted-foreground">{analysisResult.personalityTraits}</p>
+                                </div>
+                                <div>
+                                    <h4 className="font-semibold mb-2">Modus Operandi (M.O.)</h4>
+                                    <p className="text-sm text-muted-foreground">{analysisResult.modusOperandi}</p>
+                                </div>
+                                <div>
+                                    <h4 className="font-semibold mb-2">Potential Risk Assessment</h4>
+                                    <p className="text-sm text-muted-foreground">{analysisResult.potentialRiskAssessment}</p>
+                                </div>
+                                <div>
+                                    <h4 className="font-semibold mb-2">Social Network Analysis</h4>
+                                    <p className="text-sm text-muted-foreground">{analysisResult.socialNetworkAnalysis}</p>
+                                </div>
                             </div>
-                             <div>
-                                <h4 className="font-semibold mb-2">Modus Operandi (M.O.)</h4>
-                                <p className="text-sm text-muted-foreground">{analysisResult.modusOperandi}</p>
-                            </div>
-                             <div>
-                                <h4 className="font-semibold mb-2">Potential Risk Assessment</h4>
-                                <p className="text-sm text-muted-foreground">{analysisResult.potentialRiskAssessment}</p>
-                            </div>
-                             <div>
-                                <h4 className="font-semibold mb-2">Social Network Analysis</h4>
-                                <p className="text-sm text-muted-foreground">{analysisResult.socialNetworkAnalysis}</p>
-                            </div>
-                        </>
+                        </motion.div>
                     ) : (
-                         <div className="text-center text-muted-foreground">
-                            <p>No analysis generated yet.</p>
+                         <div className="flex items-center justify-center h-full text-center text-muted-foreground">
+                            <p>No analysis available. Please try again.</p>
                          </div>
                     )}
-                </div>
+                 </AnimatePresence>
             </DialogContent>
         </Dialog>
         </>

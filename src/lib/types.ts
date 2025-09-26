@@ -1,7 +1,8 @@
-import { z } from 'genkit';
+import { z } from 'zod';
 
 export type CrimeReport = {
   caseId: string;
+  transactionHash: string;
   crimeType: 'Theft' | 'Assault' | 'Burglary' | 'Robbery' | 'Vandalism' | 'Fraud';
   location: string;
   city: string;

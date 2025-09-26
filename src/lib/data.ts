@@ -4,6 +4,7 @@ import { CrimeReport, CitizenProfile } from './types';
 export const crimeReports: CrimeReport[] = [
   {
     caseId: 'CR-2024-001',
+    transactionHash: '0xabc123def456ghi789jkl012mno345pqr678stu901vwx234yz567abc890def123',
     crimeType: 'Burglary',
     location: '123 Eko St, Victoria Island',
     city: 'Lagos',
@@ -19,6 +20,7 @@ export const crimeReports: CrimeReport[] = [
   },
   {
     caseId: 'CR-2024-002',
+    transactionHash: '0x345pqr678stu901vwx234yz567abc890def123abc123def456ghi789jkl012mno',
     crimeType: 'Assault',
     location: 'Wuse Market',
     city: 'Abuja',
@@ -31,6 +33,7 @@ export const crimeReports: CrimeReport[] = [
   },
   {
     caseId: 'CR-2024-003',
+    transactionHash: '0xdef123abc123def456ghi789jkl012mno345pqr678stu901vwx234yz567abc890',
     crimeType: 'Fraud',
     location: 'Online',
     city: 'Kano',
@@ -43,6 +46,7 @@ export const crimeReports: CrimeReport[] = [
   },
   {
     caseId: 'CR-2024-004',
+    transactionHash: '0x567abc890def123abc123def456ghi789jkl012mno345pqr678stu901vwx234yz',
     crimeType: 'Theft',
     location: 'Bodija Market',
     city: 'Ibadan',
@@ -55,6 +59,7 @@ export const crimeReports: CrimeReport[] = [
   },
   {
     caseId: 'CR-2024-005',
+    transactionHash: '0x901vwx234yz567abc890def123abc123def456ghi789jkl012mno345pqr678stu',
     crimeType: 'Vandalism',
     location: 'Rumuokoro Roundabout',
     city: 'Port Harcourt',
@@ -67,6 +72,7 @@ export const crimeReports: CrimeReport[] = [
   },
   {
     caseId: 'CR-2024-006',
+    transactionHash: '0xstu901vwx234yz567abc890def123abc123def456ghi789jkl012mno345pqr678',
     crimeType: 'Burglary',
     location: '45 Allen Avenue, Ikeja',
     city: 'Lagos',
